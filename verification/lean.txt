@@ -1,6 +1,7 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Building ProjectB/Bands
 Building ProjectB/Bucket
+Building ProjectB/Deformation
 Building ProjectB/Flags
 Building ProjectB/Integral
 Building ProjectB/Interpolation
@@ -67,6 +68,9 @@ Building ProjectB
 'ProjectB.Cover.halves' depends on axioms: [propext, Quot.sound]
 'ProjectB.Cover.exhausted' depends on axioms: [propext, Quot.sound]
 'ProjectB.Cover.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Deformation.repeat_period' depends on axioms: [propext]
+'ProjectB.Deformation.factorial_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Deformation.drop_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Dense.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Dense.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Dense.close_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -144,4 +148,4 @@ Building ProjectB
 'ProjectB.Transfer.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed: 23 modules, 121 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Passed: 24 modules, 124 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

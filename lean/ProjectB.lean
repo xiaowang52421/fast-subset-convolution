@@ -5,6 +5,7 @@ import ProjectB.Certificate
 import ProjectB.Clock
 import ProjectB.Combined
 import ProjectB.Cover
+import ProjectB.Deformation
 import ProjectB.Dense
 import ProjectB.Flags
 import ProjectB.Integral

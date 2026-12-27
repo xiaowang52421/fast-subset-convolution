@@ -1,0 +1,174 @@
+\section{Products with nonzero lower coefficients}\label{a:deform}
+
+Here is a further use of the box construction. The use of deformation,
+lifting of roots, and evaluation on a grid has precedents in Li, Moreno
+Maza and Schost~\cite[Theorem 2]{LMS} and Bostan, Chowdhury, van der
+Hoeven and Schost~\cite[Sections 3--4]{BCHS}. We use a power of a
+separate variable to record precisely the degree lost on a genuine
+reduction. When a common ideal is nilpotent, constant precision
+suffices even though the number of axes grows.
+
+\begin{theorem}\label{th:deform}
+Fix $B,h$. Let $R$ be a unital associative ring, and let
+\[
+ P_i(x)=x^{d_i}+\sum_{j<d_i}c_{ij}x^j,\quad
+ 2\le d_i\le B,\qquad V=\prod_{i=1}^n d_i .
+\]
+All $c_{ij}$ are central. Suppose every product of $h$ of these
+coefficients, allowing repetitions, vanishes. Multiplication modulo
+$P_i(x_i)$ in the box basis, with central variables, takes
+\[
+           V(1+n)\,2^{O_{B,h}(\Lambda(n))}
+\]
+ring operations and the same order of control work. Apart from the
+two operands, the coefficients $c_{ij}$ may be ring inputs. No test
+of them is required.
+\end{theorem}
+
+\begin{proof}
+Set $H=B(h-1)+1$. Until specialization, use the $c_{ij}$ as
+commuting indeterminates. In each of the two localizations of
+Corollary~\ref{th:box}, take a $p$-power $q\ge B$ (at least $9$
+for $p=3$). Let $Q_i(x)$ be the monic degree-$d_i$ polynomial with
+roots the first $d_i$ successive powers of $\zeta_q$, starting at
+$1$. Work modulo $\tau^H$ with a central $\tau$. Use the modified
+moduli
+\[
+              L_i(x)=Q_i(x)+\sum_{j<d_i}c_{ij}\tau^{d_i-j}x^j .
+\]
+They split into linear factors with unit-separated roots. In fact, to
+lift a root $\xi$ of $Q_i$, given a lift $r$ through orders below $a$,
+add $-\tau^a ([\tau^a]L_i(r))/Q_i'(\xi)$ for $1\le a<H$.
+The derivative is a product of unit differences and the update
+cancels the new residual coefficient by expansion. The differences
+of the lifts remain units by a finite geometric series. A monic
+polynomial of this degree with these values is the product of the
+corresponding linear factors by Vandermonde uniqueness.
+
+As in Section~\ref{s:limits}, tag both inputs by total degree, evaluate
+at the lifted grids, and multiply the polynomials in the degree tag.
+Use the full range of input degree sums. For a box address $y$ of
+total degree $r$, interpolate only the rows for tag degrees
+$r+a$, $0\le a<H$, and add their respective coefficients of $\tau^a$.
+This requires $H$ selected-row computations on relabeled channels.
+Out-of-range channels are zero.
+
+To prove the selection rule, expand a product monomial of degree
+$l$ by ordinary monic reduction. Each replacement of $x_i^{d_i}$
+by a lower term of degree $j$ drops the total degree by $d_i-j>0$.
+A term from the auxiliary $Q_i$ contributes no $\tau$-power. A term
+from $c_{ij}$ contributes exactly the drop, with the usual negative
+sign in both cases. A path ending at degree $r$ has total drop $l-r$.
+Its $\tau$-degree is $l-r$ if and only if every reduction used the
+genuine coefficient. Thus both localized computations give the
+\emph{same integral polynomial map}: the true product with paths of
+total drop at least $H$ omitted. This statement holds before imposing
+nilpotence. A path of drop at least $H$ must use at least $h$ genuine
+coefficients if it uses only genuine reductions. Such terms vanish
+after specialization, proving correctness.
+
+We detail the cost for the varying grid matrices. In a group of axes
+of the same size, each Vandermonde matrix reduces modulo $\tau$ to
+the same fixed matrix. All leading principal minors are units there,
+hence lift to units. Elimination and its reverse give a common list
+of shear positions and diagonal operations, with axis-dependent
+coefficients. A shear parameter has the form $c_0+\tau v_i$.
+The fixed $c_0$ is a sum of constantly many units of the localized
+cyclotomic ring, because it belongs to $\ZZ[1/p,\zeta_q]$. Write
+$\tau v_i=(1+\tau v_i)-1$. All required unit inverses are finite
+series over the fixed ring. A tensor of shears with unit parameters
+is a tensor of identical shears of parameter $1$ conjugated by
+varying unit diagonals. The latter use a prefix traversal with one
+scalar multiplication per extension. This gives the dense bounds on
+every subbox by the pairing argument of Corollary~\ref{th:box}, also
+for transposes. Constants depend only on $B,h$.
+
+For the scan, transpose over the commutative formal coefficient
+algebra before expanding its basis. Both the $\tau$-rank and the
+cyclotomic rank are bounded. The integer packet operations and the
+ordered polynomial products still apply. The data-independent
+arithmetic now includes straight-line expressions in the $c_{ij}$.
+Each local lift and unit inverse uses a bounded number of operations
+on these parameters. Each prefix product appends one bounded expression
+to the preceding prefix. Consequently its denominator exponent is
+$O_{B,h}(1+n)$, with exponents added at product gates. Across the
+linear maps, the one ordered data product layer and the final projection,
+the polynomial path bounds of Section~\ref{s:uniform} are preserved.
+In particular there is no expansion into monomials in all $c_{ij}$.
+Clear denominators on each graph and combine the two scaled copies of
+the same truncated integral map, as in Section~\ref{s:clear}.
+This operates only on ring inputs and integers generated from $1$.
+\end{proof}
+
+\subsection{A finite coefficient ring without value tests}
+
+\begin{corollary}\label{th:finite}
+Fix $B,K,M$. Suppose the $P_i$ are drawn from a list of $K$ monic
+polynomials of degrees between $2$ and $B$. The axis-to-list assignment
+and degrees are public indices. The central subring generated by $1$
+and all their coefficients has at most $M$ elements. Then multiplication
+costs $V(1+n)2^{O_{B,K,M}(\Lambda(n))}$ with control of the same order.
+The list coefficients can be opaque ring inputs. In particular the
+bound applies to all prescribed bounded-degree monic univariate relations
+on a fixed finite commutative ring.
+\end{corollary}
+\begin{proof}
+Write $A$ for that central subring. Form a splitting algebra $S$ by
+successively adjoining one root of the remaining monic factor and
+dividing out its linear factor, for each polynomial on the list.
+The successive monic bases give a free $A$-basis containing $1$ of
+size at most $(B!)^K$. Thus
+\[
+               |S|\le Q=M^{(B!)^K},\qquad D=Q! .
+\]
+Use $R\otimes_A S$ for data. It has the same free basis over $R$,
+and its multiplication table can be formed by the monic reductions
+from the coefficients. The algorithm need not enumerate $A$ or $S$.
+
+For each pair of roots within a list polynomial let $u$ be their
+difference and $e_u=u^D$. Two powers in $u^0,\ldots,u^Q$ coincide,
+so all powers beyond the first repetition are periodic with period
+at most $Q$. In particular $u^{2D}=u^D$. On the $e_u$ component,
+$u^{D-1}e_u$ is an inverse of $u$ with unit $e_u$. On the other
+component $u^D$ vanishes. Expand the product of all
+$e_u+(1-e_u)$ into orthogonal idempotents. On each nonzero component,
+nilpotent difference is an equivalence relation, since the differences
+commute and a sum of two commuting nilpotents is nilpotent.
+Combinatorially inconsistent patterns therefore have zero idempotent.
+Run every consistent pattern, including those with zero idempotent,
+using its idempotent as unit. There is no test in $R$.
+
+Within a pattern, group the roots of a polynomial by these classes.
+Write $P_C$ for the product of the linear factors of one class $C$.
+Different classes are comaximal because every cross difference is a
+unit. For an external root $r$, the inverse of $x-r$ modulo $P_C$ is
+\[
+             -P_C(r)^{D-1}\frac{P_C(x)-P_C(r)}{x-r}.
+\]
+The displayed polynomial quotient uses monic division, and $P_C(r)$
+is a product of cross differences, each with $D$-th power equal to the
+component unit. Multiplying the inverses by the corresponding external
+factors gives a projector equal to $1$ on $C$ and zero on all other
+classes. These are explicit Chinese remainder maps in both directions.
+
+Translate a representative root of each class to zero. Every lower
+coefficient of the translated polynomial lies in the ideal of within-class
+differences. At most $K\binom B2$ such generators occur in the entire
+list, each with $D$-th power zero. Thus one can use
+$h=1+K\binom B2(D-1)$ by the pigeonhole principle. For each choice of
+one class per axis apply Theorem~\ref{th:deform}, dropping singleton
+axes. The sum of the resulting volumes is $V$. If only $k$ axes remain
+in a block, run the subroutine at length $k$ and allow $O(1+n)$
+additional work per block for its layout. With $k=0$ there is one
+ordinary multiplication. All changes to and from the class coordinates
+are tensor products of bounded-size maps and take $O_{B,K,M}(V(1+n))$
+by ordinary axis passes. Add the orthogonal components and project
+onto the coefficient of the basis element $1$. Freeness gives exactly
+the product in the original ring.
+
+All fixed bounds above can be extremely large. For a fixed finite
+ring one may label all possible public relations by a fixed table.
+The assertion for opaque coefficients requires the supplied type
+indices. It does not inspect an arbitrary list of black-box coefficients
+to discover repetitions.
+\end{proof}

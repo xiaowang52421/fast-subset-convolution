@@ -47,3 +47,9 @@
 - 再核对 [OpenAI 的 kernel.tex](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex#L149-L163) 中按首个不同位分割不等字母的步骤、[Silva Ortiz v2](https://doi.org/10.5281/zenodo.24600561) 的定理 1.1、1.7 和引理 7.1。前序已有正交标签、分侧端点和逐对中间操作。该版本的矩形入射界为 $(1+b)^L$，特征零 Walsh 变换给出 $\exp(O(\sqrt{\log k\log\log k}))$ 的损失。对原先的秩限制，不能将换一种叙述的证明当作新下界。第 6 节使用不交的位置集分类，但允许同一类中矩形重叠。按首个成功的着色轮选择每对的系数，入射界为 $(2bL+1)3^L$。附录 E 的谱与限制评价空间论证只约束固定矩阵及指定的费用。
 - [Björklund 等 §2.5](https://arxiv.org/pdf/cs/0611101#page=6) 在式 (18) 之后提到用秩卷积控制交集大小。附录 F 的推广在逆变换之前用一次相关运算折叠任意右侧权重，使用第 3 节的选行上界。普通异或代数的变量平移和交集计数恒等式不单列为首创。
 - 追加检索涉及覆盖分解、Hamming distance、Fourier transform、integer zeta、weighted covering product、overlap size 和 XOR convolution。比较仅限于可访问的版本。检索不到同界结果不等于证明优先权。
+
+### 分轴首一模多项式和变形
+
+[Li、Moreno Maza 与 Schost，§2.3 定理 2](https://www.csd.uwo.ca/~mmorenom/Publications/LiMorenoMazaSchost-JSC.preprint-2007.pdf#page=7)研究每个模多项式各自只含一个变量的情形。所查版本在域 $K$ 上要求 $2\le d_i\le |K|$，对每个固定 $\varepsilon>0$ 给出 $K_\varepsilon V^{1+\varepsilon}$ 次域运算，允许除法。另有单位差网格上的求值与插值。[Bostan、Chowdhury、van der Hoeven 与 Schost，§4.1–4.3](https://arxiv.org/pdf/0901.3657#page=11)研究三角集、变形升根与所需精度。前文包括在幂级数上插值后作精度分析的算法。
+
+附录 G 只处理分轴的有界次首一关系。其精度不随轴数增长，凭借的是同一幂零理想和按总降幅抽取系数。这两个假设不能从一般三角集文献直接得出。分裂代数、幂等元分解和中国剩余定理是标准工具。贡献主张是将它们与上述抽取方式和指定行算法接合，从而在固定有限交换环的指定关系问题上给出 $V(1+n)2^{O(\sqrt{\log(2+n)})}$ 的显式费用。本文没有解决一般三角集乘法的最优复杂度。

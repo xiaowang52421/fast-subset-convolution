@@ -158,4 +158,13 @@ Division-free XOR convolution: 2044 integer entries
 Right weights and XOR: 2794 entries each, 1170 errors for left weights
 Quadratics: 3465 constant components, all root components zero
 
+[tests.deformation]
+Lifted Vandermonde grids: 5139 coefficients, 970 errors at order zero alone
+Idempotent CRT: 1372 coefficients, 31 multi-component cases, 497 zero branches processed
+
+[tests.box_check]
+12960 selected coefficients, 1258 negative-control failures
+216 differences, 1728 triples, 720 nonzero inverse branches
+8640 cubic reductions with all idempotent patterns
+
 All finite checks passed.

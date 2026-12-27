@@ -32,6 +32,7 @@ lake env python ../verification/check_lean.py
 | [Skew](ProjectB/Skew.lean) · [Clock](ProjectB/Clock.lean) | 扭曲二项展开、整分圆环特化、加法门与乘法门的时钟恒等式 | 任意共享有向无环图的编译器及行数 |
 | [Repair](ProjectB/Repair.lean) | 二、三进制二阶消失，给定左逆后的全行修复 | 频率型集合、左逆的具体生成及路由 |
 | [Cover](ProjectB/Cover.lean) | 按差异位置计色、存在一轮足量命中、轮数上界和唯一归属，求和得 $3^L$ | 逐位条件期望、端点及中间操作的程序与费用 |
+| [Deformation](ProjectB/Deformation.lean) | 真实降幂记录等于总降幅的充要条件，以及至多 $Q$ 个元素的幺半群中每个元素的 $Q!$ 次幂均幂等 | 升根、通用截断映射、自由分裂代数、分量 CRT 与总运算界 |
 | [Overlap](ProjectB/Overlap.lean) | 按交集大小任意右乘权重的 Möbius 恒等式，允许非交换系数 | 高效权重卷积、二次扩环与异或换基 |
 | [Recurrence](ProjectB/Recurrence.lean) · [Dense](ProjectB/Dense.lean) | 归一化递推的几何累加和固定程序的次幂损失 | 从真实电路推到该标量递推、那里的固定常数 |
 | [Flags](ProjectB/Flags.lean) · [Moments](ProjectB/Moments.lean) | 三态矩阵单位拼接、去标、整商增量与分秩二项式矩 | 寄存器的全局布局、短步费用与窗恢复算法 |
@@ -42,6 +43,6 @@ lake env python ../verification/check_lean.py
 
 ### 归一化说明
 
-项目包括 23 个模块、121 条具名引理和定理。`Dense.close_normalized` 核对主定理所用的 $\sqrt{\log x}$ 势函数。`Recurrence.close_normalized` 保留较早的自然对数势函数 $\sqrt{\log x\log\log x}$。对足够大的参数，两者分别与论文加平移、以 2 为底的势函数相差常数因子。有限基例用固定倍率归一，保证小规模直接分支满足给定前提。将一次递推的加法项吸收进固定系数后，若子问题的对数长度至多为父问题的 $r^2$ 倍且 $0\le r<1$，总指数系数从 $A$ 增至 $A/(1-r)$。函数 $T$ 在量化 $\varepsilon$ 之前已经固定。
+项目包括 24 个模块、124 条具名引理和定理。`Dense.close_normalized` 核对主定理所用的 $\sqrt{\log x}$ 势函数。`Recurrence.close_normalized` 保留较早的自然对数势函数 $\sqrt{\log x\log\log x}$。对足够大的参数，两者分别与论文加平移、以 2 为底的势函数相差常数因子。有限基例用固定倍率归一，保证小规模直接分支满足给定前提。将一次递推的加法项吸收进固定系数后，若子问题的对数长度至多为父问题的 $r^2$ 倍且 $0\le r<1$，总指数系数从 $A$ 增至 $A/(1-r)$。函数 $T$ 在量化 $\varepsilon$ 之前已经固定。
 
 The theorem on the recurrence is conditional on its explicit scalar inequalities. The machine proofs never treat finite computations as asymptotic bounds.

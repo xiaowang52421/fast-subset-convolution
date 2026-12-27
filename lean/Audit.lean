@@ -45,6 +45,9 @@ import ProjectB
 #print axioms ProjectB.Cover.halves
 #print axioms ProjectB.Cover.exhausted
 #print axioms ProjectB.Cover.schedule
+#print axioms ProjectB.Deformation.repeat_period
+#print axioms ProjectB.Deformation.factorial_projection
+#print axioms ProjectB.Deformation.drop_filter
 #print axioms ProjectB.Dense.contract
 #print axioms ProjectB.Dense.subpower
 #print axioms ProjectB.Dense.close_normalized

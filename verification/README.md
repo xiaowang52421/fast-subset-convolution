@@ -16,7 +16,7 @@ python -B -X utf8 verify.py --long
 
 两条验证命令可任选其一。第二条比第一条多验证整系数分块乘法的 53、86、128、129 四个长度。可用 `--cxx` 指定编译器路径。C++ 文件在临时目录中编译并执行，失败会终止验证。固定随机种子写在各测试文件中。可按 `python -B -m tests.finite` 的形式单跑一个 Python 模块。
 
-[完整测试输出](tests.txt) · [Lean 构建与公理](lean.txt) · [Lean 环境及前提](../lean/README.md) · [主稿复核](../Docs/independent_review.md) · [附录复核](../Docs/secondary_audit.md) · [覆盖复核](../Docs/cover_audit.md)
+[完整测试输出](tests.txt) · [Lean 构建与公理](lean.txt) · [Lean 环境及前提](../lean/README.md) · [主稿复核](../Docs/independent_review.md) · [附录复核](../Docs/secondary_audit.md) · [覆盖复核](../Docs/cover_audit.md) · [盒乘复核](../Docs/box_review.md)
 
 ## 最小可运行例子
 
@@ -61,8 +61,10 @@ assert [z % 6 for z in h] == [5, 4, 5, 1]
 | [cover_bound_checks.py](../tests/cover_bound_checks.py) | 附录 E 的 3,288 次混合差分、107 个有限评价基、59 个非空高阶截面 | 投影式取整数幂精确比较 |
 | [linear_cover_xor.py](../tests/linear_cover_xor.py) | 636,112 次入射，有 328 个非常值掩码，另比对 2,044 个整数异或结果 | 省略掩码时会错 1,167 个输出 |
 | [overlap.py](../tests/overlap.py) | [带权秩卷积](../src/overlap.py)与异或各 2,794 项，二次商环 3,465 项 | 非交换权重错置到左侧有 1,170 项不符。二次商环换回原基后扩环非常数坐标全部为零 |
+| [deformation.py](../tests/deformation.py) | 升根后插值的 5,139 项，含零因子的分量 CRT 合并 1,372 项 | 只取零阶会错 970 项。31 组有多于一个非零分量，497 个零分量也参与运算 |
+| [box_check.py](../tests/box_check.py) | 模 8 和模 27 的二次扩环中检查 12,960 项，模 216 检查 8,640 组三次余式 | 降幅遗漏导致 1,258 项错误。另检查了 216 个根差、1,728 个三元组及 720 个非零分量的逆 |
 
-其中 endpoints、tagged_power、fourier_level、box、local_obstruction、exact_buckets、pair_check、cover_bound_checks 和 linear_cover_xor 的核对程序由另行复核的项目内智能体独立编写。负对照故意破坏一个因子或操作，用于判断试验能否捕捉该类错误。
+其中 endpoints、tagged_power、fourier_level、box、local_obstruction、exact_buckets、pair_check、cover_bound_checks、linear_cover_xor 和 box_check 的核对程序由另行复核的项目内智能体独立编写。负对照故意破坏一个因子或操作，用于判断试验能否捕捉该类错误。
 
 ### 输入规模
 
