@@ -16,7 +16,7 @@ python -B -X utf8 verify.py --long
 
 两条验证命令可任选其一。第二条比第一条多验证整系数分块乘法的 53、86、128、129 四个长度。可用 `--cxx` 指定编译器路径。C++ 文件在临时目录中编译并执行，失败会终止验证。固定随机种子写在各测试文件中。可按 `python -B -m tests.finite` 的形式单跑一个 Python 模块。
 
-[完整测试输出](tests.txt) · [Lean 构建与公理](lean.txt) · [Lean 环境及前提](../lean/README.md) · [复核意见](../Docs/independent_review.md)
+[完整测试输出](tests.txt) · [Lean 构建与公理](lean.txt) · [Lean 环境及前提](../lean/README.md) · [主稿复核](../Docs/independent_review.md) · [附录复核](../Docs/secondary_audit.md)
 
 ## 最小可运行例子
 
@@ -52,9 +52,13 @@ assert [z % 6 for z in h] == [5, 4, 5, 1]
 | [amplified.py](../tests/amplified.py) | 附录 A 的 858 个距离权值，10,800 个长符号与逆，三组查询在四词网格上的 216 个基输入 | 按位对照三态交换子与显式矩阵。省略交换有 102 个输入不符 |
 | [color.py](../tests/color.py) | 二、三进颜色共 1,600 次交换，模 72 的二阶截断环上 4,097 条带权边 | 插值只用于索引域。记录了 103 次中间重色，完整交换后恢复互异 |
 | [transfer.py](../tests/transfer.py) | 祖先时钟、私有阶数、两层系数树及连续秩合并 | 在 512 个独立时钟上核对 81,920 项。全局正逆各 19,151 项。只保留一个私有初态时有 1,575 项不符 |
-| [local_obstruction.py](../tests/local_obstruction.py) | 854 个平移子阵的整数行列式，另构造 128 阶满秩例 | 一条半径为 1 的线路容量只有 104。此障碍只限制附录 C 所述的编码 |
+| [local_obstruction.py](../tests/local_obstruction.py) | 854 个平移子阵的整数行列式，另构造 128 阶满秩例。复算四维所有 167 个非空下理想和半径边界的精确符号 | 一条半径为 1 的线路容量只有 104。此障碍只限制附录 C 所述的编码 |
+| [rounded.py](../tests/rounded.py) | 112 棵模 72 系数树、1,175 个分圆作用和 2,452 次折回列星，4,096 行上的 8 次提升矩阵根 | 共核对 491,520 项。省略补边常数后有 206,120 项不符 |
+| [exact_buckets.py](../tests/exact_buckets.py) | 在整数上逐层核对 728 棵树的路径数与取整界 | 454,302 次越界舍弃均无损失。只留形式次数至 $u$ 会有 5,395 项不符 |
+| [pair_check.py](../tests/pair_check.py) | 3,336 个四字母自由矩形上显式完成向量和协向量的同步换基 | 440 个矩形的子空间配对退化，仍可扩为完整可逆换基 |
+| [generalized.py](../tests/generalized.py) | 95,421 个广义二项式逆矩阵的条目 | 把负整数指数一律改为 0 后有 37,628 项不符 |
 
-其中 endpoints、tagged_power、fourier_level、box 和 local_obstruction 的核对程序由另行复核的项目内智能体独立编写。负对照故意破坏一个因子或操作，用于判断试验能否捕捉该类错误。
+其中 endpoints、tagged_power、fourier_level、box、local_obstruction、exact_buckets 和 pair_check 的核对程序由另行复核的项目内智能体独立编写。负对照故意破坏一个因子或操作，用于判断试验能否捕捉该类错误。
 
 ### 输入规模
 

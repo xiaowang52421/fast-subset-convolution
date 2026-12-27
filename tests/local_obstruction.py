@@ -50,3 +50,29 @@ matrix = [[int(j == y.bit_count() + s.bit_count() + z.bit_count()
 assert len(matrix) == len(cols) == 128 and determinant(matrix) == 1
 assert 4 * len(ball(5, 3)) == 104
 print("854 translated minors (+650, -204); rank witness 128 with capacity 104")
+
+
+def signed_minors():
+    def check(family, c):
+        value = determinant([[int(not ((x ^ c) & z)) for x in family] for z in family])
+        assert value == (-1)**sum((z & ~c).bit_count() for z in family)
+        return value
+
+    signs = Counter()
+    for mask in range(1, 1 << 16, 2):
+        family = [x for x in range(16) if mask >> x & 1]
+        if all(mask >> (x ^ (1 << j)) & 1 for x in family
+               for j in range(4) if x >> j & 1):
+            for c in range(16):
+                signs[check(family, c)] += 1
+    assert signs == Counter({1: 1544, -1: 1128})
+    extra = 0
+    for n in (2, 4, 6):
+        for c in range(1 << n):
+            check(ball(n, n//2), c)
+            extra += 1
+    print(f"Translated minor signs: {sum(signs.values())//16} nonempty lower ideals, "
+          f"{signs[1]} positive and {signs[-1]} negative; {extra} half-radius cases")
+
+
+signed_minors()

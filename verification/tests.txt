@@ -114,5 +114,21 @@ Global consecutive-rank combination: 19151 zeta, 19151 inverse entries
 
 [tests.local_obstruction]
 854 translated minors (+650, -204); rank witness 128 with capacity 104
+Translated minor signs: 167 nonempty lower ideals, 1544 positive and 1128 negative; 84 half-radius cases
+
+[tests.rounded]
+Rounded degrees: 112 trees, 406816 strict roundings, 108240 omitted terms; cutoff u broke 306 entries
+Cyclotomic actions: 1175 phases, 2452 stars, 701 mixed nonzero exponents
+Lifted order-8 pencil: 491520 entries over 4096 independent rows; omitting constants broke 206120
+
+[tests.exact_buckets]
+Integer path counts: 728 trees, 12323 split orders, 454302 discarded merges, 5395 wrong-cutoff mismatches
+
+[tests.pair_check]
+p=2: 504 simultaneous frame changes, 56 singular restrictions
+p=3: 2832 simultaneous frame changes, 384 singular restrictions
+
+[tests.generalized]
+Generalized binomial selector: 95421 entries; clamping a negative exponent to zero broke 37628
 
 All finite checks passed.

@@ -1,0 +1,307 @@
+\section{Reducing the dependence on the step bound}\label{a:order}
+
+We retain Appendix~\ref{a:moment} as a simpler independent proof.
+Here we reduce the power of $1+u$ by using a different coefficient
+circuit, smaller clock operations and a single update of the vector
+of orders. All matrix identities are integral.
+
+\begin{theorem}\label{th:smallorder}
+Let $0\le u\le n$. The entire list $E_0 v,\ldots,E_u v$ takes
+\begin{equation}\label{eq:smallorder}
+              N(1+n)^\beta(1+u)^2\Fexp n
+\end{equation}
+operations and control steps. In particular the two independent
+windows in Theorem~\ref{th:steps} may have width
+$\max(1,\floor{n^{1/10}})$ at cost $N\sqrt n\,\Fexp n$.
+A dyadic choice of width $\Theta(n^{(\sqrt2-1)/4})$ also works.
+\end{theorem}
+
+\subsection{A selector for a directed matching}
+Use $\ell$ tags. In this appendix a \emph{role} maps any selected leaf
+$j$ to one of at most $\ell$ physical registers $v(j)$, possibly the
+same for many leaves. We need the tagged sum of an operator on that
+register. Assign each register a diagonal indicator of some of its
+states. The analogue of $C_y$ in \eqref{eq:ancestor} uses these
+indicators. For fixed register states it is a tagged identity sum on
+a subset, computable at cost $(1+\ell)^\beta\Fexp\ell$ per entry.
+
+Suppose instead each register is assigned a directed matching, with
+all sources and targets distinct and no loops. Pair the two states of
+each edge and take the remaining states singly. The sum of all
+matching operators on the distinct registers costs the same per
+entry by the active-pair procedure. This also permits different
+alphabet sizes and numbers of pairs. The traversal maintains the
+address offset, the stride differences of the chosen pairs and the
+active list. Registers with a single choice of part are always active
+binary registers and can be recorded first. All other branching has
+at least two children. A part with $k'$ pairs has $2^{k'}$ entries,
+paying for $O(1+k')$ setup. Apply \eqref{eq:ancestor} with the
+projectors onto all the sources. Each matching $A$ and its projector
+$P$ satisfy $AP=A$, $PA=0$, so the result is the requested tagged sum.
+
+Any partial permutation is a sum of its fixed-point projector and at
+most three directed matchings. Indeed each nontrivial component is a
+path or cycle with degree at most two, allowing parallel edges on a
+two-cycle. Use alternating colors, with a third for the last edge if
+necessary. This costs a constant number of selectors. A constant or polylogarithmic number
+of possible roles on the same register may be handled by splitting
+the selected leaves by role first. We will also condition on read-only
+coordinates. For each fixed tuple of these coordinates, the selected
+registers and the index lists can be assembled in polynomial time in
+$\ell$ and $u$ before the tag traversal. We give the absorption of
+this setup cost at the end.
+
+\subsection{Disjoint stars in a register}
+A further permissible operator is a collection of column stars on
+disjoint sets of states. A star sends one source to the sum of the
+states in a target set. A common sign can be added. Remove a possible
+loop by a diagonal projector. Split the remaining targets into parts
+of distinct power-of-two sizes and, if needed, bisect a part once
+so that twice its size fits the state set of that star. For $d$ available states, at most one original part
+exceeds $d/2$. After bisection there are at most three parts of
+any one size. Thus $O(\log(2+d))$ lists suffice, with disjoint stars of
+a common part size in each list.
+
+For a part of size $2^k$ take $2^{k+1}$ states within the star's
+available set. Include the source and all targets in the part, and
+use any of the other states there as fillers. Relabel the source
+$0\,0^k$ and the targets $1\,\{0,1\}^k$. The matrix on this subcube
+is
+\[
+              e_{10}\otimes
+                   \bigl((e_{00}+e_{10})^{\otimes k}\bigr).
+\]
+It is zero off the subcube. Each digit factor, extended by zero on
+unused states, is a sum of a constant number of partial permutations.
+For a list use the direct sum of those digit factors, preserving
+the respective subcubes. Different digit factors commute on that
+whole register, even if two leaves point to the same register.
+Consequently their tagged sums can be joined by \eqref{eq:join}.
+The same argument applies to row stars by transposition. This costs
+only a fixed power of $\log(2+d)$ times the preceding per-entry bound,
+where $d$ may be taken to be the maximum alphabet size. There is no
+per-site padding of the original volume.
+
+\subsection{Cyclotomic operations at a clock}
+At a sum of formal order $s>1$, write $s=\prod_i q_i$ with pairwise
+coprime prime powers $q_i=p_i^{a_i}$. Use the tensor product over
+$\ZZ$ of the rings $\ZZ[T_i]/\Phi_{q_i}(T_i)$ and take
+$\rho=\prod_i T_i$. Its rank is $\prod_i\varphi(q_i)=\varphi(s)$.
+The map sending the $T_i$ to primitive complex roots of these orders
+is injective. Indeed their product has order $s$ by coprimality,
+so the image contains the full ring generated by that primitive
+root and the two free ranks agree. Equivalently one can check the
+clock identities on all componentwise primitive complex roots and
+use injectivity of their tensor evaluation over $\QQ$.
+The integral Gaussian-binomial identity in Lemma~\ref{lem:root}
+therefore applies to this representation.
+
+For the diagonal clock condition on its read-only cycle value $a$.
+The coefficient action is multiplication by $\prod_i T_i^a$.
+For one $q=p^e$, put $b=q/p$. The basis powers are $0,\ldots,(p-1)b-1$.
+Shift their exponents by $a$ modulo $q$. The exponents landing in
+the basis give a partial permutation. An exponent $(p-1)b+t$,
+$0\le t<b$, gives the negative of the sum of the $p-1$ basis
+vectors of residue $t$ modulo $b$. For each output residue there is
+at most one such source by injectivity of the cyclic shift. There is
+also at most one such source within each input residue. The arrows
+between input and output residues form a partial permutation. Split
+its non-loop arrows into three matchings and its loops into a separate
+class. In one matching, the union of the two residue blocks of each
+arrow gives disjoint state sets for the stars. For a loop use its
+own block, separating the diagonal entry. Thus the star procedure
+applies, including $p=2$. A one-state component can be treated by
+its scalar sign.
+
+Distinct prime powers act on disjoint coordinates with a common
+read-only $a$. In the tagged application combine them by a balanced
+product with at most logarithmically many factors. In an ordinary
+untagged application just sweep those components. In each such sweep
+there are at most twice the dimension many nonzero entries in a
+prime-power matrix, since at most $b$ columns fold to $p-1$ targets.
+Both applications have only a polylogarithmic overhead. The other
+clock operations, including a cyclic shift restricted to a chosen
+set of columns, are partial permutations.
+
+\subsection{Exact order in the data, rounded degree in the circuit}
+We now separate two integers that were equal in
+\eqref{eq:treedp}. The true order is tracked by a single shift $S$
+on the vector of orders $0,\ldots,u$, sending $t$ to $t+1$ and
+annihilating the last state. On a block of $\ell$ physical bits use
+the commuting substitutions
+\[
+                X_j=S\otimes R_j,\qquad S^{u+1}=0.
+\]
+The formal degree is used only to specify the lengths of the root
+clocks. It may overestimate the true order. Work with $1\le u\le n$,
+and put $K=\max(1,\ceil{\log_2 n})$. Form the positive grid
+\[
+       b_0=1,\qquad b_{i+1}=b_i+\floor{b_i/K}+1.
+\]
+Round an integer $x\ge1$ to the first grid value $\tau(x)\ge x$.
+For $b_i<x\le b_{i+1}$,
+\[
+ b_{i+1}\le (1+1/K)(b_i+1)\le(1+1/K)x.
+\]
+Also $b_{i+1}>(1+1/K)b_i$. Thus the number of grid points used up to
+$4u$ is $O(K\log(2+u))$.
+
+Use a balanced tree of height at most $K$ on the bits of a block,
+with a common shape obtained by padding to the next power of two.
+The coefficient at degree zero is always one and only used for copying.
+A real leaf has the single positive bucket $X_j$ of degree one.
+At a padded leaf put zero in that bucket. For each pair of positive
+child buckets $a,b$ form a term of formal degree $d=\tau(a+b)$ and
+omit the term if $d>4u$. A single positive child with the other child
+of degree zero is copied into its own bucket. Sum the terms of the
+same formal degree by a fixed balanced tree. One can keep all grid
+positions, using the zero matrix for an empty sum. A product term
+has a new $d$-cycle with the first $a$ edges carrying the left pencil,
+the next $b$ carrying the right and the remaining $d-a-b$ carrying
+identity. A turn from every starting state gives the desired product,
+and all previously required commutations are preserved. In particular,
+padding need not introduce a long chain of gates.
+
+After the last ordinary level lift each positive bucket of degree $d$
+to degree $D=4u$ by a cycle with $d$ edges carrying its pencil and
+the other $D-d$ carrying identity, or copy if $d=D$. Add the lifted
+buckets at degree $D$. The zero-order identity will be added separately.
+Call the resulting pencil $M$. The clock construction is valid because
+all substitutions act on a data factor disjoint from all clocks and
+the $X_j$ commute.
+
+To check truncation, first consider the computation on formal
+monomials before substituting the shifts. A nonempty subset has one
+route, determined by its intersections with the two child subtrees.
+After $r$ ordinary levels, a surviving monomial of true degree $t$
+has formal degree at most $(1+1/K)^r t$. This follows at once by
+adding the child bounds before rounding, and holds also for a copy.
+The bound holds at a first prospective omission as well. If $t\le u$,
+each subtree on its route has degree at most $u$, so
+$(1+1/K)^K u\le \mathrm e u<4u$ prevents any omission.
+Monomials with $t>u$ evaluate to zero under the shifts. The final
+lift preserves the polynomial. We obtain the exact identity
+\begin{equation}\label{eq:rounded}
+             I+M^D
+       = I_{\rm clocks}\otimes\prod_{j=1}^{\ell}(I+S\otimes R_j).
+\end{equation}
+The identity on the left is added to the completed power. In
+particular we never discard a built pencil on the ground that its
+power vanishes.
+
+\subsection{The cost of one affine stage}
+Write $B=O(\log^2(2+n))$ for a bound on the number of buckets. Each
+node uses $O(B^2)$ clock registers, each with $O(\log(2+n))$ bits.
+We describe a cost per entry of
+$(1+\ell)^\beta\Fexp n$ for one application of $M$, including the
+constant part introduced by padding.
+
+First consider the coefficient of a real leaf. As in
+\eqref{eq:transfer}, transfer between levels with the bucket indices
+as matrix indices. Fix the child and parent bucket and the side. This
+time several terms can fall into the same parent bucket. There are
+at most $B+1$ choices for the other bucket, including zero.
+For a fixed choice, the path consists of a restricted shift or copy
+followed by the unique sequence of addition coefficients in the
+balanced sum. Each operation on the path is one of the clock roles
+already implemented, and each role uses a different register from
+the others. For a given role, every ancestor has the same local
+description. Different leaves of the same ancestor may refer to
+the same clock in this role. This is precisely the matching and
+star setting above. Finish the ordered product for fixed choices
+by \eqref{eq:join}, then add over choices and sides. Paths that do
+not exist give zero. The final lift and sum form one additional level.
+
+For detail on combining levels, fix the two boundary bucket indices
+of an interval of levels. Split the interval at its middle, sum over
+the at most $B$ intermediate indices and use \eqref{eq:join} on
+the two subintervals at each index. Clocks in the two intervals are
+disjoint, so the cross-index commutation holds even for leaves
+sharing ancestors. With $O(1+K)$ levels, the number of single-level
+invocations for this entry is at most
+\[
+       (4B)^{\ceil{\log_2(2+K)}}=
+               2^{O((\log\log(4+n))^2)}\le \Fexp n .
+\]
+The polylogarithmic work of one level fits the same loss. Starting
+at bucket one and ending at $D$ gives the tagged sum of the variable
+coefficient operators. Join with the $R_j$ and use $e_{11}^{(j)}$
+to remove the tags as in Appendix~\ref{a:moment}. The common shift
+$S$ is applied just once to this sum.
+
+Now account for every identity edge used as padding. Fix a starting
+level and a pair of child buckets with $d>a+b$. At each relevant
+node $v$ the new constant term is the restricted cycle shift $Y_v$
+on the final $d-a-b$ edges. It travels through that node's addition
+path and then through all the upper transfer levels. These paths are
+computed exactly as for a variable, now with a tag at each starting
+node. There are fewer than $2\ell$ such nodes in one layer.
+A final-lift padding is treated the same way.
+To remove these tags, define an integer diagonal $D_v$ on the
+starting cycle whose entries increase by one across each edge of
+$Y_v$. This is possible because the support is a proper interval
+of a cycle. For an interval of $r$ edges assign $0,1,\ldots,r$ to
+its successive vertices and zero elsewhere. Then
+$[D_v,Y_v]=Y_v$. No later coefficient in that path touches the
+starting cycle. The other nodes in the same batch have different
+starting cycles, so \eqref{eq:untag} applies. A tagged sum of the
+diagonals takes $O(\log(2+n))$ tagged indicator sums by binary
+expansion. Adding over $O((K+1)(B+1)^2)$ choices accounts for the
+entire affine constant. A zero at an original leaf contributes nothing.
+This construction includes all padding contributions even on paths
+whose final polynomial has zero value.
+
+\subsection{Volume, uniformity and consequences}
+To be explicit, take $L=\ceil{\log_2(4+n)}$. The grid has at most
+$8L^2$ relevant points, since $(1+1/K)^K\ge2$.
+A block padded to fewer than $2\ell$ leaves needs at most
+$1024\ell L^4$ registers for its term cycles, addition clocks and
+last lift. Indeed per node at most $(B+1)^2$ terms are built and at
+most as many additions, for $B\le8L^2$. Each register has size at
+most $(4u)^2$ and there is room within $8L$ bits per register.
+At most $2\ell$ three-state tags are needed at any time and their
+rows are reused after the completed sums. Thus $2^{14}\ell L^5$
+idle bits suffice, including rounding. For large $n$ use blocks of
+length $\ell=\floor{n/(2^{16}L^5)}$, with a possibly shorter final
+block. At length zero in this rule use the direct degree program,
+a bounded initial case. Other bits supply all the independent rows.
+The final batch of padded rows increases volume by at most a factor
+two. The order vector has $u+1$ entries and is counted separately.
+
+The regular matrices of prime-power shifts, partitions into matchings,
+star subcubes and stride lists can be tabulated before any data pass
+in polynomial time in $n$. For each read-only assignment, grouping
+the actual registers and indexing their prepared lists costs
+$O((1+\ell)\log^{O(1)}(2+n))$ by sorting pointers or using the known
+ancestry. Each local register description, even for a large alphabet,
+is accessed by index; it is never regenerated per assignment. Use as
+many three-state tags as real starting positions, with unused tags as
+spectators. Their volume absorbs this list preparation. The active-pair
+traversal uses no per-pattern scan of a large alphabet. Enumerate other
+slots by mixed-radix strides, omitting one-state coordinates. All
+local integer weights have polynomial bit size. Larger tables already
+used by a single-step call are charged to that call.
+
+Starting the order vector at $(v,0,\ldots,0)$, apply
+\eqref{eq:rounded} separately to each block, restoring the idle rows
+before changing blocks. The factors commute across blocks and their
+product has coefficient $E_h$ at $S^h$. There are only
+$O(\log^5(2+n))$ blocks. Each takes $4u$ stages on $O(N(1+u))$ entries
+at cost $(1+n)^\beta\Fexp n$ per entry. This proves
+\eqref{eq:smallorder}. For $u=0$ simply copy the input.
+
+Put $\theta=(\sqrt2-1)/4$. Since $\beta+2\theta=1/2$, the argument
+of Section~\ref{s:step} works for any specified width $b=O(n^\theta)$.
+One integer rule is $b=2^{\floor{(\sqrt{2l^2}-l)/4}}$ for
+$l=\floor{\log_2 n}$. The simpler integer tenth root also suffices.
+This proves Theorem~\ref{th:smallorder}.
+\qed
+
+One further consequence concerns Appendix~\ref{a:central}.
+The sum $\sum_h E_h u_h$ is obtained by transposition of the list
+map in \eqref{eq:smallorder}, conjugated by complementation on
+input and output addresses since $E_h^\tr$ is its complement
+conjugate. The whole run therefore costs $Nn^\beta b^2\Fexp n$
+including \eqref{eq:dtable}. In Corollary~\ref{cor:central} one may
+replace $b^{15}$ in the definition of $W$ by $b^2$, since
+$(W/b)n^\beta b^2\Fexp n=O(n)$ and the short runs still fit.

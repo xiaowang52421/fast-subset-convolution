@@ -13,7 +13,7 @@ import sympy
 ROOT = Path(__file__).resolve().parent
 TESTS = ("symbolic", "finite", "routing", "spectral", "flags", "endpoints",
          "tagged_power", "fourier_level", "box", "correction",
-         "amplified", "color", "transfer", "local_obstruction")
+         "amplified", "color", "transfer", "local_obstruction", "rounded", "exact_buckets", "pair_check", "generalized")
 
 
 def verify(long: bool, compiler: str):

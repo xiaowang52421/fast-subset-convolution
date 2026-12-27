@@ -3,11 +3,23 @@ import ProjectB
 /-! Axiom audit for every named theorem and lemma in this snapshot. -/
 #print axioms ProjectB.Ball.expand
 #print axioms ProjectB.Ball.factor
+#print axioms ProjectB.Ball.signed_minor
 #print axioms ProjectB.Ball.translated_minor
 #print axioms ProjectB.Bands.pair_sum
 #print axioms ProjectB.Bands.step
 #print axioms ProjectB.Bands.telescope
 #print axioms ProjectB.Bands.find_scale
+#print axioms ProjectB.Bucket.exists_grid
+#print axioms ProjectB.Bucket.increments
+#print axioms ProjectB.Bucket.doubles
+#print axioms ProjectB.Bucket.grid_count
+#print axioms ProjectB.Bucket.lower
+#print axioms ProjectB.Bucket.interval
+#print axioms ProjectB.Bucket.one_le_factor
+#print axioms ProjectB.Bucket.round_bound
+#print axioms ProjectB.Bucket.route_bound
+#print axioms ProjectB.Bucket.growth
+#print axioms ProjectB.Bucket.keep
 #print axioms ProjectB.Interpolation.lagrange_unit
 #print axioms ProjectB.Interpolation.fixed_certificate
 #print axioms ProjectB.Clock.sum_preserves
@@ -49,6 +61,11 @@ import ProjectB
 #print axioms ProjectB.LocalUnit.simultaneous
 #print axioms ProjectB.Moments.short_moments
 #print axioms ProjectB.Moments.grouped
+#print axioms ProjectB.Padding.periodic
+#print axioms ProjectB.Padding.compatible
+#print axioms ProjectB.Padding.turn
+#print axioms ProjectB.Padding.restores
+#print axioms ProjectB.Padding.extract
 #print axioms ProjectB.Pascal.shifted_row
 #print axioms ProjectB.Pascal.factor
 #print axioms ProjectB.Pascal.det_nodes

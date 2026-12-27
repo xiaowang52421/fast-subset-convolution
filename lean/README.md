@@ -35,7 +35,8 @@ lake env python ../verification/check_lean.py
 | [Flags](ProjectB/Flags.lean) · [Moments](ProjectB/Moments.lean) | 三态矩阵单位拼接、去标、整商增量与分秩二项式矩 | 寄存器的全局布局、短步费用与窗恢复算法 |
 | [Pascal](ProjectB/Pascal.lean) · [Combined](ProjectB/Combined.lean) | 连续节点二项式矩阵行列式为 1，选择器、升秩与 zeta 换序及全局合并公式 `packed_row` | 这里用同一选择器的非负上标实现，预制和扫描的代价由正文核算 |
 | [Transfer](ProjectB/Transfer.lean) | 非交换系数矩阵上的私有阶数恢复与重复祖先的交换子选择 | 系数树路径的编译及体积计数 |
-| [Ball](ProjectB/Ball.lean) | 任意向下封闭族的异或平移子阵行列式为正负 1 | 给定包含关系的线性扩张和向下封闭性。编码秩比较及渐近尾界由附录 C 给出 |
+| [Ball](ProjectB/Ball.lean) | 任意向下封闭族的异或平移子阵行列式的精确符号及绝对值为 1 | 给定包含关系的线性扩张和向下封闭性。编码秩比较及渐近尾界由附录 C 给出 |
+| [Bucket](ProjectB/Bucket.lean) · [Padding](ProjectB/Padding.lean) | 网格每 $K$ 步至少翻倍，真阶数不超过 $u$ 的单项式在 $K$ 层内的形式次数不超过 $4u$，补恒等边的循环矩阵及势差为 1 的去标交换子 | 按树组成整个仿射矩阵、分圆局部置换和行预算由附录 D 证明 |
 
 ### 归一化说明
 

@@ -1,5 +1,6 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Building ProjectB/Bands
+Building ProjectB/Bucket
 Building ProjectB/Flags
 Building ProjectB/Integral
 Building ProjectB/Interpolation
@@ -17,14 +18,27 @@ Building ProjectB/Moments
 Building ProjectB/Transfer
 Building ProjectB/Combined
 Building ProjectB/LocalUnit
+Building ProjectB/Padding
 Building ProjectB
 'ProjectB.Ball.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Ball.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Ball.signed_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Ball.translated_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.find_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bucket.exists_grid' does not depend on any axioms
+'ProjectB.Bucket.increments' depends on axioms: [propext]
+'ProjectB.Bucket.doubles' depends on axioms: [propext, Quot.sound]
+'ProjectB.Bucket.grid_count' depends on axioms: [propext, Quot.sound]
+'ProjectB.Bucket.lower' does not depend on any axioms
+'ProjectB.Bucket.interval' depends on axioms: [propext, Quot.sound]
+'ProjectB.Bucket.one_le_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bucket.round_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bucket.route_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bucket.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bucket.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Interpolation.lagrange_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Interpolation.fixed_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Clock.sum_preserves' depends on axioms: [propext]
@@ -66,6 +80,11 @@ Building ProjectB
 'ProjectB.LocalUnit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.short_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Padding.periodic' depends on axioms: [propext]
+'ProjectB.Padding.compatible' does not depend on any axioms
+'ProjectB.Padding.turn' depends on axioms: [propext, Quot.sound]
+'ProjectB.Padding.restores' depends on axioms: [propext, Quot.sound]
+'ProjectB.Padding.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Pascal.shifted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Pascal.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Pascal.det_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -109,4 +128,4 @@ Building ProjectB
 'ProjectB.Transfer.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed: 18 modules, 91 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Passed: 20 modules, 108 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

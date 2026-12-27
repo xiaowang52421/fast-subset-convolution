@@ -333,7 +333,9 @@ whole $D$-axis Fourier kernel there. The first $P$ slot is always the
 participating private slot. This costs $D$ calls at length $f$ for
 each used word and no such calls at unused words. Since $s\ge m$,
 the cost per incident label is bounded by $\sqrt f\,\Fexp{m+f}$.
-This also pays for the address movements in charged rectangles.
+This pays for the Fourier junction and its address movements.
+The letter programs still incur the preceding $O(m^\beta M(m)
+\Fexp{m+f})$ charge.
 
 Use the small method for $s\le m^\alpha$ and the large one otherwise,
 up to constant-factor rounding. The identities

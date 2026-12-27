@@ -65,8 +65,8 @@ theorem factor (c : Finset ι) : minor L c = lower L c * upper L := by
     exact ⟨k, mem_filter.mpr ⟨mem_univ _, hk ▸ mem_powerset.mp ht⟩, hk⟩
 
 include order closed in
-theorem translated_minor (c : Finset ι) :
-    (minor L c).det = 1 ∨ (minor L c).det = -1 := by
+theorem signed_minor (c : Finset ι) :
+    (minor L c).det = (-1 : ℤ) ^ (∑ i : I, (L i \ c).card) := by
   have hL : (lower L c).IsLowerTriangular := by
     intro i j hij
     exact ite_eq_right fun h => not_le.mpr (show i < j from hij) (order j i h)
@@ -76,11 +76,19 @@ theorem translated_minor (c : Finset ι) :
   rw [factor L order closed, Matrix.det_mul, Matrix.det_of_isLowerTriangular _ hL,
       Matrix.det_of_isUpperTriangular hU]
   simp [upper, lower, coeff]
-  rw [← mul_self_eq_one_iff, ← Finset.prod_mul_distrib]
-  refine prod_eq_one fun i _ => ?_
-  rw [← Finset.prod_mul_distrib]
-  refine prod_eq_one fun k _ => ?_
-  unfold slope
-  split <;> simp
+  rw [← Finset.prod_pow_eq_pow_sum]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  have h : (L i \ c) = (L i).filter (fun j => j ∉ c) := by
+    ext j
+    simp
+  rw [h, ← Finset.prod_const, Finset.prod_filter]
+  refine Finset.prod_congr rfl fun j _ => ?_
+  by_cases hj : j ∈ c <;> simp [slope, hj]
+
+include order closed in
+theorem translated_minor (c : Finset ι) :
+    (minor L c).det = 1 ∨ (minor L c).det = -1 := by
+  rw [signed_minor L order closed, ← mul_self_eq_one_iff, ← mul_pow]
+  simp
 
 end ProjectB.Ball

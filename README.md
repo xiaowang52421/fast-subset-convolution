@@ -2,7 +2,7 @@
 
 **王祎慜（xiaowang5242）** · 6.3 Astra Algorithm Research · Project B · AI-assisted
 
-[中文数学证明](pdf/Proof-zh.pdf) · [English manuscript](pdf/Astra-Subset-Convolution.pdf) · [论文源码](paper/) · [文献与版本](Docs/literature.md) · [引用](CITATION.cff) · [BibTeX](CITATION.bib) · [版权](COPYRIGHT.md)
+[中文研究报告](pdf/ProjectB-zh.pdf) · [中文数学证明](pdf/Proof-zh.pdf) · [English manuscript](pdf/Astra-Subset-Convolution.pdf) · [论文源码](paper/) · [文献与版本](Docs/literature.md) · [引用](CITATION.cff) · [BibTeX](CITATION.bib) · [版权](COPYRIGHT.md)
 
 给定定义在 $n$ 元集合的所有子集上的两张表 $f,g$，一次求出全部 $2^n$ 个值
 
@@ -28,9 +28,9 @@ $$
 | 所有输入，全部输出 | 单一算法，$N n^{1+o(1)}$ 次环运算 | §1–7 |
 | 只算两个输入都参与的乘法 | 整数双线性公式长至多 $Nn\,2^{O(\log^* n)}$ | §2–3 |
 | 单步升秩、超立方体邻接矩阵乘向量 | $N n^{1-1/\sqrt2+o(1)}$ | §8、附录 A |
-| 同时计算第 0 至 $u$ 步升秩 | $N n^{1-1/\sqrt2+o(1)}(1+u)^{13}$ | 附录 B |
-| 两输入各限于至多 $\lfloor n^{1/64}\rfloor$ 个连续秩 | $N n^{1/2+o(1)}$，两窗位置可不同 | 附录 B |
-| 两输入都在中央秩带内，宽度由附录 B 明确定义 | $N n\,\mathrm{polylog}\,n$ | 附录 B.6 |
+| 同时计算第 0 至 $u$ 步升秩 | $N n^{1-1/\sqrt2+o(1)}(1+u)^2$ | 附录 A、D |
+| 两输入各限于至多 $\lfloor n^{1/10}\rfloor$ 个连续秩 | $N n^{1/2+o(1)}$，两窗位置可不同 | §8、附录 D |
+| 两输入都在中央秩带内，宽度由附录 B、D 明确定义 | $N n\,\mathrm{polylog}\,n$ | 附录 B.6、D.6 |
 | 有界边长截断多项式乘法 | 体积 $V$ 时为 $Vn^{1+o(1)}$ | §9 |
 
 对一般输入，**$O(Nn\,\mathrm{polylog}\, n)$、$O(Nn)$ 和平方根指数仍未解决**。构造的常数很大，本文没有声称在常用规模比经典实现快。
@@ -39,7 +39,7 @@ $$
 
 1. 先看第 2、3 节。两套整数编码让任意 $k$ 个命中段都能恢复同一批输入。按秩偏差分带的计数保证命中段足够多。单用普通逐位变换就能得到较弱的 $\widetilde O(Nn^{3/2})$ 版本。
 2. 第 4–7 节给出指数进一步下降的依据。重点检查共享矩阵根、退化子空间上的源与目的相位、真实行数、递归调用和清分母成本。
-3. 第 8 节的三态寄存器用于窄窗结论。全部输入的主定理不依赖这一步。第 9 节说明推广条件与已有方法的限制。附录 A、B 进一步降低升秩指数。附录 C 给出纯局部编码的维数限制，不能外推为一般复杂度下界。
+3. 第 8 节的三态寄存器用于窄窗结论。全部输入的主定理不依赖这一步。第 9 节说明推广条件与已有方法的限制。附录 A、B 进一步降低升秩指数。附录 D 将精确阶数与决定时钟长度的形式次数分开，支持 $O(n^{(\sqrt2-1)/4})$ 的窗宽。附录 C 给出纯局部编码的维数限制，不能外推为一般复杂度下界。
 
 ### 与已有工作的关系
 
@@ -47,7 +47,7 @@ $$
 
 ## 验证与审计
 
-[复现步骤和输入范围](verification/README.md) · [测试记录](verification/tests.txt) · [Lean 工程](lean/) · [公理核查](verification/lean.txt) · [项目内独立数学复核](Docs/independent_review.md) · [证明审计](Docs/audit.md)
+[复现步骤和输入范围](verification/README.md) · [测试记录](verification/tests.txt) · [Lean 工程](lean/) · [公理核查](verification/lean.txt) · [项目内独立数学复核](Docs/independent_review.md) · [附录续审](Docs/secondary_audit.md) · [证明审计](Docs/audit.md)
 
 从仓库根目录运行下列命令。测试需要 Python 和支持 C++23 的 g++。Lean 可单独构建。
 
@@ -56,7 +56,7 @@ python -m pip install -r requirements.txt
 python -B -X utf8 verify.py --long
 ```
 
-[有限扫描程序](src/scan.py)包含真实编码、命中、解码和线性图的转置，小规模使用直接稠密基例。C++ 穷举核验的是分秩消去。其他测试单独实现缩小的 Fourier 层、退化子空间和非交换盒乘。Lean 共 18 个模块、91 条具名声明，覆盖部分关键引理及给定前提的参数递推。完整门表生成与费用归纳仍需审阅论文。复核由同项目内另一 AI 智能体完成。
+[有限扫描程序](src/scan.py)包含真实编码、命中、解码和线性图的转置，小规模使用直接稠密基例。C++ 穷举核验的是分秩消去。其他测试单独实现缩小的 Fourier 层、退化子空间和非交换盒乘。Lean 共 20 个模块、108 条具名声明，覆盖部分关键引理及给定前提的参数递推。完整门表生成与费用归纳仍需审阅论文。另一 AI 智能体独立复核主稿，也参与了附录的部分推导。
 
 ## Fast subset convolution over arbitrary rings
 
