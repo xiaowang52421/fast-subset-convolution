@@ -1,6 +1,9 @@
 import ProjectB
 
 /-! Axiom audit for every named theorem and lemma in this snapshot. -/
+#print axioms ProjectB.Ball.expand
+#print axioms ProjectB.Ball.factor
+#print axioms ProjectB.Ball.translated_minor
 #print axioms ProjectB.Bands.pair_sum
 #print axioms ProjectB.Bands.step
 #print axioms ProjectB.Bands.telescope
@@ -20,6 +23,8 @@ import ProjectB
 #print axioms ProjectB.Clock.power_action
 #print axioms ProjectB.Clock.clock_restored
 #print axioms ProjectB.Clock.product_preserves
+#print axioms ProjectB.Combined.interchange
+#print axioms ProjectB.Combined.packed_row
 #print axioms ProjectB.Flags.separate
 #print axioms ProjectB.Flags.join
 #print axioms ProjectB.Flags.untag
@@ -44,6 +49,10 @@ import ProjectB
 #print axioms ProjectB.LocalUnit.simultaneous
 #print axioms ProjectB.Moments.short_moments
 #print axioms ProjectB.Moments.grouped
+#print axioms ProjectB.Pascal.shifted_row
+#print axioms ProjectB.Pascal.factor
+#print axioms ProjectB.Pascal.det_nodes
+#print axioms ProjectB.Pascal.selector
 #print axioms ProjectB.channel_expand
 #print axioms ProjectB.missing_sum
 #print axioms ProjectB.channel_on_subsets
@@ -79,3 +88,7 @@ import ProjectB
 #print axioms ProjectB.Clock.word_shift
 #print axioms ProjectB.Clock.skew_expansion
 #print axioms ProjectB.Clock.skew_sum_pow
+#print axioms ProjectB.Transfer.sandwich
+#print axioms ProjectB.Transfer.restore
+#print axioms ProjectB.Transfer.selector
+#print axioms ProjectB.Transfer.ancestor

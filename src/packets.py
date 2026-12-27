@@ -67,7 +67,7 @@ def crt_nodes(s, *, rank=None):
         e = 1
         while p**e < s:
             e *= 2
-        assert r % e == 0 and p**e <= s**4
+        assert r % e == 0 and p**e <= s**2
         factor = irreducible(p, e)
         f = [1]
         for _ in range(r // e):

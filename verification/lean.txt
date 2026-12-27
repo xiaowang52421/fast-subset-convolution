@@ -3,17 +3,24 @@ Building ProjectB/Bands
 Building ProjectB/Flags
 Building ProjectB/Integral
 Building ProjectB/Interpolation
+Building ProjectB/Pascal
 Building ProjectB/Rank
 Building ProjectB/Recurrence
 Building ProjectB/Repair
 Building ProjectB/Scan
 Building ProjectB/Shear
 Building ProjectB/Skew
+Building ProjectB/Ball
 Building ProjectB/Certificate
 Building ProjectB/Clock
 Building ProjectB/Moments
+Building ProjectB/Transfer
+Building ProjectB/Combined
 Building ProjectB/LocalUnit
 Building ProjectB
+'ProjectB.Ball.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Ball.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Ball.translated_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Bands.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,6 +40,8 @@ Building ProjectB
 'ProjectB.Clock.power_action' depends on axioms: [propext, Quot.sound]
 'ProjectB.Clock.clock_restored' depends on axioms: [propext, Quot.sound]
 'ProjectB.Clock.product_preserves' depends on axioms: [propext, Quot.sound]
+'ProjectB.Combined.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Combined.packed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.untag' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -57,6 +66,10 @@ Building ProjectB
 'ProjectB.LocalUnit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.short_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Pascal.shifted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Pascal.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Pascal.det_nodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Pascal.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.channel_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.missing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.channel_on_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -92,4 +105,8 @@ Building ProjectB
 'ProjectB.Clock.word_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Clock.skew_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Clock.skew_sum_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed: 14 modules, 78 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+'ProjectB.Transfer.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Transfer.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Transfer.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Transfer.ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: 18 modules, 91 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

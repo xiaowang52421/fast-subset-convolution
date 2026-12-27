@@ -33,6 +33,9 @@ lake env python ../verification/check_lean.py
 | [Repair](ProjectB/Repair.lean) | 二、三进制二阶消失，给定左逆后的全行修复 | 频率型集合、左逆的具体生成及路由 |
 | [Recurrence](ProjectB/Recurrence.lean) | 归一化递推的几何累加和固定程序的次幂损失 | 从真实电路推到该标量递推、那里的固定常数 |
 | [Flags](ProjectB/Flags.lean) · [Moments](ProjectB/Moments.lean) | 三态矩阵单位拼接、去标、整商增量与分秩二项式矩 | 寄存器的全局布局、短步费用与窗恢复算法 |
+| [Pascal](ProjectB/Pascal.lean) · [Combined](ProjectB/Combined.lean) | 连续节点二项式矩阵行列式为 1，选择器、升秩与 zeta 换序及全局合并公式 `packed_row` | 这里用同一选择器的非负上标实现，预制和扫描的代价由正文核算 |
+| [Transfer](ProjectB/Transfer.lean) | 非交换系数矩阵上的私有阶数恢复与重复祖先的交换子选择 | 系数树路径的编译及体积计数 |
+| [Ball](ProjectB/Ball.lean) | 任意向下封闭族的异或平移子阵行列式为正负 1 | 给定包含关系的线性扩张和向下封闭性。编码秩比较及渐近尾界由附录 C 给出 |
 
 ### 归一化说明
 

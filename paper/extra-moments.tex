@@ -1,0 +1,278 @@
+\section{Transfer along the tree of coefficients}\label{a:moment}
+
+\begin{theorem}\label{th:transfer}
+In the same model, for $0\le u\le n$, all $E_h v$, $0\le h\le u$,
+can be computed in
+\[
+               N(1+n)^\beta(1+u)^{13}\Fexp n
+\]
+operations and control steps. Here $\beta=1-1/\sqrt2$.
+Consequently the rank-window assertion of Theorem~\ref{th:steps}
+holds with $b=\max(1,\floor{n^{1/64}})$.
+\end{theorem}
+
+This improvement requires avoiding a pass over all the gates of a
+coefficient circuit at every address. We give a transfer construction
+for its shared root. All calls to Theorem~\ref{th:better} below are to
+completed integral programs.
+
+\subsection{Small alphabets of varying size}
+For $k$ identical $d$-state sites, the sum of identical matrix units
+$e_{xy}$ with $x\ne y$ again reduces to single steps on at most $k$
+bits. This time we need the cost uniform in $d$. Precompute strides
+for all slots. Use a prefix tree whose choices at each slot are the
+active pair and the other $d-2$ singletons. Maintain an offset and
+the list of active positions on this traversal. For $d>2$ the number
+of prefixes is less than twice the number of leaves. For $d=2$
+there is just one path of length $k$. A part with $k'$ active
+positions needs $O(1+k')$ extra setup, which fits its $2^{k'}$
+entries, including the active-bit addressing. The local choices are
+enumerated by indices skipping the two specified states. Thus the
+cost per entry is bounded by $(1+k)^\beta\Fexp k$ with an absolute
+constant, after stride setup. The same reasoning applies to a subset
+of the sites and to joint states of a site and its tag.
+
+\subsection{A homogeneous tree with no constant term in its pencil}
+On $\ell$ physical bits let $R_j=e_{10}^{(j)}$. To construct $E_h$
+for $1\le h\le\ell$ we use
+\[
+          E_h=[z^h]\prod_{j=1}^\ell(1+z R_j).
+\]
+Build the coefficient tree with formal variables $X_j$ in place
+of $R_j$, padding to a power of two $b_0<2\ell$ by zero variables.
+At each node $v$ the coefficient $P_{v,0}=1$ is used only for copying.
+The other coefficients at an internal node are
+\begin{equation}\label{eq:treedp}
+       P_{v,s}=\sum_{q=0}^s P_{v_L,q}P_{v_R,s-q},
+                    \qquad 1\le s\le h .
+\end{equation}
+Use the shared roots of Lemma~\ref{lem:root}, treating a positive-order
+zero at a leaf as the zero matrix of the prescribed order. This is
+a valid root of zero, commuting with every previous matrix. A real
+leaf at order one has matrix $X_j I$. Copy at $q=0,s$ and use the
+cycle of length $s$ at the other product gates. Sum the $s+1$ terms
+by the same balanced tree at each corresponding node, using an
+independent register of size at most $s^2$ at each addition of order
+$s>1$. Order-one addition has no register. The root matrix is
+\[
+              M=\sum_{j=1}^{\ell} B_j X_j,\qquad
+              M^h=I_{\rm clocks}\,P_{{\rm root},h}.
+\]
+In particular there is no affine constant. The $B_j$ act only on clocks.
+Substitution of $R_j$ is valid because the $R_j$ commute.
+
+Number the internal levels $1,\ldots,D=\log_2 b_0$ from the leaves.
+At level $r$ let $L_r(j)[s,t]$ be the coefficient map taking the
+order-$t$ matrix of the child containing $j$ into the order-$s$ matrix
+at the parent. It is zero for $t>s$. For $1\le t\le s$ there is
+exactly one term of \eqref{eq:treedp} using that child at that order.
+It has $q=t$ on the left and $q=s-t$ on the right. The product-gate
+coefficient is the shift restricted to the edges assigned to this
+child, or the identity for a copy. Follow it by the coefficients
+on the unique path through the addition tree. There are at most
+$1+\ceil{\log_2(s+1)}$ local factors, each on a different register.
+Following the coefficient of $X_j$ gives
+\begin{equation}\label{eq:transfer}
+          B_j=\big(L_D(j)\cdots L_1(j)\big)[h,1].
+\end{equation}
+The convention is action on columns, with parent order indexing rows.
+Unattainable orders at internal nodes are still built by
+\eqref{eq:treedp}. A pencil whose power vanishes need not itself vanish.
+
+\subsection{One role on an ancestor clock}
+Fix a level, a side of the child, $s,t$ and one local factor on that
+path. All relevant nodes $v$ have the same local matrix on their own
+$d$-state register with $d\le h^2$. Expand it into at most $h^4$
+integer multiples of matrix units. Write $v(j)$ for the ancestor
+and $J$ for the leaves in the chosen side. For fixed $y$ the sum
+\[
+              C_y=\sum_{j\in J}e_{ab}^{(j)} e_{yy}^{(v(j))}
+                       \qquad(a\ne b)
+\]
+is a tagged identity sum upon conditioning on all these ancestor
+registers. Determining the selected subset costs $O(\ell)$ per such
+tuple, absorbed by the $3^\ell$ tag entries. For $x\ne y$ we use
+\begin{equation}\label{eq:ancestor}
+       \left[\sum_v e_{xy}^{(v)}, C_y\right]
+            =\sum_{j\in J}e_{ab}^{(j)}e_{xy}^{(v(j))}.
+\end{equation}
+Indeed only the matching ancestor survives and the reverse term
+there vanishes. The first sum uses the preceding varying-alphabet
+procedure on at most $\ell$ registers. A factor with no register is
+a tagged identity. Combine the factors for this side by
+\eqref{eq:join}. Distinct roles use disjoint clock registers even
+when two leaves have the same ancestor. Finish each side separately
+before adding the two sides. No commutation between different
+matrices on a given clock is presumed.
+
+\subsection{A private order state, restored on every input}
+Give each physical bit a private register of $h$ states, separate from
+the tag. With its units denoted by $f_{st}^{(j)}$, put
+\[
+          \mathcal L_r(j)=\sum_{s,t=1}^h f_{st}^{(j)}
+                                      L_r(j)[s,t].
+\]
+An off-diagonally tagged sum of the private units is a single-step
+problem on the active pairs of $3h$ joint states. Join it to the
+clock coefficient just constructed and add over the $h^2$ choices.
+For $r\ne r'$ and $j\ne k$, the two operators
+$\mathcal L_r(j),\mathcal L_{r'}(k)$ commute, since the levels and
+private registers are distinct. Thus the tagged sum of the products
+$\mathcal P(j)=\mathcal L_D(j)\cdots\mathcal L_1(j)$ takes
+$O((1+D)^2)$ single levels by \eqref{eq:join}, with no enumeration
+of order states at the cuts in this balanced product. Finally
+\begin{equation}\label{eq:restore}
+        \sum_{a=1}^h f_{a,h}^{(j)}\mathcal P(j) f_{1,a}^{(j)}
+                     = I_{\rm private(j)} B_j .
+\end{equation}
+This is matrix-unit multiplication and \eqref{eq:transfer}. Join
+the two outer factors for each $a$ before adding these $h$ programs.
+Only matching-index products survive, and the other private registers
+are unchanged.
+
+Join the resulting tagged sum to that of $R_j$. These physical units
+and the units $D_j=e_{11}^{(j)}$ with off-diagonal tags use six-state
+joint alphabets. Since $[D_j,R_j]=R_j$, identity \eqref{eq:untag}
+now gives one stage $\sum_j B_j R_j$. No two $B_j$ need commute.
+After $h$ stages we have $E_h$ with all clocks, tags and private
+registers restored. When $h=1$ we may simply use the single-step
+program.
+
+\subsection{Volume and the power of the order}
+Each internal node needs at most
+$\sum_{s=2}^h (3s-1)\log_2 s$ bits of clock capacity before rounding,
+from $s-1$ product registers and $s$ addition registers at order $s$.
+There are fewer than $2\ell$ internal nodes. Including tags and
+private states and rounding the logarithm of the product up once,
+the capacity is at most $12\ell(h+1)^3$ bits. Small cyclotomic
+matrices have polynomial-bit integer entries and are prepared once
+per order as in Section~\ref{s:uniform}. Register layouts and role
+lists take polynomial time in $n$ before data traversals. Enumerate
+the registers of a role by their mixed-radix strides, leaving all
+other positions as spectators. This avoids walking through the
+whole coefficient tree at a data entry.
+
+For $u=0$ copy the input. Otherwise take blocks of length the largest
+power of two at most $n/(64(1+u)^3)$ and a possible shorter last
+block. If there is no such positive length, use ordinary tracking
+in $O(Nn(1+u))$ operations, which fits the claimed bound. The other
+physical bits contain enough independent data to pack every required
+row space, padding the final batch at most twofold. At each block
+update the accumulated orders by applying the block $E_h$ to the
+previous order $t$ and adding into order $t+h\le u$. Orders above
+the block length have zero operator. Padding rows have already
+been removed before passing to the next block.
+
+The following ledger records upper bounds on multiplicities, with
+powers of $\log(2+n)$ absorbed by $\Fexp n$.
+\[
+\begin{array}{ll}
+\text{clock matrix units and order pairs in a single level}
+       &(1+u)^4(1+u)^2\\
+\text{private state restoration and stages per block operator}
+       &(1+u)(1+u)\\
+\text{old and block orders, then number of blocks}
+       &O((1+u)^2(1+u)^3).
+\end{array}
+\]
+The remaining cost per entry is at most $(1+n)^\beta\Fexp n$ by
+Theorem~\ref{th:better}, including the two balanced products of
+roles and levels. This proves the exponent $13$. The interpolation
+of Section~\ref{s:step} applies since
+$\beta+13/64<1/2$ and $2/64<1/2$, proving the second assertion of
+Theorem~\ref{th:transfer}.
+\qed
+
+\subsection{A polylogarithmic loss on a central band}\label{a:central}
+Let $l=\floor{\log_2 n}$, $L_0=\ceil{\log_2(n+2)}$ and put
+\[
+     b=2^{\ceil{\sqrt[3]{L_0^2}}},\qquad
+     W=\floor{2^{\floor{\sqrt{l^2/2}}}/b^{15}}.
+\]
+These parameters use only integer comparisons and roots. Asymptotically
+$b=n^{o(1)}$, $\Fexp n=o(b)$ for every fixed implied constant,
+and $W=n^{1/\sqrt2-o(1)}$. Use direct computation for the bounded
+cases with $b>n$.
+
+\begin{corollary}\label{cor:central}
+For $\lvert 2j-n\rvert\le W$, all the selected rows or all the
+selected column transforms of $Z$ or $Z^{-1}$ can be computed in
+$\softO(Nn)$ operations and control steps. If both inputs are supported
+on those ranks, their full subset convolution has the same bound.
+\end{corollary}
+
+\begin{proof}
+We first combine consecutive requests on the \emph{whole cube}. Consider
+a run of up to $b$ consecutive ranks starting at $a$, padding the input
+list with zero arrays. For $0\le t,h<b$ define the integer table
+\begin{equation}\label{eq:dtable}
+       D_{t,h}(r)=\sum_{i=\max(t,h)}^{b-1}
+              (-1)^{i-t}\binom it\binom{r-a}{i-h}.
+\end{equation}
+Use the generalized binomial for negative upper index. This matrix
+multiplies a series by $(1+z)^{r-a}$ modulo $z^b$ and substitutes
+$z-1$ in the resulting degree-$<b$ representative. Hence
+\[
+    \sum_{h<b}D_{t,h}(r)\binom{a+t'-r}{h}=[t=t']
+                  \qquad(0\le t'<b).
+\]
+The first operation restores $(1+z)^{t'}$ with no loss, and the
+second restores $z^{t'}$. Form a single input
+\[
+       u=\sum_{h<b} E_h u_h,\qquad
+       u_h(Y)=\sum_{t<b}D_{t,h}(|Y|)v_{a+t}(Y).
+\]
+Since $(Z E_h)[X,Y]=[Y\subseteq X]\binom{|X|-|Y|}{h}$, we have
+$(Zu)(X)=(Z v_{|X|})(X)$ throughout the requested run. The cost
+per run is at most $N n^\beta b^{14}\Fexp n$ by Theorem~\ref{th:transfer},
+including $O(Nb^2)$ linear combinations. The integer table is of
+polynomial size and polynomial bit complexity.
+
+An equivalent description, used by our Lean proof, avoids negative
+upper indices. Put $V_{i,j}=\binom{i+a}{j}$ and let
+$U(r)_{h,j}=[h\le j]\binom{r}{j-h}$, all indices starting at zero.
+Vandermonde's convolution gives $V=V|_{a=0}\,U(a)$, a unit lower
+triangular matrix times a unit upper triangular one. Set the weights
+$D_{t,h}(r)=(U(r)\operatorname{adj}(V))_{h,t}$ instead. When
+$r\le i+a$, the row $(\binom{i+a-r}{h})_h$ times $U(r)$ is row $i$
+of $V$, hence these weights also give the required selector.
+The inequality on $r$ is automatic for a contributing subset.
+All these matrices are preliminary tables.
+
+In each nonzero signed band of Section~\ref{s:dyad} there are at most
+$1+B/b$ runs. Handle the zero-deviation rank by one dense transform.
+The total cost of combination over all bands is bounded by
+\[
+     O(W/b+\log(2+n))\,N n^\beta b^{14}\Fexp n
+                 =\softO(Nn),
+\]
+using $1/\sqrt2+\beta=1$. In the dense case $d_*>G$ one has
+$B<4K\sqrt{GL}$, so $(1+B/b)N\sqrt n\,\Fexp n$ also fits.
+For other bands use exactly the same assignment of hits as before
+but encode the \emph{combined} inputs, in batches of $k=k_d$.
+A possibly short batch now matters. Its contribution is covered by
+retaining the first term of
+\[
+ \softO\left(N\,\frac Gd\,\sqrt d\,F(d)
+                   \left(1+\frac B{bk}\right)\right)=\softO(Nn).
+\]
+Indeed $F(d)/\sqrt d=O(1)$, $B/k\le 8KL^{3/2}\sqrt d$ and
+$F(d)/b=O(1)$. The decoding, slice, address and table costs are
+as in Section~\ref{s:dyad}. Each row selects the batch and component
+containing its run. Rank signs give the inverse and complementation
+and transposition give the column version.
+
+For the convolution, compute the two restricted column transforms and
+multiply the degree polynomials as before. The smallest possible
+output rank is at least $n-W$. All required output ranks therefore
+have $2j-n\ge n-2W$. At sufficiently large $n$ their bands have
+$B=\Omega(n)$ and $d_*=O(\log(2+n))$. On these bands the elementary
+local transforms already give the desired bound in \eqref{eq:charge}.
+Return zero elsewhere.
+\end{proof}
+
+More generally the ordinary scan covers bands of deviation at least
+$n/\log^C(2+n)$ at polylogarithmic loss for any fixed $C$, since
+$d_*$ is then polylogarithmic. The two ranges leave intervening bands.
+Neither this corollary nor the consecutive-window bound is a
+polylogarithmic-loss theorem for unrestricted convolution.

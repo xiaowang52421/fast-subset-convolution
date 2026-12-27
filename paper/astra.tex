@@ -74,13 +74,13 @@ address-word operations. We give a two-channel erasure code over the
 integers, a deterministic way to apply it to products of local transforms,
 and a growing-template implementation of the prime-radix Fourier construction.
 The latter uses commuting affine matrix roots for shared algebraic circuits.
-As a separate application, three-state registers combine sums of local words.
-They give an $N n^{1/3+o(1)}$ bound for a fixed upward step in the Boolean
-lattice and an $N n^{1/2+o(1)}$ bound for convolution of two sufficiently
-narrow rank windows. These claims are theoretical. The constants in the
-Fourier part are large.
+An additional construction with three-state registers yields
+$N n^{1-1/\sqrt2+o(1)}$ for any fixed upward step in the Boolean
+lattice and $N n^{1/2+o(1)}$ for convolution of two rank windows
+of width $\lfloor n^{1/64}\rfloor$. The bounds are asymptotic,
+with large constants in the Fourier construction.
 \end{abstract}
-\tableofcontents
+{\small\tableofcontents}
 \clearpage
 \input{statement}
 \input{integral}
@@ -91,5 +91,10 @@ Fourier part are large.
 \input{uniform}
 \input{steps}
 \input{limits}
+\clearpage
+\appendix
+\input{extra-routing}
+\input{extra-moments}
+\input{extra-obstruction}
 \input{sources}
 \end{document}

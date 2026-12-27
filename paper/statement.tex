@@ -49,6 +49,12 @@ most $\max(1,\lfloor n^{1/192}\rfloor)$ consecutive ranks, with unrelated
 intervals allowed, the cost is $N\sqrt n\,\price$.
 \end{theorem}
 
+Section~\ref{s:step} proves this version independently. Appendices
+\ref{a:route}--\ref{a:moment} then sharpen the first estimate to
+$N n^{1-1/\sqrt2}(1+u)^{13}\price$ and the window width to
+$\max(1,\lfloor n^{1/64}\rfloor)$. Appendix~\ref{a:bound}
+describes a limitation of a local encoding strategy.
+
 \paragraph{Arithmetic.}
 An operation is an addition, subtraction or ordered multiplication in $R$.
 Copies and fan-out can also be charged within the bounds. All data-independent

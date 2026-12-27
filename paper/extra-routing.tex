@@ -1,0 +1,475 @@
+\section{A smaller exponent for one upward step}\label{a:route}
+
+We now improve one part of Theorem~\ref{th:steps}. The appendices do
+not enter the proof of Theorem~\ref{th:main}. They use the integer
+single-step program of Section~\ref{s:step} as an available subroutine,
+so the earlier, weaker theorem has an independent role.
+
+\begin{theorem}\label{th:better}
+Put $\alpha=\sqrt2-1$, $\beta=1-1/\sqrt2$ and $\sigma=1/\sqrt2$.
+There is a deterministic integral linear program for $E_1$ with
+$O(Nn^\beta\Fexp n)$ operations and the same bound for generation and
+control. The same holds for the adjacency matrix of the binary cube.
+\end{theorem}
+
+The adjacency assertion follows by adding the transpose. Here and
+below costs per entry divide the cost by the full volume, including
+every independent row. We use three-state tags and the identities
+\eqref{eq:join}--\eqref{eq:untag}. Products within a commutator are
+compositions of linear programs, so their operation counts add. There
+is no multiplication of two intermediate data values.
+
+\subsection{An interface for shorter calls}
+Write $T(k)$ for the cost per entry of the \emph{completed integer}
+program on $k$ bits. At an outer call take $m<n$ groups, and put
+\[
+       M(m)=\max\{1,\max_{1\le k\le m} T(k)/k^\beta\}.
+\]
+Constructing a sum on $H\le m$ groups of identical local matrix units
+between two distinct states of a fixed alphabet costs
+$O(H^\beta M(m))$ per entry. Indeed partition each site into the two
+active states and inactive singletons. On each part with $k>0$ active
+sites the action is exactly $E_1$ on $k$ bits, with the source called
+zero. A part with $k=0$ has zero output. Enumeration takes linear
+work in the volume by the prefix traversal of Section~\ref{s:uniform}.
+Even polynomial setup in $H$ per part is absorbed for a fixed alphabet
+of size $b\ge2$, since $(b-1)^H/b^H$ decays exponentially. Inactive
+groups and unrelated digits can be spectators.
+
+An off-diagonal tag makes the joint source and target distinct even if
+the local physical operation is diagonal. A local constant-size matrix
+is handled by expanding it in matrix units. We may condition on the
+input and output states of a \emph{single shared} constant-size register
+at a constant factor. This interface is used on data already in integer
+coordinates, including each component of a scalar extension.
+
+\subsection{An auxiliary exchange on long symbols}
+Use $H$ private symbols $x_j$ and one common symbol $c$, with
+alphabet $\FF_p^f$. We need the tagged sum
+\[
+   \sum_{j=1}^H e_{ab}^{(j)}\operatorname{Swap}(c,x_j).
+\]
+For $f\ge2H+2$ it costs
+$O(\log^2(2+H)H^\beta M(m))$ per entry, allowing the table setup below.
+One digit costs the short-call bound by conditioning on the old and
+new common digit. Different digit positions have disjoint common
+digits and disjoint private digits. Accordingly \eqref{eq:join}
+combines these letters at quadratic cost in the number of digits.
+
+To avoid a cost quadratic in $f$, use
+$b=\ceil{\log_p((H+1)^4)}$ low digits as a color. If $f<2b$, apply
+the digit procedure directly. Otherwise regard the high digits as an
+element of a field of order $p^{f-b}$. This field is only for indexing.
+Embed the $q=p^b$ colors as distinct points in it. For a tuple whose
+$H+1$ colors are distinct there is a unique polynomial $P$ of degree
+at most $H$ taking those colors to their respective high symbols.
+Every exchange preserves $P$ and exchanges just the two colors.
+Use a work layout indexed by all $H+1$ coefficients of $P$ and every
+ordered color tuple. Its cardinality is exactly
+\[
+                        p^{(f-b)(H+1)}q^{H+1}.
+\]
+On this layout copy the valid entries and fill the repeated-color
+positions with zero. Apply the digit procedure on the colors, and
+read back only distinct-color outputs. This is exact because the
+\emph{completed} color exchanges preserve distinctness. Intermediate
+digit operations may use the entire layout. On the original repeated-color
+inputs do all $H$ exchanges directly. They have relative volume at most
+$\binom{H+1}{2}/q$.
+
+Here are control details. A field presentation is found by trial
+division in $p^{3(f-b)/2}\operatorname{poly}(f)$ steps, absorbed by
+the work volume. The existence of an irreducible of any degree $l$
+follows by the splitting-field argument of Section~\ref{s:int}:
+all proper subfields together have at most
+$\sum_{i=1}^{\lfloor l/2\rfloor}p^i<p^l$ elements for $l>1$.
+For $H$ bounded one can always use the direct procedure. When
+$f$ is very large compared with $H$, it is essential not to do
+$\operatorname{poly}(f)$ work per polynomial per tuple. Precompute,
+for each color and each position of a coefficient, the map sending
+that coefficient to its contribution to evaluation. Better still,
+enumerate the coefficients by a prefix tree and maintain the $q$
+evaluations. In a packed base-$p$ digit vector a sum can be looked
+up on two halves using tables of $O(p^{f-b+1})$ entries for the two
+operands, prepared once. A coefficient extension now takes $O(q)$
+word operations. The table of individual contributions has
+$O((H+1)q p^{f-b})$ entries. These preparations, even with polynomial
+bit work per table item, fit the full volume.
+For each $P$, traverse the color tuple by prefixes, keeping counts
+of used colors and accumulating addresses by precomputed strides.
+The $O(q)$ initialization and the work for all prefixes are
+$O(q^{H+1})$. A second traversal of original symbols locates the
+repeated tuples in linear work. Each of their $H$ exchanges uses
+a constant number of word updates on the two slots.
+This proves the claim without enumeration of permutations of a tuple.
+
+\subsection{A letter controlled by one long symbol}\label{a:letter}
+We also need the tagged sum of the following permutations for the same
+$H,f$. Here $X$ is read-only, $R$ is one common writable symbol and
+$\gamma\ne0$, $\lambda$ are fixed in $\FF_p$:
+\begin{equation}\label{eq:long}
+        x_j\longmapsto x_j+X,\qquad
+        R\longmapsto R+\gamma x_j+\lambda X .
+\end{equation}
+Its cost is $O(H^\beta M(m))$ per entry up to fixed polynomial
+factors in the number of auxiliary directions, never a factor $f$.
+
+Fix $X$. Write $x_j=u_j+c_j X$, choosing representatives in a linear
+complement of $\langle X\rangle$. If $X=0$, omit $c_j$. These
+representatives are invariant. If the $u_j$ are independent, use
+them and, when nonzero, $X$ as part of a basis of the writable symbol.
+Action $j$ adds $\gamma$ to digit $j$ in that basis, increases $c_j$
+by one, and adds $\gamma c_j+\lambda$ to the shared $X$ digit, using
+the old $c_j$. At $X=0$ only the first change remains. This is exactly
+the fixed-alphabet interface, conditioning on the shared digit.
+Dependent tuples have relative volume at most
+\[
+             \sum_{i=0}^{H-1}p^{i-(f-1)}\le p^{H+1-f}/(p-1).
+\]
+Indeed the next vector must lie in the span already exposed at the
+first failure. Process these tuples by the $H$ separate maps, which
+costs bounded work on average.
+
+A basis can be completed by ordinary elimination for each tuple of
+representatives. For the address change in $R$, tabulate the contribution
+of each half of the new digits to the old packed symbol. The two
+tables take $O(p^{\lceil f/2\rceil}\operatorname{poly}(H,f))$ work per
+tuple, absorbed by the $p^f$ choices of the writable symbol since
+$2H+2\le f$. Their two contributions are added with the fixed
+two-operand digit tables above. An inverse layout is realized by
+reversing the copy. Choices of $c_j$, register states and old or new
+positions are enumerated by prefixes. The same address arithmetic
+works for the exceptional tuples. This proves the control bound.
+
+\subsection{Two label systems with linear direction features}
+Put $x=\ceil{\log_2(2m)}$, $y=\ceil{\log_2(2x)}$. Take $t$ the least
+power of two with odd exponent that is at least $\sqrt{x/y}$, set
+$L=pt$, $b=\ceil{x/t}$ and $q=2^b$. Use all $V=q^L$ words of $L$
+letters as labels. Thus $V\le2^{3x+L}$ and both $q$ and the incidence
+bound $2^L+(1+b)^L$ are $\Fexp m$. We shall use
+\[
+           \Gamma(v,w)=1-\delta(v,w)\quad\text{in }\FF_p
+\]
+for \emph{both} radices. In the binary case use the polynomial $P$
+of Section~\ref{s:routes}. For $p=3$ use
+\begin{equation}\label{eq:odd}
+         P(i)=\prod_{h=1}^t
+                 \left(1-\frac{i}{3h}\right)
+                 \left(1-\frac{i}{3h-1}\right).
+\end{equation}
+Here the outer ternary circuit may use odd denominators. In either
+progression of $t$ denominators the $2$-valuation of the product is
+exactly that of $t!$. For powers of two up to $t$, the progression
+runs through all residues equally often. The unique multiple of $t$
+is $3t$ in one list and $t$ in the other, since $t\equiv2\bmod3$.
+Neither is divisible by $2t$. In each progression shifted by any
+integer $i$, the valuation is at least as large. Thus all values of
+\eqref{eq:odd} have odd denominators. The binomial-basis expansion
+by unit triangular elimination preserves that property.
+
+As in Section~\ref{s:routes}, use charged matching rectangles for $P$
+and disjoint free rectangles for the off-diagonal correction $-P$.
+Free rectangles occur only at distances $1\bmod p$. Each side of a
+charged rectangle has size at least $q^{L-(p-1)t}=q^t\ge 2m$.
+Every rectangle has equally long sides, both products of letter sets
+with equal sizes position by position. Write $s$ for that common side
+size. The weighted sum of the rectangles is the identity.
+
+\subsection{The frame of a whole rectangle}
+Use $E=\FF_p^{D}$ with $D=2(1+Lq)$ and its dual. In one half of
+this space use coordinates $e_0,e_{i,c}$ for $i\in[L]$ and alphabet
+letters $c$. The frame for $v$ consists of
+\begin{equation}\label{eq:features}
+ d_v=e_0+\sum_i e_{i,v_i},\qquad
+ \chi_v=e_0^*+\sum_i\left(e^*_{i,v_i}-\sum_c e^*_{i,c}\right).
+\end{equation}
+Then $\chi_w(d_v)=1-\delta(v,w)$. The other half of $E$ is spare.
+Complete $d_v$ to a basis $S_v$ by a basis of $\ker\chi_v$, and
+use its dual $S_v^{-\tr}$ on outputs, with first covector $\chi_v$.
+Fix these choices before selecting rectangles.
+
+For a free rectangle $I\times J$ there is one change of basis that
+moves the source frames to the first half $P$ of $E$ and the
+destination frames to the other half $A$, keeping the formula
+\eqref{eq:features} in the respective halves. For the vector
+assertion, the source and destination spans intersect trivially.
+In a common linear combination, the coordinates at each unequal
+position have disjoint letter support, hence are zero. Summing the
+coordinates at one such position gives zero total coefficient
+on each side. All equal positions are fixed, so their coordinates
+and the constant coordinate vanish as well. The covectors have
+the same relations as the vectors, since their coordinates are
+obtained by subtracting the constant coordinate in every letter
+slot. All pairings are preserved, including the vanishing cross
+pairings.
+
+For completeness let $U,V$ be the old spans of vectors and covectors
+and $U',V'$ their new spans. Write $K=\operatorname{ann} V$ and
+$K'=\operatorname{ann} V'$. The prescribed map on $U$ identifies
+$U\cap K$ and $U'\cap K'$. Extend that part to $K\to K'$. The
+prescribed map on $V$ determines a quotient isomorphism
+$E/K\to E/K'$ by duality. Lift a quotient basis extending a basis
+of the image of $U$, respecting the prescribed images of lifts in
+$U$. Together these maps give an isomorphism with precisely the
+required inverse transpose. All choices here can be made by elimination.
+For a charged rectangle keep the original frame for both sides.
+
+For each letter set
+\[
+ u_i=e_{i,v_i},\qquad
+ l_i=e^*_{i,v_i}-\sum_c e^*_{i,c},\qquad
+ G_i(v_i)=(I+u_i e_0^*)(I-e_0 l_i),\qquad M_v=\prod_i G_i(v_i)
+\]
+in a fixed order. Since $l_i u_k=0$ for all $i,k$ for this label,
+$M_v e_0=d_v$ and $e_0^* M_v^{-1}=\chi_v$. Put $N_v=M_v^{-\tr}$.
+Two input bases with the same first vector and same first dual vector
+differ on the right by $1\oplus B$ for an invertible $B$. This follows
+from the first column and row of their transition matrix.
+Thus within the chosen rectangle we may use $M_v$ on inputs and
+$N_w$ on outputs, with changes on auxiliary axes alone at the two
+endpoints. These changes are independent of the private group.
+
+An input letter $G_i(a)$ has form \eqref{eq:long}, with
+$X=\sum_{c\ne a}P_{i,c}$, $R=P_{i,a}$ and $\gamma=\lambda=1$.
+Its inverse transpose first subtracts the private symbol from each
+dual slot $c\ne a$, then subtracts the dual slot $a$ from the
+private symbol. Take $X$ to be the negative of the latter slot,
+one of the slots $c\ne a$ as $R$, and all their differences from
+$R$ as read-only coordinates. Then $\gamma=-1,\lambda=0$.
+The inverse of \eqref{eq:long} has parameters $-X,-\gamma,\lambda-\gamma$.
+This covers the input and output letters in the orders required.
+
+\subsection{Routing the sum, including the middle work}\label{a:routing}
+We claim that, on $m$ private axes of $f\ge2m+2$ digits each, the
+off-diagonally tagged sum of $D_p^{\otimes f}$ on the private axes
+costs at most
+\begin{equation}\label{eq:improvedroute}
+            \Fexp{m+f}\bigl(\sqrt f + m^\sigma M(m)\bigr)
+\end{equation}
+per entry. It acts as the identity on independent label rows. It suffices
+to treat an arbitrary participating subset. As in Lemma~\ref{lem:sum},
+if fewer than $2D$ participate use individual transforms. Otherwise
+split the participating groups into two halves and borrow $D-1$ axes
+from the other half. The common Fourier factor on the borrowed axes
+will be undone once at the end for that half.
+
+For one private index $j$, the common kernel on the active $D$ axes
+from $x$ to $z$ is
+$\zeta^{\sum_{c=1}^f z_c(x_c)}$ where $x_c\in E$, $z_c\in E^*$.
+At source $v$ and target $w$ the two bases are $S_v$ and $S_w^{-\tr}$.
+Consequently the physical block for that ordered pair is the same
+in every rectangle containing it. On the diagonal it is just the full
+ordinary transform on the $D$ axes. The rectangle identity therefore
+gives the required sum with a common auxiliary transform. The tag
+is the same matrix unit in every occurrence of $j$.
+
+For a free rectangle use $E=P\oplus A$ as above. At the source
+transform $A$ to $A^*$ and at the destination transform $P$ to
+$P^*$. Both operations involve auxiliary slots only, and each endpoint
+is used just once over all $j$. Let $U$ be the noninitial slots of
+$P$, $V'$ the noninitial slots of $A^*$, and $c$ the first slot of
+$A^*$ before the middle, which becomes the first slot of $P$
+afterwards. The middle permutation for $v,w,j$ is precisely
+\begin{equation}\label{eq:star}
+ N_w^{-1}(x_j,V')\,\operatorname{Swap}(c,x_j)\,M_v(x_j,U).
+\end{equation}
+Indeed $M_v$ forms the input $P$ coordinates, the exchange places
+the frequency of the first $A$ coordinate in the private slot,
+and $N_w^{-1}$ reads the private output from $A^*$. Only the active
+private slot moves.
+
+For small sides process each pair $v,w$ in the middle. Moving $M_v$
+past the exchange and then past $N_w^{-1}(x_j,V')$, which acts on
+disjoint slots, rewrites \eqref{eq:star} as
+\[
+ M_v(c,U)\,\operatorname{Swap}(c,x_j)\, N_w^{-1}(c,V').
+\]
+Here the outer operations are independent of $j$. The tagged exchange
+lemma above gives, per incident label, at most
+$s m^\beta M(m)\Fexp{m+f}$.
+
+For large sides we convert the \emph{source label into a query index}.
+Split the list of participating groups into batches of size at most
+$H=\min(s,m)$. Use a fixed bijective numbering of the label grid
+$\prod_i I_i$ and assign the indices in a batch to distinct words
+$z(j)$ of this grid. For each position $i$ form the tagged sum of
+\[
+             |z_i(j)\rangle\langle a|\ \otimes G_i(a)_{j},
+                  \qquad j\text{ in the batch},\quad a\in I_i .
+\]
+Here $|b\rangle\langle a|$ is the matrix unit from $a$ to $b$.
+For a fixed old letter $a$ and new letter $b$, restrict to the groups
+with $z_i(j)=b$ and use Section~\ref{a:letter}. The letter matrix
+unit common to this sublist is applied by selecting and writing that
+slice. Even a loop over $q^2$ such choices is within $\Fexp m$.
+
+Combine the $L$ letters by \eqref{eq:join}, in the order of $M_v$.
+Letters at different positions for different groups have disjoint
+label positions, disjoint auxiliary slots and disjoint private slots,
+as required for the commutator. Thus the resulting map with tag
+$e_{rb}^{(j)}$ is
+\[
+    \sum_{j\ \mathrm{in\ batch}}\sum_{v\in I}
+       e_{rb}^{(j)}\otimes |z(j)\rangle\langle v|\otimes M_v(x_j,U),
+\]
+which sums the sources in the required coordinates.
+At word $z(j)$ do the exchange with $x_j$. Map the word to the
+corresponding slot in the equally sized destination grid. Use the
+reverse letter construction on that grid, reading $z_i(j)$ and
+writing $w_i$, for the $N_w^{-1}$ factors with tag $e_{ar}^{(j)}$.
+The product of the two tag units is $e_{ab}^{(j)}$ for distinct
+$a,b,r$. Distinct queries cannot interact at the junction since their
+full words differ. A short batch leaves unused words zero. The added
+cost per incident label over the batches is
+\[
+             O\big((1+m/s) H^\beta M(m)\Fexp{m+f}\big).
+\]
+The two endpoint transforms are outside these batches. This distinction
+prevents an extra $(1+m/s)\sqrt f$ charge.
+
+For a charged rectangle use the large-side method, now with both
+models in $P$. In place of the exchange at word $z(j)$, apply the
+whole $D$-axis Fourier kernel there. The first $P$ slot is always the
+participating private slot. This costs $D$ calls at length $f$ for
+each used word and no such calls at unused words. Since $s\ge m$,
+the cost per incident label is bounded by $\sqrt f\,\Fexp{m+f}$.
+This also pays for the address movements in charged rectangles.
+
+Use the small method for $s\le m^\alpha$ and the large one otherwise,
+up to constant-factor rounding. The identities
+\[
+                 \alpha+\beta=1+\alpha(\beta-1)=\sigma
+\]
+bound the middle by $m^\sigma M(m)\Fexp{m+f}$. The incidence count,
+polynomials in $D,q,L$ and the cost of restoring the borrowed axes
+are all covered by \eqref{eq:improvedroute}.
+The basis changes on $O(D)$ long axes use the column-prefix
+enumeration of Section~\ref{s:uniform}. For a junction with an
+explicit query word the two moved slots use precomputed strides.
+Ordinary descriptions of groups, label grids and their bases use
+polynomial time in $m+f$ before traversals. No step in the
+large-side procedure lists all source--target pairs per data location.
+
+\subsection{Padding short axes with independent data}
+Set $l=\floor{\log_2 n}$ for $n\ge2$ and put
+\[
+ m=2^{\floor{\sqrt{2l^2}}-l},\quad d=2m+2,\quad
+ r=\ceil{\log_2\max_{p=2,3}(3^m V_p p^{md})}.
+\]
+Here $V_p$ is the label count for radix $p$. Use the same integer
+rule with $m$ in place of $n$ for the rectangle threshold. We have
+$m\asymp n^\alpha$, $m\le n^\alpha$ and $r=O(m^2)$. Use the elementary
+program for $n<2$, $m<2$ or $r+2m>n/2$. These are bounded cases since
+$2\alpha<1$. Otherwise put $g=\floor{(n-r)/(2m)}$ and $r'=n-2mg$.
+Thus $g\asymp n/m$, $m=O(g)$ and $r\le r'<r+2m$.
+Use $m$ groups of $g$ four-state sites. For each radix separately,
+pack the $2^{r'}$ independent rows of idle bits into complete arrays
+of the specified product size, adding zeros at the end of the last
+batch. Total volume increases by at most a factor of two.
+
+Apply the activity partition and binary expansion of active lengths
+in Section~\ref{s:step}. At one binary position each participating
+group needs a transform on $a$ digits. Use its own $d$ additional
+radix-$p$ digits from these rows and the product
+\[
+ (D_p^{\otimes(a+d)})
+ \big(I_{p^a}\otimes (D_p^{\otimes d})^{-1}\big)
+             = D_p^{\otimes a}\otimes I_{p^d}.
+\]
+Both factors have adequate axis length. The inverse uses the opposite
+primitive root and a common $p^{-d}$. The proof works equally with
+the two roots reversed, including the normalizations for an inverse
+patch. Apply \eqref{eq:improvedroute} twice and join by
+\eqref{eq:join}. This is legitimate because each call restores the
+borrowed auxiliary axes before the commutator is taken. Add the tagged
+identities for missing groups using the shorter-call interface.
+The complete product over positions costs a further $O(\log^2(2+g))$
+factor. Each axis length is at most $g+d$. As before the number
+of patterns is $(5-p)^{mg}$ and the sum of unpadded volumes on the
+sites is $4^{mg}$. Polynomial setup per pattern fits, with each
+subroutine's larger tables charged to its own volume as above.
+
+\subsection{Monomial letters and local weights}
+An explicit pass over all $m$ groups at every address would lose the
+saving. A unit monomial letter on the four states has underlying
+permutation of order at most four. Its tensor power on a group has
+orbits of length at most four as well. Fix an orbit per group, ordered
+cyclically. Sort the transitions by orbit length and pair of local
+positions. There are constantly many classes. A class, with the
+off-diagonal tag attached, has distinct joint endpoints at each
+participating group. Its edge at group $j$ has a possibly varying
+unit weight $w_j$. On a block of active pairs, identify the states by
+their subset $A$ of target bits. With
+\[
+              D[A]=\prod_{j\in A}w_j,
+\]
+the weighted sum is $D E_1 D^{-1}$, as one verifies on each edge.
+These are central scalars. Compute the two diagonals by a prefix
+traversal with one extra scalar product per extension. Each $w_j$ and
+its inverse are products drawn from a fixed list, so tables indexed
+by multiplicities suffice, also over the extension with $z^2=0$.
+The orbit tables of size $4^g\operatorname{poly}(g)$ fit in
+$O(4^{mg})$. Polynomial work in $m$ per orbit tuple is absorbed by
+the $3^m$ register entries. To enumerate the active pairs and
+singletons one may keep a list of active positions while extending a
+prefix. In a part with $k$ active positions even $O(1+k)$ extra
+preparation fits its $2^k$ entries. Unused positions can be traversed
+as spectators.
+
+In the coefficient ring with $z^2=0$, apply the fixed word for
+$\upz^{\otimes 2}$ as in Section~\ref{s:step}. Take the coefficient
+of $z$ from the tagged sum. This is the sum of the local $E_1$'s with
+tags. For \eqref{eq:untag}, the required diagonal of each group is
+its bit weight. For each fixed physical address, split the weights
+into binary digits. At a digit use a tagged identity sum on the
+subset of groups selected by that digit and then recombine by
+doubling. Table lookup for all groups once per physical address fits
+the $3^m$ register volume. Thus this removal of tags also fits the
+bound. All the independent rows, including the padding digits, are
+now restored.
+
+\subsection{Integer recursion and its solution}\label{a:integer}
+One technical point is that \eqref{eq:odd} uses more than powers of
+three. Take the common base in the ternary descent to be the odd part
+of $9\prod_{h=1}^t(3h)(3h-1)$. Every reduced denominator of the
+integer evaluations and of the triangular expansion divides this
+base. The binary base remains two. Both have polynomial bit length,
+and their powers are coprime across the two constructions.
+
+A shorter call always means its \emph{integral} program. After expanding
+the outer fixed-rank coordinates, pad its incoming scalars to a common
+exponent in \eqref{eq:clear}, using the current base. Apply the
+integer program on each component and propagate that exponent unchanged.
+This works on the scaled values themselves. No invocation requires the
+base to be cancellable in the data ring. To compute the common label
+one may traverse a subarray twice, at linear cost. Inside such a call
+all integer constants are charged to the smaller program.
+For the remaining operations, a factor $1/3^e$ changes to the new
+base $b_0$ using a numerator factor $(b_0/3)^e$ prepared along with
+the powers of $b_0$. The newly introduced rational weights have
+polynomial descriptions and the tables from Theorem~\ref{th:prime}
+fit $2^{o(n)}$ work. Orbit products and their inverses use polynomially
+many primitive factors on a path. They may be formed as scaled
+numerators with the exponent recorded at the same time. Travelling
+through a balanced commutator program adds the exponents of a
+polynomial number of elementary maps and Fourier calls. Thus the
+outer path exponent remains polynomial. The integral output on the
+physical groups follows by the same two-power B\'ezout combination
+as in Section~\ref{s:clear}, now for powers of two and of $b_0$.
+
+Unpack the idle bits and add their single-step contribution computed
+by Theorem~\ref{th:steps} at length $r'=O(m^2)$. The total cost per
+entry of the completed program satisfies
+\begin{align*}
+ T(n)&\le 2^{C\Psi(n)}
+      \big(m^\sigma M(m)+\sqrt{1+g}+m^{2/3}\big)\\
+     &\le n^\beta 2^{C'\Psi(n)} M(m).
+\end{align*}
+Indeed $\alpha\sigma=(1-\alpha)/2=\beta$ and $2\alpha/3<\beta$.
+Only one factor $M(m)$ occurs since the programs in every composite
+are applied successively. In expanding the maximum, each next argument
+is at most the current argument to the power $\alpha$. The sum of
+the $\Psi$ terms is $O(\Psi(n))$ by geometric decrease of the square
+roots of the logarithms. The finite initial costs fit by increasing
+the absolute constant. This proves Theorem~\ref{th:better}.
+\qed

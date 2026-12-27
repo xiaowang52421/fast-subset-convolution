@@ -95,4 +95,24 @@ packed n=86, ordered products=5504
 packed n=128, ordered products=8064
 packed n=129, ordered products=59136
 
+[tests.amplified]
+Distance weights and triangular expansion: 858 values; t=4 negative control detected
+Long-symbol letters and inverses: 10800 checks
+p=2 full bracket and exchange: 108 basis inputs; omitted exchange broke 47
+p=3 full bracket and exchange: 108 basis inputs; omitted exchange broke 55
+
+[tests.color]
+p=2 q=128: 800 field-index exchanges; 44 interim collisions
+p=3 q=81: 800 field-index exchanges; 59 interim collisions
+Weighted unit edges over dual numbers modulo 72: 4097
+
+[tests.transfer]
+Shared-ancestor clock selectors: 5184 entries
+Private order registers: 11120 entries; keeping one initial state broke 1575
+Two-level elementary symmetric tree: 81920 entries on 512 independent clocks
+Global consecutive-rank combination: 19151 zeta, 19151 inverse entries
+
+[tests.local_obstruction]
+854 translated minors (+650, -204); rank witness 128 with capacity 104
+
 All finite checks passed.

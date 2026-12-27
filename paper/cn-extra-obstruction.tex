@@ -1,0 +1,88 @@
+\section{纯局部压缩的一个维数障碍}\label{ca:ob}
+
+以下限制针对昂贵局部变换开始前的特定编码。它不构成对子集卷积或一般分秩变换的电路下界。
+
+\subsection{平移汉明球的整系数可逆子阵}
+
+取 $0\le h\le\floor{d/2}$，令
+\[
+ A=\{x:|x|\le h\},\qquad A_c=c\oplus A,\qquad
+ H=\{y:|y|\ge d-h\},\qquad V_d(l)=\sum_{i=0}^{\min(d,l)}\binom di .
+\]
+对每个二进中心 $c$，方阵 $Z_d[H,A_c]$ 行列式为 $\pm1$。将行写作 $y=\bar z$、列写作 $x\oplus c$，其中 $z,x\in A$，每行正是
+\[
+                      p_z(x)=\prod_{i\in z}(1-(x_i\oplus c_i))
+\]
+的取值。各因子在二进位上是 $1-x_i$ 或 $x_i$。按包含关系的任意线性扩张排列，单项式系数阵为对角 $\pm1$ 的三角阵。子集单项式在 $A$ 上的取值阵为对角 $1$ 的反向三角阵。相乘即得结论。汉明等距映射把球送到同半径的球。上述行列式证明实际上允许 $A$ 为任意向下封闭的集合族，行取其元素的补集，列取 $A$ 的任意固定异或平移。
+
+\subsection{编码受限而解码任意}
+
+在任意域上，把 $n=d+e+m$ 位分为三组。输入是 $b=|J|$ 个独立数组 $v_j(x,t,u)$，$j\in J$，三组地址长度依次为 $d,e,m$。在指定行集合 $\Omega$ 上，要求
+$(Z_n v_j)(y,s,z)$，其中 $y\in H$、$j=|y|+|s|+|z|\in J$。
+
+设解码器只收到 $\ell$ 个全数组和指定的一组原输入项 $\mathcal E$。每个数组项是输入上的一个线性标量。从 $(j,x,t,u)$ 到 $(\nu,x',t',u')$ 的非零系数须满足
+\[
+         u'=u,\qquad
+         \operatorname{dist}\big(\phi_{j,t,u}(x),\psi_{\nu,t',u}(x')\big)\le r ,
+\]
+其中 $\phi,\psi$ 是预先给定的汉明等距映射。即中间 $e$ 位任意混合，最后 $m$ 位不动，前 $d$ 位在相应布局下只移动有限半径。令
+\[
+\begin{aligned}
+ \Gamma_j(u)&=\{(y,s):\exists z\supseteq u,\ (y,s,z)\in\Omega,\
+                    |y|+|s|+|z|=j\},\\
+ E(u,c)&=\#\{(j,x,t,u)\in\mathcal E:\phi_{j,t,u}(x)\in A_c\}.
+\end{aligned}
+\]
+\begin{prop}
+即使解码可非线性，对每个 $u,c$ 仍有
+\begin{equation}\label{ca:rank}
+            \ell\,2^e V_d(h+r)\ge\sum_{j\in J}|\Gamma_j(u)|-E(u,c).
+\end{equation}
+\end{prop}
+\begin{proof}
+将输入限制在该 $u$ 上，每个 $(j,t)$ 只保留 $\phi_{j,t,u}^{-1}(A_c)$ 中的列。对固定 $j$，前两组在 $H\times\{0,1\}^e$ 上的行按第二组包含顺序给出分块下三角方阵，所有对角块均由平移球结论可逆。对 $\Gamma_j(u)$ 中每行任选一个见证 $z$，恰得到这些限制行，故线性无关。不同 $j$ 使用不相交的列。再把保留的旁路原值置零，秩损失不超过 $E(u,c)$。编码输出只有这个 $u$ 上落在各布局中以 $c$ 为中心、半径 $h+r$ 的球内的项可能非零。编码的核必包含于目标映射的核，否则两个不可区分的输入要求不同输出。数可用项即得。
+\end{proof}
+
+若 $U$ 在末组立方中的密度为 $\delta>0$，$\rho=|\mathcal E|/(b2^n)$，对所有 $j\in J,u\in U$ 有 $Y\times T\subseteq\Gamma_j(u)$，则在 $U$ 上均匀选 $u$，在首组立方上独立均匀选 $c$。每个旁路项计入的概率至多 $V_d(h)/(\delta 2^{d+m})$。平均式~\eqref{ca:rank} 得
+\begin{equation}\label{ca:ratio}
+        \frac\ell b\ge
+        \frac{V_d(h)}{V_d(h+r)}
+             \left(\frac{|Y|}{|H|}\frac{|T|}{2^e}-\frac\rho\delta\right).
+\end{equation}
+在 $\FF_2$ 上特化已能限制普适整线性编码。一个包若含多个基域标量，要按展开后的标量数计数。
+
+\subsection{一个几乎不能减少通道的参数区间}
+
+要求 $y\in H$ 且总秩在 $J$ 内的全部行。取第 3 节的 $G,L$ 和含 $d$ 个真实位的正向命中阈值，即
+\[
+          h=\ceil{(d-8\sqrt{dL})/2}-1,\qquad
+          \tau=d/2-h\in(4\sqrt{dL},4\sqrt{dL}+1].
+\]
+记 $j_-=\min J$，$j_+=\max J$，$B=2j_--n>0$。考虑 $\log n=o(d)$、$d=o(n)$、
+$\sqrt n+\sqrt{d\log n}=o(B)$、$B=o(n)$、$j_+-j_-=o(B)$。取 $M=\ceil\tau$，$m=2B$，$e=n-d-m$，
+\[
+\begin{aligned}
+ U&=\{u: |u|\le B\},\qquad Y=\{y:d-h\le |y|\le d-h+M\},\\
+ T&=\{s:j_+-m-(d-h)\le |s|\le j_--(d-h+M)-B\}.
+\end{aligned}
+\]
+此时 $\delta\ge1/2$。所需 $j-|y|-|s|$ 在 $|u|$ 与 $m$ 之间，总能取到扩展 $z$。$T$ 的两端减去 $e/2$ 分别是 $-B/2+(j_+-j_-)-\tau$ 与 $B/2-\tau-M$，最终包含半径 $B/4$ 的区间。由二项尾界，
+$|T|/2^e\ge1-2\exp(-B^2/(8e))=1-o(1)$。
+把所舍弃的每个补集层与上移 $M+1$ 层比较，得
+\[
+              1-|Y|/|H|\le(h/(d-h+1))^{M+1}\le\exp(-2\tau^2/d).
+\]
+
+令 $a=\tau+\sqrt d+1$，$i_0=\floor{d/(8a)}$。对 $0\le i<i_0$，向下相邻层之比
+$(h-i)/(d-h+i+1)\ge1-4a/d$。用伯努利不等式得
+$V_d(h)\ge(i_0+1)\binom dh/2$。最终 $h\ge d/4$，向上每层比值至多 $1+8\tau/d$，故
+\[
+          1\le V_d(h+r)/V_d(h)
+             \le 1+(16ra/d)\exp(8r\tau/d).
+\]
+由式~\eqref{ca:ratio} 得
+\[
+        r=o(\sqrt{d/\log n}),\qquad \rho=o(1)
+                  \quad\Longrightarrow\quad \ell\ge(1-o(1))b .
+\]
+结论依赖指定的不动坐标与所请求的投影。每段只分到更少的行、另行保留任意线性测量或像附录~\ref{ca:moment} 一样在全体坐标上先做合并，都需要另行分析。

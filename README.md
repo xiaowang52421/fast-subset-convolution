@@ -27,8 +27,10 @@ $$
 | --- | --- | --- |
 | 所有输入，全部输出 | 单一算法，$N n^{1+o(1)}$ 次环运算 | §1–7 |
 | 只算两个输入都参与的乘法 | 整数双线性公式长至多 $Nn\,2^{O(\log^* n)}$ | §2–3 |
-| 只沿布尔格向上固定步数 | $N n^{1/3+o(1)}$ | §8 |
-| 两输入各限于至多 $\lfloor n^{1/192}\rfloor$ 个连续秩 | $N n^{1/2+o(1)}$，两窗位置可不同 | §8 |
+| 单步升秩、超立方体邻接矩阵乘向量 | $N n^{1-1/\sqrt2+o(1)}$ | §8、附录 A |
+| 同时计算第 0 至 $u$ 步升秩 | $N n^{1-1/\sqrt2+o(1)}(1+u)^{13}$ | 附录 B |
+| 两输入各限于至多 $\lfloor n^{1/64}\rfloor$ 个连续秩 | $N n^{1/2+o(1)}$，两窗位置可不同 | 附录 B |
+| 两输入都在中央秩带内，宽度由附录 B 明确定义 | $N n\,\mathrm{polylog}\,n$ | 附录 B.6 |
 | 有界边长截断多项式乘法 | 体积 $V$ 时为 $Vn^{1+o(1)}$ | §9 |
 
 对一般输入，**$O(Nn\,\mathrm{polylog}\, n)$、$O(Nn)$ 和平方根指数仍未解决**。构造的常数很大，本文没有声称在常用规模比经典实现快。
@@ -37,11 +39,11 @@ $$
 
 1. 先看第 2、3 节。两套整数编码让任意 $k$ 个命中段都能恢复同一批输入。按秩偏差分带的计数保证命中段足够多。单用普通逐位变换就能得到较弱的 $\widetilde O(Nn^{3/2})$ 版本。
 2. 第 4–7 节给出指数进一步下降的依据。重点检查共享矩阵根、退化子空间上的源与目的相位、真实行数、递归调用和清分母成本。
-3. 第 8 节的三态寄存器用于窄窗结论。全部输入的主定理不依赖这一步。第 9 节说明推广条件与已有方法的限制。
+3. 第 8 节的三态寄存器用于窄窗结论。全部输入的主定理不依赖这一步。第 9 节说明推广条件与已有方法的限制。附录 A、B 进一步降低升秩指数。附录 C 给出纯局部编码的维数限制，不能外推为一般复杂度下界。
 
 ### 与已有工作的关系
 
-[Björklund 等](https://arxiv.org/abs/cs/0611101)建立了分秩和 Möbius 消去公式。[Zhao](https://doi.org/10.5281/zenodo.24544731) 已给出域上的非一致近一次指数。[Tomar v7](https://hexagonmath.org/pdf/2612.00225v7#page=151) 询问 $30$ 可逆时能否达到 $2^n n^{1+o(1)}$。[OpenAI](https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) 的固定基数 Fourier 电路、[Ye](https://arxiv.org/abs/2612.27217v1) 的整数 zeta 构造和此前[块筛卷积](https://github.com/xiaowang52421/block-sieve)的多尺度扫描都是直接前序。本文的主要贡献主张是一般环上的整数恢复、确定性分带和含生成费用的统一构造。更详细的归因及版本见[核查记录](Docs/literature.md)。
+[Björklund 等](https://arxiv.org/abs/cs/0611101)建立了分秩和 Möbius 消去公式。[Zhao](https://doi.org/10.5281/zenodo.24544731) 已给出域上的非一致近一次指数。[Tomar v7](https://hexagonmath.org/pdf/2612.00225v7#page=151) 询问 $30$ 可逆时能否达到 $2^n n^{1+o(1)}$。[OpenAI](https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) 的固定基数 Fourier 电路、[Ye](https://arxiv.org/abs/2612.27217v1) 的整数 zeta 构造和此前[块筛卷积](https://github.com/xiaowang52421/block-sieve)的多尺度扫描都是直接前序。本文的主要贡献主张是一般环上的整数恢复、确定性分带和含生成费用的统一构造。逐项比较见[创新性分析](Docs/novelty.md)和[版本核查记录](Docs/literature.md)。
 
 ## 验证与审计
 
@@ -54,7 +56,7 @@ python -m pip install -r requirements.txt
 python -B -X utf8 verify.py --long
 ```
 
-[有限扫描程序](src/scan.py)包含真实编码、命中、解码和线性图的转置，小规模使用直接稠密基例。C++ 穷举核验的是分秩消去。其他测试单独实现缩小的 Fourier 层、退化子空间和非交换盒乘。Lean 已对部分关键引理及给定前提的参数递推做机器证明。完整门表生成与费用归纳仍需审阅论文。复核由同项目内另一 AI 智能体完成。
+[有限扫描程序](src/scan.py)包含真实编码、命中、解码和线性图的转置，小规模使用直接稠密基例。C++ 穷举核验的是分秩消去。其他测试单独实现缩小的 Fourier 层、退化子空间和非交换盒乘。Lean 共 18 个模块、91 条具名声明，覆盖部分关键引理及给定前提的参数递推。完整门表生成与费用归纳仍需审阅论文。复核由同项目内另一 AI 智能体完成。
 
 ## Fast subset convolution over arbitrary rings
 
