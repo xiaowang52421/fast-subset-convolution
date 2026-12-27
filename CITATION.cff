@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "请引用王祎慜（xiaowang5242）的研究稿并标明版本。论文引用见 CITATION.bib。"
+type: software
+title: "任意交换环上的快速子集卷积（Fast subset convolution over arbitrary rings）"
+authors:
+  - family-names: "王"
+    given-names: "祎慜"
+    alias: "xiaowang5242"
+    website: "https://github.com/xiaowang52421"
+version: "2026-12-27.1"
+date-released: "2026-12-27"
+repository-code: "https://github.com/xiaowang52421/fast-subset-convolution"
+url: "https://github.com/xiaowang52421/fast-subset-convolution"
+abstract: "6.3 Astra Algorithm Research · Project B. AI-assisted research draft on uniform integral algorithms for subset convolution, with finite experiments and partial Lean verification."
+keywords:
+  - "subset convolution"
+  - "integer linear circuits"
+  - "tensor product transforms"
+  - "Boolean lattice"
+  - "子集卷积"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "王"
+      given-names: "祎慜"
+      alias: "xiaowang5242"
+  title: "Fast subset convolution over arbitrary rings"
+  year: 2026
+  version: "2026-12-27.1"
+  notes: "6.3 Astra Algorithm Research, Project B, AI-assisted research draft."
+  url: "https://github.com/xiaowang52421/fast-subset-convolution/blob/main/pdf/Astra-Subset-Convolution.pdf"

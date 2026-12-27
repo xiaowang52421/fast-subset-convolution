@@ -1,0 +1,171 @@
+\section{Predicting a product on independent rows}\label{s:pencil}
+We give the proof of Theorem~\ref{th:prime}. It is convenient to
+review the prediction and Fourier routing of~\cite[Sections 4--5]{OAI}
+in some detail. The local work bound, the way rows carry data and the
+choice of growing parameters matter for the conclusion.
+
+\subsection{Commuting affine roots of a shared circuit}
+Let $A$ be a commutative ring and let a circuit have affine leaves
+(including constant leaves) of formal degree one, products of added
+degrees and sums of equal degrees. Formal padding can use leaves $1$
+and $0$. A matrix pencil here means a matrix whose entries are affine
+forms in the variables.
+
+\begin{lemma}[Shared roots]\label{lem:root}
+For $s$ nodes of formal degrees $1\le d_v\le D$, computing $f_v$,
+there are pencils on one common space of $W_c\le(2D)^{2s}$ rows with
+\[
+ M_v^{d_v}=f_v I,\qquad M_v M_w=M_w M_v .
+\]
+Each input row carries independent data. For a given coefficient of the
+output pencil, its matrix-vector product uses $O(s(1+D)^2)$ scalar
+operations per row once leaf coefficients are given. More generally,
+one may apply distinct variable coefficient matrices to distinct input
+vectors and sum, using the same bound in addition to constructing the
+leaf vectors.
+\end{lemma}
+\begin{proof}
+Process the nodes in topological order and extend all previous matrices
+by the identity on each newly introduced factor. Leaves are scalar.
+For a product with child degrees $a,b$ give the new register a cycle
+of length $d=a+b$. Its first $a$ forward edges carry $M_u$, the others
+$M_w$. One full turn from any starting point gives $M_u^aM_w^b$
+since the old matrices commute. The new matrix commutes with all of them.
+
+For a sum of degree $d>1$, take a fresh $d$-state cycle $S$ and
+$Z e_i=\rho^i e_i$, $0\le i<d$, where $\rho$ is a primitive $d$-th
+root. Use the regular representation of $\ZZ[\rho]$ on a separate
+factor of rank $\varphi(d)\le d$, specialized to $A$. Put
+\[
+                       M_v=S\otimes M_u+Z\otimes M_w .
+\]
+The two summands $U,V$ satisfy $VU=\rho UV$ and commute with the
+old matrices. In the ordered expansion of $(U+V)^d$ the coefficient
+of $U^{d-j}V^j$ is the Gaussian binomial. To see the vanishing without
+an invertibility assumption, work first with an indeterminate $q$.
+The coefficients satisfy $c_{i+1,j}=q^j c_{i,j}+c_{i,j-1}$ by multiplying
+on the right, with $c_{0,0}=1$ and out-of-range values zero. Induction
+gives
+\[
+ (1-q^j)c_{d,j}=(1-q^d)c_{d-1,j-1}\qquad(1\le j\le d).
+\]
+For $0<j<d$ specialize in the integral domain $\ZZ[\rho]$ first.
+Here $1-\rho^j$ is nonzero, so $c_{d,j}=0$. The resulting integer
+matrix identity specializes to $A$, even if the image of $d$ is zero.
+Both pure clock powers are the identity. Degree-one sums are ordinary
+addition. These constructions preserve affinity and all commutations.
+The size bound follows by multiplying register dimensions.
+
+For the application cost, lift all the register indices to the final
+product and use the same initial vector at every leaf. To extract a
+coefficient, give a leaf its scalar coefficient times that vector.
+At a product gate perform a shift and a row selection between its two
+stored child results. At a sum gate perform a shift and a small regular
+matrix action, then add. The operations on child matrices used in making
+a \emph{pencil} are linear, even at a circuit product. Thus this single
+forward pass suffices, with no copying of the subgraph at fan-out.
+Replacing a leaf vector by the corresponding linear combination of
+variable-specific vectors proves the last assertion. A fresh cyclotomic
+factor for each sum keeps its local implementation small.
+\end{proof}
+
+\subsection{A polynomial number of shifts}
+For a large integer $m$ let $Q_j$ be $m$ operators diagonal in a common
+Fourier basis, with eigenvalues $\zeta^{k_j}$ for $k_j\in\FF_p$.
+We seek $F=\prod_j Q_j$. An application of a pencil is a pointwise
+linear map on a collection of rows plus terms $B_{ja}\otimes Q_j^a$
+for $1\le a<p$. We count each such application as a stage.
+
+At a frequency and a shift $\beta\in\FF_p^m$, let $b_j$ be the least
+nonnegative residue of $k_j+\beta_j$ and $c=\sum_j b_j$ as an integer.
+The target multiplier is $z=\zeta^{c-\sum_j\beta_j}$. Set
+\[
+ \begin{gathered}
+ x=\ceil{\log_2(2m)},\qquad B=(p-1)\ceil{\sqrt{8mx}},\qquad D=v-u,\\
+ u=\floor{m(p-1)/2-B},\qquad v=\ceil{m(p-1)/2+B}.
+ \end{gathered}
+\]
+For a random shift all digits are independent uniform. The centered digit
+is symmetric with absolute value at most $(p-1)/2$, so its exponential
+moment is at most $\exp(t^2(p-1)^2/8)$ by the series for $\cosh$.
+Optimizing the two exponential tails gives an out-of-window probability
+at most $2\exp(-2B^2/(m(p-1)^2))\le m^{-12}$.
+
+Use $W_0=m^5$ shifts and allowance $s=m^2$. For some list of shifts
+every one of the $p^m$ frequency types has fewer than $s$ bad entries,
+since a union bound for at least $s$ misses is
+$p^m(W_0m^{-12})^s<1$ for large $m$. Repetitions are allowed. Enumerate
+the lists lexicographically, testing all types, in $2^{O(m^6)}$ control
+steps. This is a deterministic construction.
+
+At a frequency write $q_j=\zeta^{k_j}$. The indicator of $b_j=b$ is
+$p^{-1}\sum_{a=0}^{p-1}\zeta^{a(\beta_j-b)}q_j^a$. Thus each positive
+coefficient of $(1+T)^{b_j}$ can be represented by an affine form in
+the $q_j^a$, $1\le a<p$. Use exactly $1$ for its constant term. The predictor
+of~\cite[Lemma 4.2]{OAI} has the following form:
+\begin{equation}\label{eq:predict}
+ P_\beta=\zeta^{u-\sum_j\beta_j}
+ \sum_{h=0}^D(\zeta-1)^h [T^h]\left((1+T)^{-u}
+                                     \prod_j(1+T)^{b_j}\right).
+\end{equation}
+The coefficients of the initial formal series are integers. When
+$u\le c\le v$, the series inside is a polynomial of degree at most $D$,
+so the predictor equals $z$.
+
+Compute the coefficients through $D$ by successive truncated products.
+Give a contribution of positive order $i$ formal degree $i$ by multiplying
+an affine leaf by $i-1$ leaves $1$. Initialize positive coefficients of
+the fixed series in the same way. Order zero is kept as the multiplicative
+identity and may be omitted in products. Pad each term of the final sum
+to degree $D+1$ with a leaf for its fixed factor and as many ones as
+needed. The graph has $O(m(D+1)^2)$ nodes and a common shape for every
+shift, including zero coefficients. Lemma~\ref{lem:root} evaluates this
+predictor on $W_c$ independent rows in $D+1=O(\sqrt{m\log m})$ stages.
+In particular $\log W_c=m^{O(1)}$. The price of applying each $B_{ja}$
+is polynomial in $m$ per row.
+
+\subsection{Spectral correction in a small index}
+Choose the least $p$-power $q_0\ge W_0$ and use the free algebra over
+$S_p$ obtained by $\eta^{q_0/p}=\zeta$. It has rank $q_0/p\le W_0$.
+As $\Phi_p(X^{q_0/p})=\Phi_{q_0}(X)$, it is the localized cyclotomic
+algebra for a primitive $q_0$-th root. The $W_0$ successive powers of
+$\eta$ are pairwise separated by units. Indeed each difference is a unit
+times $1-\xi$ for a nontrivial root of $p$-power order, and the primitive
+conjugate product is $p$. Let $H$ have $s$ rows of powers $0,\ldots,s-1$
+on these nodes.
+
+For every clock index separately, let $X$ denote the $W_0$ inputs in
+the shift index. After the full power in Lemma~\ref{lem:root} the predictor
+$P$ is scalar on clock space. Convert $HPX,HX$ to the common Fourier
+basis. At a fixed frequency define $p_i=P_{\beta_i}$, and let $J$ be the
+known set of out-of-window shifts. With hats denoting Fourier coordinates,
+\[
+ e_i=(p_i-z)\widehat X_i,\qquad
+ He=\widehat{HPX}-z\widehat{HX}.
+\]
+The errors vanish outside $J$. The first $|J|$ rows of $H_J$ have unit
+Vandermonde determinant, so a left inverse recovers $e_J$ and its
+transpose is a right inverse for $H_J^\tr$.
+
+For clarity the correction of~\cite[Section 4]{OAI} uses
+\[
+ g(y)=y-p^{-1}y(y^p-1),\qquad g(y)-z=(y-z)^2D_z(y).
+\]
+The identity follows by monic division since $z^p=1$ and $g'(z)=0$.
+For $p=2$ the quotient is $-(y+2z)/2$, for $p=3$ it is
+$-(y^2+2yz+3z^2)/3$. Choose $a$ linearly with
+$(H^\tr a)_i=D_z(p_i)e_i$ on $J$. Return $a,za$ through inverse
+conversions and apply $H^\tr$. This gives $Z,FZ$ with $\widehat Z=H^\tr a$.
+The output $g(P)X-PZ+FZ$ has row error
+$(p_i-z)(D_z(p_i)e_i-\widehat Z_i)$, which vanishes on and off $J$
+for separate reasons. Only the unit Vandermonde differences and $p$
+are inverted. A nonzero nilpotent prediction error causes no problem.
+
+The cost is $p+2$ applications of $P$ (reuse $PX$) and $4s$ full-row
+conversions per clock index. Empty $J$ gives a zero correction.
+Tables are indexed by the $p^m$ types. At any type they operate only on
+polynomially many shift and extension coordinates. Expanding in the
+$\eta$ basis multiplies the recursive calls and the number of independent
+base rows by the same factor, since the final map has coefficients in
+$S_p$ and acts on every input component. The cyclotomic registers in
+Lemma~\ref{lem:root} are already included in the independent clock rows.

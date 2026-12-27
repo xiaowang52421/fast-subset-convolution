@@ -1,0 +1,112 @@
+\section{Results and models}\label{s:main}
+Let $[n]=\{1,\ldots,n\}$. For $f,g:2^{[n]}\to R$ we want
+\begin{equation}\label{eq:sc}
+ (f*g)(S)=\sum_{T\subseteq S} f(T)g(S\setminus T)\qquad(S\subseteq[n]).
+\end{equation}
+Indices are bit strings, ordered with $0$ before $1$. We write $|x|$ for
+the Hamming weight. Set $N=2^n$,
+\[
+ \Psi(x)=\sqrt{\log_2(2+x)\log_2\log_2(4+x)}.
+\]
+Throughout, $\softO$ hides fixed powers of the logarithm of the
+\emph{dimension parameter} ($n$, or the stated packet or polynomial
+length). In particular $\softO(N)$ here only hides powers of $\log(2+n)$.
+We keep $\Fexp n$ visible. It absorbs all such powers and is
+$(2+n)^{o(1)}$. We put $n\ge1$ in cost calculations. At $n=0$ one product
+suffices.
+
+\begin{theorem}[Full convolution]\label{th:main}
+A single deterministic construction computes \eqref{eq:sc} over every
+unital associative ring. Its number of ring operations, including production
+of integer scalars from $1$, is
+\[
+ O\!\left(Nn\,2^{C\Psi(n)}\right)
+\]
+for an absolute constant $C$. The same estimate holds separately for the
+control work in the model below. The operations can be arranged so that
+the number of multiplications of two input-dependent quantities is
+$Nn\,2^{O(\logstar n)}$. In particular there is an integral bilinear
+formula of that length.
+\end{theorem}
+
+The theorem implies $O_\eps(Nn^{1+\eps})$ for every fixed $\eps>0$,
+with no restriction on the image of $30$. Its explicit loss comes from
+one sequence of finite constructions. We do not substitute a varying
+$\eps$ into a family of asymptotic estimates.
+
+\begin{theorem}[Short upward steps]\label{th:steps}
+Define $E_h$ by
+\[
+ (E_h f)(S)=\sum_{\substack{T\subseteq S\\ |S\setminus T|=h}} f(T).
+\]
+For $0\le u\le n$, all $E_h f$, $0\le h\le u$, can be computed over the
+integers, with the same specialization and control conventions, for
+\[
+ O\!\left(N(1+u)^{32} n^{1/3}2^{C\Psi(n)}\right).
+\]
+If each input of \eqref{eq:sc} is supported in a given interval of at
+most $\max(1,\lfloor n^{1/192}\rfloor)$ consecutive ranks, with unrelated
+intervals allowed, the cost is $N\sqrt n\,\price$.
+\end{theorem}
+
+\paragraph{Arithmetic.}
+An operation is an addition, subtraction or ordered multiplication in $R$.
+Copies and fan-out can also be charged within the bounds. All data-independent
+scalars used in the actual program come from $\ZZ\to R$. We charge for
+constructing them. During the proof we work over localizations and free
+algebras. We descend and clear the circuits \emph{before} evaluating in $R$.
+Only the central action of the integers on its additive group is needed
+for linear maps. Neither cancellation of a nonunit nor a test of a ring
+value occurs. The zero ring is allowed.
+
+\paragraph{Generation.}
+The controller uses $O(n+1)$-bit words with a sufficiently large constant.
+A word arithmetic operation (including quotient and remainder),
+comparison, digit extraction, shift, lookup or random access costs one.
+Longer integers are handled as arrays of words with their ordinary
+arithmetic costs. The controller can write out an acyclic straight-line
+program, including reverse traversals. Its storage is bounded by the work
+bound. A ring value is an oracle object indexed by an address. A word-time
+bound for the \emph{entire} calculation follows when values have constant-word
+implementations of the charged operations. For example, this holds for
+any fixed residue ring. Arbitrary input bit lengths are discussed in
+Section~\ref{s:limits}.
+
+\paragraph{Three useful levels of the proof.}
+The scan (Sections~\ref{s:int}--\ref{s:dyad}) works with any suitable
+dense transform. Using ordinary bit passes already proves a uniform
+$\softO(Nn^{3/2})$ bound. If only nonuniform linear size is desired, the
+integer zeta theorem of Ye~\cite[Theorem A.1(1)]{Ye} suffices to give the
+fixed-$\eps$ bound with integer edge labels. This inference by itself
+does not price the production of arbitrary labels. For the explicit
+rate, scalar production and uniformity we give the detailed construction
+in Sections~\ref{s:shear}--\ref{s:uniform}. The short-step argument in
+Section~\ref{s:step} is independent of the proof of full convolution.
+
+\paragraph{Prior work and the distinction from previous claims.}
+Björklund, Husfeldt, Kaski and Koivisto~\cite[Sections 2.3--2.4]{BHKK}
+used rank polynomials and Boolean Möbius inversion to obtain $O(Nn^2)$.
+OpenAI~\cite[Theorem 5.1]{OAI} gave fast prime-radix Fourier circuits
+over $\ZZ[1/p,\zeta_p]$. Their Lemma 6.1 uses field arguments for a more
+general class of tensor powers. Tomar~\cite[Section 5.6, Proposition 5.16]{Tomar}
+gave $O_\eps(N n^{3/2+\eps})$ over rings with $30$ invertible and asked
+in Section 10 about an exponent of $1+o(1)$. His result for $\FF_2$ using
+a change of modulus has a different operation model.
+Zhao~\cite[Theorems 4.1 and 5.1]{Zhao} already obtained
+$O_\eps(Nn^{1+\eps})$ for fields in a nonuniform model, using rank sensitivity,
+sampling, simultaneous repair and transposition. Ye~\cite[Appendix A.3]{Ye}
+gave integer zeta circuits using primes 5 and 7, denominator clearing and
+Bézout. We treat this integral principle as prior work. Our two smaller
+radices make it convenient to control a growing template.
+
+We adapt multiscale selection and the idempotent calculation from the
+author's earlier block-sieve project~\cite{Block}. The new erasure
+construction works with no fixed characteristic. The use of affine
+matrix roots and spectral repair starts from~\cite[Section 4]{OAI}.
+We handle shared subcircuits without a monomial expansion and correct
+only a polynomial-size shift index, independently of the clock index.
+Silva Ortiz~\cite[Theorem 1.1]{Silva} previously obtained the same
+\emph{shape} of rate for the Walsh--Hadamard transform in characteristic
+zero. We need both radices in their specific integral localizations.
+These comparisons concern the versions listed at the end. They do not
+assert an exhaustive priority search.

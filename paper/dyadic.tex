@@ -1,0 +1,141 @@
+\section{A deterministic dyadic scan}\label{s:dyad}
+A row of a tensor matrix is specified by its output address. We need
+one selected family of rows on each of many independent inputs. The
+locations of interest are determined by the address alone.
+
+\begin{lemma}[Many biased segments]\label{lem:cover}
+Pad $n$ real binary axes to a power of two $G<2n$ by one-state axes,
+put $L=\log_2(2G)$ and fix $K=8$. A real position in address $x$ scores
+$\eta(2x_i-1)$ with $\eta\in\{1,-1\}$, and a dummy position scores zero.
+At a dyadic length $d$ use the $s=G/d$ aligned disjoint segments. A
+segment is hit if its score exceeds $K\sqrt{dL}$. The fraction of addresses
+hitting a fixed segment is at most $\exp(-K^2L/2)$.
+For a threshold $1\le B\le n$, let $d_*$ be the smallest power of two
+at least $(4KG\sqrt L/B)^2$. If $d_*\le G$, every address of total score
+at least $B$ has some length $d\le d_*$ at which it hits at least
+\begin{equation}\label{eq:hit}
+ k_d=\ceil{\frac{B}{8K L^{3/2}\sqrt d}}
+\end{equation}
+segments.
+\end{lemma}
+\begin{proof}
+For a uniform address, a segment sum $X$ has
+$\mathbb E\exp(tX)\le\exp(dt^2/2)$ by the power series for $\cosh t$.
+Markov's inequality at $t=K\sqrt{L/d}$ proves the fraction bound.
+
+For the deterministic assertion let $\tau_d=\floor{K\sqrt{dL}}$,
+let $A_d$ count hits, and let $V_d$ be the sum of $(X-\tau_d)_+$
+over all segments of length $d$. Leaves have $V_1=0$. At length $d>1$
+only a hit contributes excess, and its score is at most the sum of
+the two child excesses plus $2\tau_{d/2}$. Consequently
+\[
+ V_d\le V_{d/2}+2\tau_{d/2} A_d,\qquad
+ B\le (G/d_*)\tau_{d_*}+V_{d_*}.
+\]
+The first term in the latter bound is at most $B/4$. If all counts
+were less than the ceilings in \eqref{eq:hit}, each increment would be
+less than $B/(4L)$. There are fewer than $L$ increments, a contradiction.
+For example the largest qualifying length gives a deterministic choice.
+All floors and ceilings can be implemented by squared integer comparisons.
+\end{proof}
+
+Write $P=\bigotimes_{i=1}^n P_i$ with integral two-by-two factors.
+Assume the local factors are supplied in a table with constant work per
+entry to access and apply their integer labels, including scalar preparation
+within the stated setup budget. Thus ordinary single-axis passes take
+linear work in the array length. Assume that on any $d$ real axes the
+corresponding tensor product and its transpose can be applied
+at cost at most
+\[
+ C\,2^d\sqrt{1+d}\,F(d)
+\]
+including setup and control, where $F\ge1$ is nondecreasing. We will
+use $F(d)=2^{C'\Psi(d)}$ and the elementary choice $F(d)=\sqrt{1+d}$.
+In both cases $F(d)$ can be bounded by a fixed multiple of
+$\sqrt{1+d}$ by using ordinary bit passes as needed.
+
+\begin{theorem}[Selected rows and columns]\label{th:scan}
+For independent inputs $v_0,\ldots,v_n$, one can compute
+$(P v_{|x|})(x)$ for all $x$ in $\softO(N n F(n))$ operations.
+The same bound holds for all $P f_j$ given $f$, where
+$f_j(x)=[|x|=j]f(x)$. The constructions are deterministic and integral.
+\end{theorem}
+\begin{proof}
+Split the ranks other than $2j=n$ into bands
+\[
+ B\le\eta(2j-n)<2B,\qquad B=1,2,4,8,\ldots\le n .
+\]
+There are at most $B$ ranks in such a band. Use a direct dense call for
+the central rank. When $d_*>G$, $B<4K\sqrt{GL}$, and computing all
+ranks of this band separately fits the bound.
+
+For any other band assign each requested row a length by
+Lemma~\ref{lem:cover}. At length $d$ put $k=k_d$, $s=G/d$, and skip the
+length if $k>s$. Group the band inputs in batches of $k$, padding a final
+batch with zeros. Even a band with few actual ranks uses at most $2B/k$
+batches, since $k\le B$. Use Theorem~\ref{th:packet} at every address to
+encode the $k$ inputs into $s$ packets.
+
+For each coordinate of packet $i$, first apply the tensor factors on
+segment $i$ on the whole array. Now retain only the slices whose segment
+address is hit. On each such slice apply all remaining factors. They
+do not change the segment address. Thus for every hit row the resulting
+symbol equals a full application of $P$ to the encoded input, at that
+row. Since the code is integral linear it equals the encoding of the
+$k$ transformed symbols too. For a row assigned to this length decode
+the first $k$ hits in increasing segment order and select its desired
+component in the appropriate batch.
+
+Per packet coordinate the second pass costs at most
+$O(N(1+n)\exp(-K^2 L/2))$ by ordinary bit passes. Identifying the
+slices costs $O(N)$ or less. For instance precompute scores of local
+addresses by a binary tree of prefixes and use positional strides.
+The first pass costs $O(N\sqrt d F(d))$, even with dummy positions.
+Encoding, locating the received indices, and recovery cost $\softO(Ns)$
+per batch. The rank of the free algebra only contributes a power of
+$\log(2s)$. The total at a band and length is at most
+\begin{equation}\label{eq:charge}
+ \softO\left(N\frac{B}{k}\frac{G}{d}\sqrt d\,F(d)\right)
+ \le \softO\bigl(N\,8K L^{3/2}G F(n)\bigr).
+\end{equation}
+There are $O(\log^2(2n))$ pairs. Preparation of the integer tables
+for the polynomially many lengths takes a fixed polynomial in $n$.
+Building whole-address score trees and scanning the levels once per
+band costs $O(Nn\log(2n))$ additional word steps. No group of $k$
+indices is found by a search over subsets.
+
+For the column assertion run the selected-row construction with $P^\tr$
+and transpose the entire linear map. Indeed its blocks are the row
+restrictions of $P^\tr$, so the adjoint inserts the supported inputs
+and applies $P$. Keep the constants fixed, initialize all adjoints to zero,
+add the output data to the indicated wires and traverse all linear
+edges backwards. An edge of weight $c$ adds $c$ times the head adjoint
+to the tail. This procedure also charges for repeated outputs and
+fan-out. It takes linear work in the generated list of vertices and
+edges plus input and output lengths. The integer matrix identity survives
+on any abelian group by the central integer action.
+\end{proof}
+
+\subsection{Returning to the convolution}
+Put $Z=\low^{\otimes n}$, the subset zeta matrix. At each address $X$
+form and multiply the polynomials
+\[
+ F_X(z)=\sum_{A\subseteq X} f(A)z^{|A|},\qquad
+ G_X(z)=\sum_{B\subseteq X} g(B)z^{|B|}.
+\]
+The column assertion constructs their coefficients. Multiplication,
+retaining degrees through $n$, costs $\softO(Nn)$ by Section~\ref{s:int}.
+Use the row assertion with $P=Z^{-1}$ on the coefficient arrays.
+A pair $A,B\subseteq S$ of total size $|S|$ now has weight
+\[
+ \sum_{A\cup B\subseteq X\subseteq S}(-1)^{|S|-|X|}
+   =[A\cup B=S].
+\]
+Surviving pairs have empty intersection. This is the ranked identity
+of~\cite{BHKK} and proves \eqref{eq:sc} with the stated order of multiplication.
+The inverse is a sign conjugate of $Z$ and its transpose is obtained
+by complementing addresses. Thus a single dense zeta result suffices.
+The elementary $O(Nn)$ dense circuit gives the advertised
+$\softO(Nn^{3/2})$ fallback theorem directly. To prove
+Theorem~\ref{th:main} in full it remains to establish
+$F(d)=2^{C'\Psi(d)}$ for the integral zeta transform.

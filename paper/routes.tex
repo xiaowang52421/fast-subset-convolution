@@ -1,0 +1,207 @@
+\section{Sharing the Fourier calls}\label{s:routes}
+We describe the geometry behind the calls, including a two-complement
+calculation that will also control the local work of Section~\ref{s:step}.
+A call means the $f$-digit transform $D_p^{\otimes f}$ along one axis,
+on all fibers of a work array.
+
+\subsection{Queries and their product}
+Take $m\equiv1\bmod p$ and an auxiliary dimension $D_0$ specified
+below. Put $d=m+D_0-1$, $A=2d$. The array has two halves of $d$
+axes each, with $f$ digits in each axis. A column contains one digit
+from every axis. In the spectral coordinates of
+$\mathcal S=D_p^{\otimes Af}$, write $X_c,Z_c\in\FF_p^d$ for column $c$.
+Define $Q_j$ by its diagonal multiplier in these coordinates,
+\[
+ \zeta^{\sum_{c=1}^f\left(X_{c,j} Z_{c,j}
+                          +\sum_{i=m+1}^d X_{c,i}Z_{c,i}\right)} .
+\]
+The product has exponent $\sum_c X_c\cdot Z_c$ since $m\equiv1\bmod p$.
+For $a\in\FF_p^\times$, inverse conversion of one pair with exponent
+$aXZ$ gives kernel, from $(x,y)$ to $(s,t)$,
+\begin{equation}\label{eq:pair}
+ p^{-2}\sum_{X,Z}\zeta^{(x-s)X+(y-t)Z+aXZ}
+            =p^{-1}\zeta^{(x-s)(t-y)/a}.
+\end{equation}
+Here and below division in \emph{exponents} is in $\FF_p$. This follows
+by summing in $X$ first. At $a=1$ the kernel is a two-digit Fourier
+transform with the halves swapped, multiplied by $p^{-1}$ and the
+phases $\zeta^{-xy-st}$. Thus $F=\prod_jQ_j$ implements the full transform
+up to monomial maps and $p^{df}$. Each query on its own uses one
+distinguished pair and the same $D_0-1$ auxiliary pairs.
+
+\subsection{Two coefficient systems on the labels}
+Run independent copies of the predictor at labels
+$\calV=\{0,\ldots,q-1\}^L$ where $q=2^b$ and $L\ge p$. Write
+$\delta(v,w)$ for Hamming distance, $V=q^L$, $t=\floor{L/p}$.
+The construction below is the intersection routing of
+\cite[Section 5]{OAI}. Directions live in characteristic $p$, whereas
+the weights must belong to $\ZZ[1/p]$.
+
+Use the symmetric matrix
+$\Gamma(v,w)=1-\delta(v,w)^{p-1}$ over $\FF_p$.
+Expanding in letter-match indicators shows its rank is at most
+$(1+Lq)^{p-1}$. Indeed the distance is a constant minus a sum of
+$Lq$ rank-one entries, and products of rank-one entries are rank one
+or zero. A Gram space can be obtained by taking the quotient of
+$\FF_p^{\calV}$ by the radical of the form $\Gamma$.
+Let its dimension be $D_0$. The images $d_v$ of coordinate vectors have
+$\pair{d_v}{d_w}=\Gamma(v,w)$ and norm square one. The quotient form is
+nondegenerate even in characteristic two.
+
+A rectangle $I\times J$ sends the sum of its sources to all its destinations
+with one specified weight. First decompose the matrix of values
+\[
+        P(i)=\prod_{h=1}^t\left(1-\frac{i}{ph}\right),
+              \qquad i=\delta(v,w).
+\]
+This belongs to $\ZZ[1/p]$ for integral $i$. For a prime $\ell\ne p$
+and each $r\ge1$, the factors $ph-i$ include at least
+$\floor{t/\ell^r}$ multiples of $\ell^r$, accounting for the $\ell$-part
+of $t!$. The expansion in $\binom{L-i}j$, $0\le j\le t$, uses only the
+same ring by evaluation at $i=L,L-1,\ldots,L-t$ and unit triangular
+elimination. Each term counts sets of $j$ matched positions. Specifying
+the positions and their common letters yields at most $2^Lq^t$ rectangles
+in total, called charged rectangles.
+
+We have $P(0)=1$ and $P(i)=0$ at positive multiples of $p$ up to $L$.
+For every other distance subtract $P(i)$ on the corresponding pairs.
+In an equal position specify the letter. In an unequal position specify
+the first differing bit, common preceding prefix and orientation.
+This is a disjoint rectangle partition for the correction.
+Every correction rectangle satisfies
+$\pair{d_v}{d_w}=0$ throughout and is called free. The sum of all
+rectangle matrices is the identity. Each label has at most
+$2^L+(1+b)^L$ incidences on either side. The first term counts all
+possible matching subsets. For a free incidence each letter has one
+equality choice and at most $b$ first-difference choices.
+
+\subsection{Why free rectangles can share their endpoints}
+For one $j$, identify each of its two active coordinate lists with the
+Gram space. At label $v$ use $d_v$ as the first basis vector and two
+mutually dual bases of $d_v^\perp$ for the rest, one per half. These
+bases are fixed independently of $j$. The coordinate change is a
+permutation of the entries of the full array. It carries the dot product
+between the lists to the Gram pairing. The common kernel for one column
+of $Q_j^a$ is therefore
+\[
+ p^{-D_0}\zeta^{\pair{x-s}{t-y}/a}.
+\]
+Use the product over columns, with identity on spectators, and denote
+it by $K_{ja}$. Any swap here is confined to the two active lists. A
+spectator stays in its original half and position. Let $S_{v,j}$ and $T_{v,j}$ be the input and output
+changes into these coordinates. A rectangle matrix $M$ gives the
+block $M_{wv}T_{w,j}^{-1}K_{ja}S_{v,j}$ from $v$ to $w$.
+Since these changes are fixed for each label and query, summing all
+rectangles cancels every cross-label term. For a charged rectangle
+use the common transform directly in at most $2D_0$ calls per work
+row, plus monomial maps.
+
+Fix a free rectangle. Let $H$ be the span of its destination directions
+and $K=H^\perp$. For source $v$ we have $H\subset d_v^\perp$, and for
+destination $w$ we have $K\subset d_w^\perp$. Choose complements
+\[
+ P_v=\langle d_v\rangle\oplus P'_v\quad\text{to }H,\qquad
+ A_w=\langle d_w\rangle\oplus A'_w\quad\text{to }K,
+\]
+with $P'_v\subset d_v^\perp$, $A'_w\subset d_w^\perp$.
+Write $x=x_H+x_0$, $t=t_K+t_0$ in these two splittings, and likewise
+$y=y_H+y_0$, $s=s_K+s_0$. The cross term satisfies
+\begin{equation}\label{eq:cross}
+ \pair{x}{t}=\pair{x_H}{t_0}+\pair{x_0}{t_K}+\pair{x_0}{t_0}.
+\end{equation}
+The pairings $H\times A_w$ and $P_v\times K$ are perfect by
+nondegeneracy of the full space. This argument includes $H\cap K\ne0$.
+
+The first term of \eqref{eq:cross} is evaluated at the source by a
+Fourier transform along $H$, keeping the representative $x_0$ and a
+frequency on $H$. The second is a transform at the destination from
+a frequency on $K$ to $t_K$, with representative $t_0$. Do the same
+for $\pair{y}{s}$. Both sums use auxiliary axes alone. The diagonal
+terms $-\pair{x}{y}$ and $-\pair{s}{t}$ split into an auxiliary part
+and the product of the two distinguished entries, by our choice of bases.
+The latter is constant along each endpoint sum and can be moved to
+the middle. Thus the two endpoints are independent of $j$.
+
+There is also an efficient common indexing of the middle. Fix any
+complement $P$ to $H$ and let $A'=P^\perp$. Then $A'$ is a complement
+to $K$. Use as shared coordinates the representatives in $P$ and $A'$.
+The perfect pairings identify the appropriate frequencies with these
+representatives, incorporating multiplication by $a^{-1}$.
+For example write $x_0=b_0+h$ and $t_0=c_0+k$ with
+$b_0\in P$, $h\in H$, $c_0\in A'$, $k\in K$. Then
+\[
+            \pair{x_0}{t_0}=\pair{h}{c_0}+\pair{b_0}{k}.
+\]
+The first remaining phase is a source phase and the second a
+destination phase in the common coordinates. Each conversion is a
+bijection since the complements represent the same cosets.
+The second cross term has the identical decomposition. We can now
+add each source once per incidence and distribute to each destination
+once per incidence, without processing all source--destination pairs.
+The normalization $p^{-D_0 f}$ is common.
+
+Finally $B_{ja}$ acts only on the independent row indices. It commutes
+with a destination endpoint and can be applied to the intermediate
+sum before adding over $j$. One may implement a shared row map after
+the source addition and before distribution when it commutes with
+the label coordinate conversions, as here. The endpoint work per
+incidence is at most $2D_0$ calls per row and $a$, over all $j$ combined.
+
+\subsection{Call count and a special case used later}
+Set
+\[
+ \begin{gathered}
+ x=\ceil{\log_2(2m)},\qquad y=\ceil{\log_2(2x)},\qquad
+ L=\max(3,\ceil{\sqrt{x/y}}),\\
+ t=\floor{L/p},\qquad b=\ceil{x/(L-t)},\qquad q=2^b .
+ \end{gathered}
+\]
+Then $V\le2^{2x+L}$, $D_0\le(1+Lq)^2$, and the number of calls
+per row and pencil stage, averaged over the labels, is at most
+\begin{equation}\label{eq:calls}
+ O\left(D_0\bigl(2^L+(1+b)^L+m\,2^Lq^{t-L}\bigr)\right)
+             = \Fexp m .
+\end{equation}
+Indeed $b=O(\sqrt{x\log(2x)})$, $L\log_2(1+b)=O(\Psi(m))$
+and $mq^{t-L}\le1$. The fixed number of powers $a$ is included.
+The cost incurred at one level in calls per independent input row is
+\begin{equation}\label{eq:sigma}
+ \sigma/W \le O\left(\sqrt{m\log(2m)}\Fexp m
+                                  +(m+D_0)s/W_0\right)
+             \le \sqrt m\,\Fexp m ,
+\end{equation}
+because a full conversion takes $2d$ calls and the inverse is obtained
+by negating frequencies and scaling.
+
+We record a version of the routing alone. It requires no congruence
+on the number of queries because no full product is taken.
+\begin{lemma}[Sum of equal blocks]\label{lem:sum}
+Use at most $m$ disjoint pairs of $f$-digit axes, and a separate
+polynomial number $V$ of labels as above. Let $U_j$ be the pair
+operator \eqref{eq:pair} for $a=1$ on all $f$ columns of pair $j$,
+with no auxiliary factor. Let $B_j$ act on further independent rows by
+a partial permutation, given by an explicit table or a constant-work
+test and address map on a row index. The matrix units used below satisfy
+this assumption by one digit test and a stride adjustment. The sum $\sum_j B_j\otimes U_j$, tensored with
+the identity on the labels, can be computed in
+\[
+                 (m+\sqrt{1+f})\,\Fexp{m+f}
+\]
+work per entry, using Theorem~\ref{th:prime}. Spectator coordinates
+may have arbitrary multiplicity.
+\end{lemma}
+\begin{proof}
+If fewer than $2D_0$ pairs participate, use individual transforms.
+Otherwise divide the pairs into two nearly equal groups. For one half
+borrow $D_0-1$ pairs from the other and use one routed sum. The result
+has a common auxiliary factor, independent of $j$. Undo it once by
+the inverse of \eqref{eq:pair} on the borrowed pairs and exchange the
+roles of the halves. The auxiliary pairs have been restored on arbitrary
+data. Equation~\eqref{eq:calls} bounds the calls. In the middle each
+incidence incurs at most $m$ monomial movements or partial row
+permutations. Column changes affect $O(D_0)$ directions and cost a fixed
+polynomial in $D_0$ per entry by prefix enumeration, as detailed below.
+Since $D_0=\Fexp m$ and the incidence bound is also $\Fexp m$, the
+claimed cost follows. Polynomial setup of the routing and layout may be
+shared. If $m$ is bounded the individual computation suffices.
+\end{proof}

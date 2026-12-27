@@ -1,0 +1,142 @@
+\section{Extensions, limitations and verification}\label{s:limits}
+
+\subsection{Truncation in a bounded box}
+\begin{corollary}\label{th:box}
+Fix $B_0$. For central indeterminates with $2\le b_i\le B_0$,
+multiplication in
+$R[x_1,\ldots,x_n]/(x_1^{b_1},\ldots,x_n^{b_n})$ takes
+\[
+          V n\,2^{O_{B_0}(\Psi(n))},\qquad V=\prod_i b_i ,
+\]
+over every unital associative ring, with control of the same order.
+\end{corollary}
+Zhao~\cite[Theorem 6.2]{Zhao} proved the bounded-side field bound
+$O_{B_0,\eps}(Vn^{1+\eps})$. We use the same total-degree filter and
+give a uniform integral implementation.
+\begin{proof}
+For each $p=2,3$ choose a fixed $p$-power $q\ge B_0$ divisible by $9$
+when $p=3$. Work in $\ZZ[1/p,\zeta_q]$. Use a $b_i$-point Vandermonde
+map on the first $b_i$ successive powers of $\zeta_q$. The differences
+are units by the conjugate-product argument, as are all leading
+principal minors. Ordinary elimination thus represents each map and
+its inverse by unit diagonal letters and elementary shears. The parameter
+of a shear is a sum of a fixed number of units, since it is an integer
+polynomial in $\zeta_q$ and $1/p$. Compose the corresponding unit shears.
+There are finitely many matrices for fixed $B_0$.
+
+For each size group pair the axes. In $b_i^2\ge4$ states any unit shear
+is a patch of the four-coordinate word, up to permutation and diagonal
+conjugation. To implement $A\otimes A$ for a local matrix $A$, use the
+factors $A\otimes I$ and $I\otimes A$, each a direct sum of copies of
+$A$. An unpaired axis at each size costs constant work per entry.
+Patching and grouping by active positions as before costs
+$V\sqrt n\,2^{O_{B_0}(\Psi(n))}$ on the full box or the corresponding
+volume and dimension on any subbox. There are a fixed number of size
+groups. The basis rank is fixed. These maps themselves have localized
+coefficients. We keep the two computations separate until their
+\emph{final} output.
+
+Group inputs by ordinary total degree. For address $(a_i)$, the
+scores $2a_i-(b_i-1)$ are symmetric, centered and bounded by $B_0$.
+Multiply the hit thresholds and the factor $K$ in the cover by $B_0$.
+The same exponential-moment and dyadic proofs apply, with at most
+$O_{B_0}(n)$ total ranks. Consequently both ranked evaluations and
+degree-selected interpolation have the claimed total cost. Here we transpose the linear
+graphs \emph{over the commutative scalar algebra} $\ZZ[1/p,\zeta_q]$
+before expanding its free basis. Each reversed edge carries the same
+scalar. Transposing a matrix of regular representations instead could
+transpose the individual multiplication matrices. At each address
+multiply the degree polynomials. Interpolation in one axis
+amounts to reduction by the monic polynomial of its nodes. Any monomial
+overflowing any axis drops its total degree strictly under reduction,
+whereas each in-box monomial is unchanged. Keeping exactly the component
+whose tracked degree equals the address degree gives precisely the
+truncated product.
+
+Expand the constant-rank coefficient algebras into bases. For a product
+gate, the two denominator labels add before applying the exponent of its
+structure coefficient. There is only one data-dependent product layer
+between the linear maps. All denominators can thus be padded with
+polynomial exponents as before. Each localized result represents the
+same integral bilinear map in the constant coordinate. Applying the
+two-prime combination after this computation proves the claim.
+\end{proof}
+
+\subsection{What the costs say}
+The number of scalar products of two linear forms bounds integral
+bilinear rank from above. It does not count the cost of the linear
+maps. Our estimate in Theorem~\ref{th:main} includes those maps, all
+constant preparation, and, separately, generation. For integer inputs of
+at most $H$ bits, a coarse bound on a random-access bit-cost model
+charging for address length is
+$N(1+n)^{O(1)}(1+H)^2$. To verify it, use degree-two bilinear form
+evaluation. The linear programs on each side have polynomial path
+length and polynomial-bit weights after descent, including the
+subproduct and monic-remainder trees. A depth-$d$ binary linear program
+with weights of at most $b$ bits increases bit length by at most
+$O(d(b+1))$. Products add the two operand bit lengths. For constant
+preparation use the stated integer algorithms. For subset-dependent
+trees the monic coefficients are products of at most polynomially
+many bounded-degree factors. The reversed inverse modulo degree $a$
+is a truncated geometric series of length at most $a$ in a polynomial
+with zero constant term, so its heights, including the intermediate
+Newton products, also have polynomial bit length. The scalar operations
+in the radix recursion are sums, signs and one bilinear product layer.
+Long multiplication by the schoolbook algorithm proves the coarse
+claim. No claim of bit-optimality is implied.
+
+\subsection{Why two targets remain open in this approach}
+There is no polylogarithmic bound here for the factor $2^{C\Psi(n)}$.
+In the displayed routing ledger a tradeoff is visible. If an identity
+on $V$ labels is written as a matrix of rank $r$ over a field plus
+weighted rectangles with disjoint source and destination sides, and
+the mean total number of the latter incidences per label is $t$, then
+\[
+                           r\ge V2^{-t}.
+\]
+Independently delete one uniformly random side from each such rectangle.
+On survivors the remaining charged matrix agrees with an identity
+principal submatrix. The expected number of survivors is
+$\sum_v2^{-t_v}\ge V2^{-t}$ by convexity. In particular reducing the
+charged rank to $V/m$ requires an average of at least $\log_2m$
+incidences. This is a restriction on a representation, not a general
+circuit lower bound. Even a polylogarithmic cost at each level of
+\eqref{eq:rec} would require a separate argument to obtain an overall
+polylogarithm.
+
+The consecutive-rank trick also has a limitation. In the transpose
+of a marked tensor, a contribution of degree $i$ from a local segment
+must still be combined with degree $h-i$ from its complement. Replacing
+the first local output by one scalar moment loses this index. Applying
+the short step globally pays for all $n$ coordinates instead of the
+segment length $d$ in \eqref{eq:charge}. Thus our window result does
+not by itself improve the general exponent.
+
+Finally, over a field the explicit rank arrays already contain
+$\Omega(Nn)$ pairwise nonproportional nontrivial forms
+\cite[Section 7.1]{Zhao}. For instance take $|X|\ge n/2$ and
+$1\le j<n/3$. The union of the sets of size $j$ supported in the form
+recovers $X$, and the size of each such set recovers $j$. This excludes
+a sublinear power of $n$ in the strategy of explicitly materializing
+those forms. The original output consists of only $N$ entries. A general
+circuit for it can bypass that intermediate object. Specializing $g$
+to the constant $1$ gives zeta. For a formal arithmetic straight-line
+program computing this polynomial identity, propagating the constant
+and first-order terms at zero yields a linear circuit within constant
+overhead. This argument also applies to a universal integer program.
+A pointwise identity over a single finite field is insufficient, as
+$x^p=x$ on $\FF_p$ illustrates. These observations
+do not decide whether the full convolution admits the square-root
+exponent.
+
+\subsection{Scope of mechanical checks}
+The accompanying Lean files prove the ranked identity over an arbitrary
+ring, the integer recovery and denominator identities under their
+matrix hypotheses, the dyadic charging argument, spectral correction
+with a left inverse, and local clock and tag identities. They do not
+formalize the entire circuit generator, the routing cost, the asymptotic
+recurrence or a global operation theorem. The finite programs compare
+distinct implementations and include small characteristic, nilpotents,
+noncommuting input values, and degenerate directions. The astronomical
+growing template has not been benchmarked. The arguments in this draft
+remain subject to independent human review.

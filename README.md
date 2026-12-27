@@ -1,0 +1,50 @@
+# 任意交换环上的快速子集卷积
+
+**王祎慜（xiaowang5242）** · 6.3 Astra Algorithm Research · Project B · AI-assisted
+
+[中文数学证明](pdf/Proof-zh.pdf) · [English manuscript](pdf/Astra-Subset-Convolution.pdf) · [论文源码](paper/) · [文献与版本](Docs/literature.md) · [引用](CITATION.cff) · [BibTeX](CITATION.bib) · [版权](COPYRIGHT.md)
+
+给定定义在 $n$ 元集合的所有子集上的两张表 $f,g$，一次求出全部 $2^n$ 个值
+
+$$
+h(S)=\sum_{T\subseteq S} f(T)g(S\setminus T).
+$$
+
+**研究稿第 1 版，尚未经过外部同行评审。** 文章给出一个确定性构造。在任意有单位交换环上，包括任意合数模数和含非零幂零元的环，所需的加、减、乘次数为
+
+$$
+2^n (1+n)\,2^{O\left(\sqrt{\log(2+n)\log\log(4+n)}\right)}
+=2^n n^{1+o(1)}.
+$$
+
+整个构造保持 $f$ 与 $g$ 的乘法次序，因此也适用于有单位结合环。系数从单位元生成，不在输入环中做除法。在能容纳全部地址的 $O(n+1)$ 位字模型上，控制工作另计，满足同阶上界。对一般抽象环，元素的位表示和运算代价需要单独指定。
+
+## 结果与边界
+
+令 $N=2^n$。下表中的 $n^{o(1)}$ 均有上面的显式余项。
+
+| 目标 | 研究稿的结论 | 阅读位置 |
+| --- | --- | --- |
+| 所有输入，全部输出 | 单一算法，$N n^{1+o(1)}$ 次环运算 | §1–7 |
+| 只算两个输入都参与的乘法 | 整数双线性公式长至多 $Nn\,2^{O(\log^* n)}$ | §2–3 |
+| 只沿布尔格向上固定步数 | $N n^{1/3+o(1)}$ | §8 |
+| 两输入各限于至多 $\lfloor n^{1/192}\rfloor$ 个连续秩 | $N n^{1/2+o(1)}$，两窗位置可不同 | §8 |
+| 有界边长截断多项式乘法 | 体积 $V$ 时为 $Vn^{1+o(1)}$ | §9 |
+
+对一般输入，**$O(Nn\,\mathrm{polylog}\, n)$、$O(Nn)$ 和平方根指数仍未解决**。构造的常数很大，本文没有声称在常用规模比经典实现快。
+
+### 如何复核
+
+1. 先看第 2、3 节。两套整数编码让任意 $k$ 个命中段都能恢复同一批输入。按秩偏差分带的计数保证命中段足够多。单用普通逐位变换就能得到较弱的 $\widetilde O(Nn^{3/2})$ 版本。
+2. 第 4–7 节给出指数进一步下降的依据。重点检查共享矩阵根、退化子空间上的源与目的相位、真实行数、递归调用和清分母成本。
+3. 第 8 节的三态寄存器用于窄窗结论。全部输入的主定理不依赖这一步。第 9 节说明推广条件与已有方法的限制。
+
+### 与已有工作的关系
+
+[Björklund 等](https://arxiv.org/abs/cs/0611101)建立了分秩和 Möbius 消去公式。[Zhao](https://doi.org/10.5281/zenodo.24544731) 已给出域上的非一致近一次指数。[Tomar v7](https://hexagonmath.org/pdf/2612.00225v7#page=151) 询问 $30$ 可逆时能否达到 $2^n n^{1+o(1)}$。[OpenAI](https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) 的固定基数 Fourier 电路、[Ye](https://arxiv.org/abs/2612.27217v1) 的整数 zeta 构造和此前[块筛卷积](https://github.com/xiaowang52421/block-sieve)的多尺度扫描都是直接前序。本文的主要贡献主张是一般环上的整数恢复、确定性分带和含生成费用的统一构造。更详细的归因及版本见[核查记录](Docs/literature.md)。
+
+## Fast subset convolution over arbitrary rings
+
+**Research draft, version 1 · AI-assisted · Not peer-reviewed.** The [English paper](pdf/Astra-Subset-Convolution.pdf) gives a single deterministic construction for all outputs over any unital associative ring. The bound includes integer scalar generation. Control work is priced separately on address words. The smaller bilinear count excludes linear maps. The square-root exponent applies to narrow rank windows. The finite experiments and selected Lean proofs check parts of the argument. No practical speedup or complete machine verification is claimed.
+
+Please cite the manuscript and version you used. Corrections that identify a specific formula, model assumption, or counterexample are welcome in [Issues](https://github.com/xiaowang52421/fast-subset-convolution/issues).
