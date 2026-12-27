@@ -1,0 +1,59 @@
+# 实验复现与证据范围
+
+**王祎慜（xiaowang5242）** · 6.3 Astra Algorithm Research · AI-assisted
+
+这些程序用不同方法检查有限恒等式。完整增长模板的常数使它远离实用规模。任何有限测试都不替代数学证明。
+
+## 运行方式
+
+从仓库根目录运行。建议在独立 Python 环境中使用 Python 3.12–3.14、NumPy 2.4.0、SymPy 1.14.0 和支持 C++23 的 g++。复现记录使用 Python 3.14.3 与 MinGW-w64 GCC 14.2.0。不要开启 Python 的优化选项，它会关闭断言。
+
+```sh
+python -m pip install -r requirements.txt
+python -B -X utf8 verify.py
+python -B -X utf8 verify.py --long
+```
+
+两条验证命令可任选其一。第二条比第一条多验证整系数分块乘法的 53、86、128、129 四个长度。可用 `--cxx` 指定编译器路径。C++ 文件在临时目录中编译并执行，失败会终止验证。固定随机种子写在各测试文件中。可按 `python -B -m tests.finite` 的形式单跑一个 Python 模块。
+
+[完整测试输出](tests.txt) · [Lean 构建与公理](lean.txt) · [Lean 环境及前提](../lean/README.md) · [复核意见](../Docs/independent_review.md)
+
+## 最小可运行例子
+
+以下示例只需 Python 标准库，数组以低位在前的子集掩码作索引。
+
+```python
+from src.scan import subset_convolution, direct
+
+f, g = [1, 2, 3, 4], [5, 0, 2, 1]
+h = subset_convolution(f, g)
+assert h == direct(f, g) == [5, 10, 17, 25]
+assert [z % 6 for z in h] == [5, 4, 5, 1]
+```
+
+此处先在整数上运算再取模。真正的环元素逐门试验见 [finite.py](../tests/finite.py) 中的 `Element`，含截断多项式和上三角矩阵。
+
+## 逐项核对
+
+| 程序 | 检查内容 | 证据边界 |
+| --- | --- | --- |
+| [exhaustive.cpp](../tests/exhaustive.cpp) | 共 29,534,403 对穷举，加 1,716 对随机。逐子集枚举与分秩消去核对 | 这里用逐位稠密变换，只验证 BHKK 部分 |
+| [finite.py](../tests/finite.py) | 1,013 个接收子集的整数左逆，302 次树恢复，64 次转置对偶，40 对整数卷积和 110 对环卷积 | [scan.py](../src/scan.py) 生成实际有限扫描线性图。短例另取满足覆盖的分组，稠密部分用直接基例 |
+| [bands.py](../src/bands.py) | 真正的阈值 $K=8$，含 408 个符号地址和 $n=2^{44}$ 的八层下探例 | 用区间和紧凑表示单个地址，无需分配 $2^n$ 项的表 |
+| [symbolic.py](../tests/symbolic.py) | 精确核对 2、3 两套剪切字、单位、交换子和 Vandermonde 等式 | 使用有理数和六维正则表示，非浮点拟合 |
+| [correction.py](../tests/correction.py) | 第二次遍历 1,013 个子集，逐个恢复整个自由代数，核对递归双线性乘法数 | [packed.py](../src/packed.py) 以简短直接的多项式内核模拟，未给出准线性实测 |
+| [routing.py](../tests/routing.py) | 标签恒等矩阵、双位 Fourier 核、20,000 次退化坐标搬移 | 验证小参数恒等式和独立抽样的搬移 |
+| [spectral.py](../tests/spectral.py) | 2 到 5 次共享根，最多 36,000 行。Hermite 修复含 320 个坏行模式 | [clocks.py](../src/clocks.py) 显式分配小电路时钟行 |
+| [flags.py](../tests/flags.py) | 54 个非交换权配置与 18,943 个秩窗位置 | 检查交换子、不除以 3 的去标公式和二项式插值 |
+| [endpoints.py](../tests/endpoints.py) | 476,488 个退化子空间输出 | 省略陪集相位有 466,103 项不符 |
+| [tagged_power.py](../tests/tagged_power.py) | 203,904 个组合短步输出 | 以普通秩替换整商有 54,090 项不符 |
+| [fourier_level.py](../tests/fourier_level.py) | 模 9 的一层缩小模型，1,024 行乘 256 个地址 | 略去修复后有 233,022 项不符。未调用增长递归 |
+| [box.py](../tests/box.py) | 模 72 的二阶非交换矩阵，三个混合边长盒，共 316 个矩阵坐标 | 错转置正则表示后有 298 项不符 |
+
+最后四个检验由另行复核的项目内智能体独立编写。负对照故意破坏一个因子或操作，用于判断试验能否捕捉该类错误。
+
+### 输入规模
+
+- C++ 在 $n=1$ 枚举模数 2、3、4、6、8、9、12、30、72 的全部函数对，$n=2$ 枚举 2、3、4、6，$n=3$ 枚举 2。相加即表中总数。随机对拍覆盖 $n=0,\ldots,12$。
+- 随机 C++ 与 Python 环测试使用模数 2、3、4、5、6、8、9、12、30、72、998244353。Python 的 Jet 是 $(\mathbb Z/q)[t]/(t^3)$，UT 是 $2\times 2$ 上三角矩阵环。分别显式核验幂零元及乘法次序。
+- 没有把线程数、编译时长、测试总数、打印的位数或单次运行耗时当成渐近复杂度证据。对称性、退化子空间和幂零误差均需独立的数学论证。

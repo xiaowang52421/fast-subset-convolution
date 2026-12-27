@@ -133,12 +133,16 @@ $e_{rs}^{(j)}v$ at occurrences of $X_{j,a}$, and zero at all other
 variable and constant leaves. All these leaf vectors have total
 work linear in the number of occurrences per independent row.
 One pass on the graph yields the weighted sum. Thus no separate
-evaluation of the graph for each $j$ is needed. Combine this sum with
+evaluation of the graph for each $j$ is needed. The diagonal $D_j$ for
+one group uses a prefix traversal accumulating its local weight. All
+such diagonals take $O(m)$ work per entry, with the quotient values
+prepared in a table. Combine this sum with
 the off-diagonal local step sum via \eqref{eq:join}. Apply \eqref{eq:untag}
 to remove the tags. The constant part $C$ uses a single coefficient
 pass. This proves the full stage cost.
 
-To count the data rows, choose $r$ idle bits sufficient to hold the
+For $u=0$ simply copy the input for $E_0$. For $u>0$, to count the
+data rows, choose $r$ idle bits sufficient to hold the
 largest clock dimension used for any $h\le u$, multiplied by $3^m V$.
 Use the ceiling of its base-two logarithm. The dimension calculation
 gives $r=O(m(1+u)^4+\log(2+n))$. If $r+2m>n/2$, use elementary degree

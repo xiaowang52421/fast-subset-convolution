@@ -1,0 +1,95 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Building ProjectB/Bands
+Building ProjectB/Flags
+Building ProjectB/Integral
+Building ProjectB/Interpolation
+Building ProjectB/Rank
+Building ProjectB/Recurrence
+Building ProjectB/Repair
+Building ProjectB/Scan
+Building ProjectB/Shear
+Building ProjectB/Skew
+Building ProjectB/Certificate
+Building ProjectB/Clock
+Building ProjectB/Moments
+Building ProjectB/LocalUnit
+Building ProjectB
+'ProjectB.Bands.pair_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bands.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bands.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Bands.find_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.lagrange_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.fixed_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.sum_preserves' depends on axioms: [propext]
+'ProjectB.Clock.sum_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.chain_next' does not depend on any axioms
+'ProjectB.Clock.edge_periodic' depends on axioms: [propext]
+'ProjectB.Clock.edge_commutes' does not depend on any axioms
+'ProjectB.Clock.chain_commutes' does not depend on any axioms
+'ProjectB.Clock.chain_join' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.chain_constant' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.rotate' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.product_gate' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.power_action' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.clock_restored' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.product_preserves' depends on axioms: [propext, Quot.sound]
+'ProjectB.Flags.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Flags.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Flags.untag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Flags.rank_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Flags.floor_step' depends on axioms: [propext, Quot.sound]
+'ProjectB.Integral.cleared_edge' depends on axioms: [propext]
+'ProjectB.Integral.merge' depends on axioms: [propext, Quot.sound]
+'ProjectB.Integral.dyadic_ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Integral.integer_adjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Integral.recover_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Integral.complement_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Integral.transpose_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.monic_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.deg_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.erase_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Interpolation.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.LocalUnit.unit_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.LocalUnit.digit_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.LocalUnit.all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.LocalUnit.factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.LocalUnit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Moments.short_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Moments.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.channel_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.missing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.channel_on_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.partition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.ranked_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.log_sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Recurrence.close_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Repair.binary' depends on axioms: [propext, Quot.sound]
+'ProjectB.Repair.ternary' depends on axioms: [propext, Quot.sound]
+'ProjectB.Repair.fixed_row' depends on axioms: [propext, Quot.sound]
+'ProjectB.Repair.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Repair.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Scan.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Scan.two_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Shear.first' depends on axioms: [propext]
+'ProjectB.Shear.inverse_pair' depends on axioms: [propext, Quot.sound]
+'ProjectB.Shear.idempotent' depends on axioms: [propext, Quot.sound]
+'ProjectB.Shear.second' depends on axioms: [propext]
+'ProjectB.Shear.parameter' depends on axioms: [propext, Quot.sound]
+'ProjectB.Shear.isolate' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.gauss_zero' does not depend on any axioms
+'ProjectB.Clock.gauss_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.gauss_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.gauss_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.gauss_map' depends on axioms: [propext]
+'ProjectB.Clock.gauss_specializes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.skew_power' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.word_zero' depends on axioms: [propext, Quot.sound]
+'ProjectB.Clock.word_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.skew_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Clock.skew_sum_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: 14 modules, 78 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

@@ -1,0 +1,98 @@
+Python 3.14.3, NumPy 2.4.0, SymPy 1.14.0
+Large packet lengths: True
+g++ (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r1) 14.2.0
+
+[tests/exhaustive.cpp]
+exhaustive n=1 q=2 pairs=16
+exhaustive n=1 q=3 pairs=81
+exhaustive n=1 q=4 pairs=256
+exhaustive n=1 q=6 pairs=1296
+exhaustive n=1 q=8 pairs=4096
+exhaustive n=1 q=9 pairs=6561
+exhaustive n=1 q=12 pairs=20736
+exhaustive n=1 q=30 pairs=810000
+exhaustive n=1 q=72 pairs=26873856
+exhaustive n=2 q=2 pairs=256
+exhaustive n=2 q=3 pairs=6561
+exhaustive n=2 q=4 pairs=65536
+exhaustive n=2 q=6 pairs=1679616
+exhaustive n=3 q=2 pairs=65536
+exhaustive total=29534403
+random total=1716 n=0..12
+
+[tests.symbolic]
+p=2, rank=1: localized word, units, commutators, L tensor L verified
+p=3, rank=6: localized word, units, commutators, L tensor L verified
+Vandermonde and adjugate identities verified in Z[x,y,l]
+
+[tests.finite]
+packet DE=I over Z for 1013 subsets, 302 tree roundtrips through s=17
+n=2^44, B=2^34: eight descents, d=2^28, 64 hits for k=55
+true K=8 cover on 408 succinct addresses through n=2^40, 24 descents
+scaled products, unequal lengths, truncated rings, ordered matrix products passed
+ranked zeta, subset convolution n=0..9 over Z for 40 pairs, 64 adjoints
+Jet and UT rings tested for [2, 3, 4, 5, 6, 8, 9, 12, 30, 72, 998244353]: 110 random pairs
+
+[tests.routing]
+p=2, 16 labels, 33 charged, 128 free rectangles, I verified
+p=2, 64 labels, 13 charged, 504 free rectangles, I verified
+p=2: all digit pairs and powers, exact Fourier kernel verified
+p=2: degenerate H in dimension 4, two destinations, 10000 transfers passed
+p=3, 16 labels, 9 charged, 176 free rectangles, I verified
+p=3, 64 labels, 13 charged, 720 free rectangles, I verified
+p=3: all digit pairs and powers, exact Fourier kernel verified
+p=3: degenerate H in dimension 5, two destinations, 10000 transfers passed
+
+[tests.spectral]
+clock degree 2, 8 rows, Z and mod 2,4 passed
+clock degree 3, 432 rows, Z and mod 3,9 passed
+clock degree 4, 1024 rows, Z and mod 4,16 passed
+clock degree 5, 36000 rows, Z and mod 5,25 passed
+Hermite repair radix 2, Z/289, 128 patterns incl. nilpotent errors passed
+predictor radix 2, 160/256 in window, 96 actual outside errors
+Hermite repair radix 3, Z/361, 192 patterns incl. nilpotent errors passed
+predictor radix 3, 4131/6561 in window, 2430 actual outside errors
+
+[tests.flags]
+three-state flags: ordered products and diagonal removal passed, 54 tests
+integral moment inversion: 18943 rank intervals and addresses passed
+
+[tests.endpoints]
+p=2 a=1 mod=27: 4096 outputs agree; omitting coset phases breaks 3892
+p=3 a=1 mod=49: 236196 outputs agree; omitting coset phases breaks 231166
+p=3 a=2 mod=49: 236196 outputs agree; omitting coset phases breaks 231045
+
+[tests.tagged_power]
+h=2 mod=2 clocks=256: 36864 agree; replacing floor(rank/a) by rank breaks 8043
+h=2 mod=3 clocks=256: 36864 agree; replacing floor(rank/a) by rank breaks 10821
+h=2 mod=12 clocks=256: 36864 agree; replacing floor(rank/a) by rank breaks 14818
+h=3 mod=2 clocks=216: 31104 agree; replacing floor(rank/a) by rank breaks 4922
+h=3 mod=3 clocks=216: 31104 agree; replacing floor(rank/a) by rank breaks 6511
+h=3 mod=12 clocks=216: 31104 agree; replacing floor(rank/a) by rank breaks 8975
+
+[tests.fourier_level]
+mod=9, 1024 rows, 256 addresses: 262144 agree; skipping repair breaks 233022
+
+[tests.box]
+shape=(2, 3, 4) mod=72: 96 entries agree; transposing basis blocks breaks 89
+shape=(3, 5) mod=72: 60 entries agree; transposing basis blocks breaks 55
+shape=(2, 4, 5) mod=72: 160 entries agree; transposing basis blocks breaks 154
+
+[tests.correction]
+s=4, original determinant bits=6, correction modulus bits=3, largest |H| bits=2
+s=6, original determinant bits=246, correction modulus bits=7, largest |H| bits=46
+s=8, original determinant bits=785, correction modulus bits=13, largest |H| bits=113
+s=9, original determinant bits=1114, correction modulus bits=16, largest |H| bits=140
+small-weight correction recovers all coordinates on 1013 subsets
+packed n=8, ordered products=64
+packed n=9, ordered products=640
+packed n=10, ordered products=640
+packed n=16, ordered products=896
+packed n=18, ordered products=1152
+packed n=31, ordered products=1920
+packed n=53, ordered products=3456
+packed n=86, ordered products=5504
+packed n=128, ordered products=8064
+packed n=129, ordered products=59136
+
+All finite checks passed.

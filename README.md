@@ -43,6 +43,19 @@ $$
 
 [Björklund 等](https://arxiv.org/abs/cs/0611101)建立了分秩和 Möbius 消去公式。[Zhao](https://doi.org/10.5281/zenodo.24544731) 已给出域上的非一致近一次指数。[Tomar v7](https://hexagonmath.org/pdf/2612.00225v7#page=151) 询问 $30$ 可逆时能否达到 $2^n n^{1+o(1)}$。[OpenAI](https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026) 的固定基数 Fourier 电路、[Ye](https://arxiv.org/abs/2612.27217v1) 的整数 zeta 构造和此前[块筛卷积](https://github.com/xiaowang52421/block-sieve)的多尺度扫描都是直接前序。本文的主要贡献主张是一般环上的整数恢复、确定性分带和含生成费用的统一构造。更详细的归因及版本见[核查记录](Docs/literature.md)。
 
+## 验证与审计
+
+[复现步骤和输入范围](verification/README.md) · [测试记录](verification/tests.txt) · [Lean 工程](lean/) · [公理核查](verification/lean.txt) · [项目内独立数学复核](Docs/independent_review.md) · [证明审计](Docs/audit.md)
+
+从仓库根目录运行下列命令。测试需要 Python 和支持 C++23 的 g++。Lean 可单独构建。
+
+```sh
+python -m pip install -r requirements.txt
+python -B -X utf8 verify.py --long
+```
+
+[有限扫描程序](src/scan.py)包含真实编码、命中、解码和线性图的转置，小规模使用直接稠密基例。C++ 穷举核验的是分秩消去。其他测试单独实现缩小的 Fourier 层、退化子空间和非交换盒乘。Lean 已对部分关键引理及给定前提的参数递推做机器证明。完整门表生成与费用归纳仍需审阅论文。复核由同项目内另一 AI 智能体完成。
+
 ## Fast subset convolution over arbitrary rings
 
 **Research draft, version 1 · AI-assisted · Not peer-reviewed.** The [English paper](pdf/Astra-Subset-Convolution.pdf) gives a single deterministic construction for all outputs over any unital associative ring. The bound includes integer scalar generation. Control work is priced separately on address words. The smaller bilinear count excludes linear maps. The square-root exponent applies to narrow rank windows. The finite experiments and selected Lean proofs check parts of the argument. No practical speedup or complete machine verification is claimed.

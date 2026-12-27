@@ -106,7 +106,8 @@ number of small register indices as already charged. A list of all
 wires also fits addresses of $O(1+k)$ bits.
 
 \subsection{Recurrence}
-Fix $\gamma=1/10000$ and at length $k$ take the greatest
+At length $k=0$ return the one-entry identity. Fix $\gamma=1/10000$
+and at length $k>0$ take the greatest
 $m\le\floor{k^\gamma}$ with $m\equiv1\bmod p$. Integer roots suffice.
 For $m<16$ use the direct transform. Set $r=\ceil{\log_p W}$ and
 \[

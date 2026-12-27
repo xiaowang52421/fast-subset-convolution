@@ -11,8 +11,9 @@ $R[x_1,\ldots,x_n]/(x_1^{b_1},\ldots,x_n^{b_n})$ takes
 over every unital associative ring, with control of the same order.
 \end{corollary}
 Zhao~\cite[Theorem 6.2]{Zhao} proved the bounded-side field bound
-$O_{B_0,\eps}(Vn^{1+\eps})$. We use the same total-degree filter and
-give a uniform integral implementation.
+$O_{B_0,\eps}(Vn^{1+\eps})$. We use ordinary total degree in place of
+the rounded weighted rank in that proof, retaining one channel per
+output. We give a uniform integral implementation.
 \begin{proof}
 For each $p=2,3$ choose a fixed $p$-power $q\ge B_0$ divisible by $9$
 when $p=3$. Work in $\ZZ[1/p,\zeta_q]$. Use a $b_i$-point Vandermonde
@@ -131,11 +132,15 @@ exponent.
 
 \subsection{Scope of mechanical checks}
 The accompanying Lean files prove the ranked identity over an arbitrary
-ring, the integer recovery and denominator identities under their
-matrix hypotheses, the dyadic charging argument, spectral correction
-with a left inverse, and local clock and tag identities. They do not
-formalize the entire circuit generator, the routing cost, the asymptotic
-recurrence or a global operation theorem. The finite programs compare
+ring, integer recovery given the prime-fiber data, denominator and shear
+identities, dyadic charging, spectral correction with a left inverse,
+local clock and tag identities, and the binomial moment formula.
+They also solve a normalized scalar recurrence conditional on the one-step
+inequalities and logarithmic shrinkage. For that argument the potential
+uses natural logarithms above a fixed cutoff and the cost is divided by
+a constant for the finite base cases. The generator, routing cost and
+derivation of the one-step bound are not formalized. In particular there
+is no machine-checked global operation theorem. The finite programs compare
 distinct implementations and include small characteristic, nilpotents,
 noncommuting input values, and degenerate directions. The astronomical
 growing template has not been benchmarked. The arguments in this draft
