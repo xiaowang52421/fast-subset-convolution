@@ -6,13 +6,15 @@ Let $[n]=\{1,\ldots,n\}$. For $f,g:2^{[n]}\to R$ we want
 Indices are bit strings, ordered with $0$ before $1$. We write $|x|$ for
 the Hamming weight. Set $N=2^n$,
 \[
+ \Lambda(x)=\sqrt{\log_2(2+x)},\qquad
  \Psi(x)=\sqrt{\log_2(2+x)\log_2\log_2(4+x)}.
 \]
 Throughout, $\softO$ hides fixed powers of the logarithm of the
 \emph{dimension parameter} ($n$, or the stated packet or polynomial
 length). In particular $\softO(N)$ here only hides powers of $\log(2+n)$.
-We keep $\Fexp n$ visible. It absorbs all such powers and is
-$(2+n)^{o(1)}$. We put $n\ge1$ in cost calculations. At $n=0$ one product
+The dense and full-convolution bounds have loss $2^{O(\Lambda(n))}$.
+Some short-step bounds use the larger $\Fexp n$. Both absorb fixed
+powers of $\log(2+n)$ and are $(2+n)^{o(1)}$. We put $n\ge1$ in cost calculations. At $n=0$ one product
 suffices.
 
 \begin{theorem}[Full convolution]\label{th:main}
@@ -20,7 +22,7 @@ A single deterministic construction computes \eqref{eq:sc} over every
 unital associative ring. Its number of ring operations, including production
 of integer scalars from $1$, is
 \[
- O\!\left(Nn\,2^{C\Psi(n)}\right)
+ O\!\left(Nn\,2^{C\Lambda(n)}\right)
 \]
 for an absolute constant $C$. The same estimate holds separately for the
 control work in the model below. The operations can be arranged so that
@@ -53,9 +55,15 @@ Section~\ref{s:step} proves this version independently. Appendices
 \ref{a:route}--\ref{a:moment} then sharpen the first estimate to
 $N n^{1-1/\sqrt2}(1+u)^{13}\price$ and the window width to
 $\max(1,\lfloor n^{1/64}\rfloor)$. Appendix~\ref{a:bound}
-describes a limitation of a local encoding strategy. Finally
+describes a limitation of a local encoding strategy.
 Appendix~\ref{a:order} separates true and formal degrees and reduces
 $(1+u)^{13}$ to $(1+u)^2$, allowing width $\max(1,\floor{n^{1/10}})$.
+Appendix~\ref{a:covercost} determines the leading term in the logarithm
+of a single-stage cost for fixed distance matrices, constant-distance
+rectangles and separate billing of endpoint incidences.
+Appendix~\ref{a:xor} handles arbitrary overlap weights and common
+quadratic relations. Linear colorings there improve the loss in the
+$n^{1/3}$ version to $2^{O(\Lambda(n))}$.
 
 \paragraph{Arithmetic.}
 An operation is an addition, subtraction or ordered multiplication in $R$.
@@ -113,8 +121,12 @@ construction works with no fixed characteristic. The use of affine
 matrix roots and spectral repair starts from~\cite[Section 4]{OAI}.
 We handle shared subcircuits without a monomial expansion and correct
 only a polynomial-size shift index, independently of the clock index.
-Silva Ortiz~\cite[Theorem 1.1]{Silva} previously obtained the same
-\emph{shape} of rate for the Walsh--Hadamard transform in characteristic
-zero. We need both radices in their specific integral localizations.
+Silva Ortiz~\cite[Theorem 1.1 and Lemma 7.1]{Silva} obtained loss
+$\Fexp k$ for the Walsh--Hadamard transform in characteristic zero.
+In Section~\ref{s:cover} we use overlapping rectangles with a unique
+assignment of each ordered pair in their middle. This reduces the loss
+to $2^{O_p(\Lambda(k))}$ for every fixed prime radix $p$ over
+$\ZZ[1/p,\zeta_p]$. The incidence saving is used for the dense transform
+where polynomial middle work is affordable.
 These comparisons concern the versions listed at the end. They do not
 assert an exhaustive priority search.

@@ -37,6 +37,17 @@ import ProjectB
 #print axioms ProjectB.Clock.product_preserves
 #print axioms ProjectB.Combined.interchange
 #print axioms ProjectB.Combined.packed_row
+#print axioms ProjectB.Cover.shift
+#print axioms ProjectB.Cover.pair_count
+#print axioms ProjectB.Cover.one_round
+#print axioms ProjectB.Cover.incidence
+#print axioms ProjectB.Cover.ownership
+#print axioms ProjectB.Cover.halves
+#print axioms ProjectB.Cover.exhausted
+#print axioms ProjectB.Cover.schedule
+#print axioms ProjectB.Dense.contract
+#print axioms ProjectB.Dense.subpower
+#print axioms ProjectB.Dense.close_normalized
 #print axioms ProjectB.Flags.separate
 #print axioms ProjectB.Flags.join
 #print axioms ProjectB.Flags.untag
@@ -61,6 +72,8 @@ import ProjectB
 #print axioms ProjectB.LocalUnit.simultaneous
 #print axioms ProjectB.Moments.short_moments
 #print axioms ProjectB.Moments.grouped
+#print axioms ProjectB.Overlap.union_channel
+#print axioms ProjectB.Overlap.weighted_union
 #print axioms ProjectB.Padding.periodic
 #print axioms ProjectB.Padding.compatible
 #print axioms ProjectB.Padding.turn

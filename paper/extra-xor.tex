@@ -1,0 +1,142 @@
+\section{Weighted overlaps, quadratic products and linear colorings}\label{a:xor}
+
+\subsection{Folding all intersection sizes before inversion}
+Björklund et al.~\cite[Section 2.5, after (18)]{BHKK} already observed
+that one can restrict the size of the intersection via the rank
+convolution. Here we fold arbitrary weights before the selected-row
+step, keeping the improved operation count even for variable weights.
+
+\begin{corollary}\label{th:overlap}
+Let $w_0,\ldots,w_n$ be additional ring inputs. The program can compute
+\[
+      H(S)=\sum_{A\cup B=S} f(A)g(B)w_{|A\cap B|}
+\]
+in $N(1+n)2^{O(\Lambda(n))}$ ring operations, with control of the
+same order. The weights need not be central.
+\end{corollary}
+\begin{proof}
+In Section~\ref{s:dyad} keep the full product polynomial
+$C_X(z)=F_X(z)G_X(z)$ through degree $2n$. With $z$ central,
+form one further ordered product at each address:
+\[
+ B_j(X)=[z^{n+j}]\,C_X(z)\sum_{i=0}^n w_i z^{n-i}
+        =\sum_{i=0}^n ([z^{j+i}]C_X(z))\,w_i
+                    \qquad(0\le j\le n).
+\]
+Both products together cost $\softO(N(1+n))$. The same selected-row
+inverse gives $(Z^{-1} B_{|S|})(S)$. Only $A\cup B=S$ survives, and
+then $|A|+|B|-|S|=|A\cap B|$. This also proves the order of the
+three factors. When the weights are input values the map is trilinear,
+so the bilinear size assertion of Theorem~\ref{th:main} is not being
+applied to it.
+\end{proof}
+
+\begin{corollary}\label{th:quadratic}
+For common central parameters $a,b\in R$, the same operation and
+control bounds hold for multiplication in the standard squarefree
+basis of
+\[
+   R[x_1,\ldots,x_n]/(x_i^2-a x_i-b:1\le i\le n)
+\]
+with central indeterminates. This includes XOR convolution over any
+unital associative ring.
+\end{corollary}
+\begin{proof}
+Adjoin a central $t$ with $t^2=at+b$. This monic extension is free on
+$1,t$. Its multiplication uses
+\[
+       (u+vt)(r+st)=(ur+bvs)+(us+vr+avs)t .
+\]
+It takes a constant number of original ring operations per operation.
+Set $x_i=y_i+t$. Then $y_i^2=(a-2t)y_i$. In the $y$ basis the
+product is exactly Corollary~\ref{th:overlap} with
+$w_i=(a-2t)^i$, computed in order in $O(1+n)$ operations. On each
+axis, the change of coordinates from $x$ to $y$ is
+$(u,v)\mapsto(u+tv,v)$. The reverse uses $-t$. These three sequences
+of basis changes take $O(N(1+n))$ operations. After returning to
+$x$ the result lies in the constant coordinate, since it is the
+scalar extension of the original product and both bases are free.
+No root or unit in $R$ is required. At $a=0,b=1$, multiplication of
+basis elements is symmetric difference. One can now take $t=1$
+already in $R$. At $a=b=0$ the product is subset convolution.
+\end{proof}
+
+There is also a simpler $O(2^h(1+h)^2)$ algorithm for XOR on $h$
+bits, useful below and independent of the main theorem. Set $t=1$,
+take $w_i=(-2)^i$, and use ordinary bit passes on each rank for both
+forward and inverse transforms with schoolbook polynomial products.
+All weights are made by doubling and negation. If one XOR input is
+a fixed integer mask the construction is linear in the other input.
+
+\subsection{A faster middle for the sum of equal blocks}
+\begin{proposition}\label{th:lincolor}
+In Lemma~\ref{lem:sum} one may use the label count of the dense
+construction and replace its per-entry bound by
+\[
+        (m+\sqrt{1+f})\,2^{O_p(\Lambda(m+f))}.
+\]
+Consequently the first bound in Theorem~\ref{th:steps} also holds
+with $\Psi$ replaced by $\Lambda$.
+\end{proposition}
+\begin{proof}
+Keep the geometric construction of Section~\ref{s:routes} and the
+choices preceding \eqref{eq:calls}. For a prescribed disagreement
+set $D$ of size $d>0$ with $p\nmid d$, identify each letter with a
+$b$-bit vector, only for addressing. Choose a nonzero binary linear
+functional $\ell_i$ independently and uniformly at each $i\in D$.
+A difference tuple $\Delta=(v_i\oplus w_i)_{i\in D}$ with all
+entries nonzero satisfies all $\ell_i(\Delta_i)=1$ with probability
+\[
+                    ((q/2)/(q-1))^d\ge 2^{-d}.
+\]
+Greedily choose the tuple of functionals separating the largest
+number of remaining difference tuples, breaking ties lexicographically.
+There are at most $V$ candidates and at most $V$ differences.
+The same round and incidence estimates as in Lemma~\ref{lem:colorcover}
+apply. Assign a difference tuple to its first successful round.
+
+Fix the common letters outside $D$, the round and the source colors.
+On $D$ the two sides are cosets of the same subspace
+$W=\prod_{i\in D}\ker\ell_i$. Write their elements as
+$v_0+Az,w_0+Az'$ using a common linear isomorphism
+$A:\FF_2^{(b-1)d}\to W$. The mask on ordered pairs is
+\[
+ M(z\oplus z')=
+ [\,v_0\oplus w_0\oplus A(z\oplus z')\text{ was assigned to this round}\,].
+\]
+The common numbering is essential. For fixed $j$ the two-complement
+calculation after \eqref{eq:cross} writes the block as
+$G_w D_{w,j} S_{v,j}' F_v$ in common middle coordinates. Here $F_v$
+and $G_w$ are the endpoint maps, and the other two maps are the
+separate monomial conversions including the split phases. A common
+swap or normalization may be absorbed on one side. Thus at each
+middle coordinate the label vector can be sent by
+\[
+                 Y(z')=-P(d)\sum_z M(z\oplus z')X(z).
+\]
+Apply $B_j$ on independent rows and accumulate the destination
+conversions before applying $G_w$. Expanding the expression restores
+exactly the specified pair weights.
+
+The elementary XOR algorithm above uses $O((1+\log V)^2)$ operations
+per incident label and query. Fixed masks can be transformed once.
+All remaining movement costs are polynomial in $D_0$ per incidence
+and query by the prefix traversal of Section~\ref{s:uniform}. The
+charged part still aggregates and distributes as in Section~\ref{s:routes}.
+This gives the asserted bound by \eqref{eq:calls} and the dense theorem.
+For setup, if $f=0$ directly sum the row maps. If fewer than $2D_0$
+pairs are used, execute them separately. Otherwise $D_0\ge q$, since
+the $q$ labels varying in one letter induce an identity submatrix of
+$\Gamma$. The physical volume is at least $p^{4D_0 f}$, which absorbs
+the polynomial setup in $m+f$ since $q=2^{\Theta_p(\sqrt{\log(2+m)})}$.
+The split into two groups and restoration of the borrowed axes are
+unchanged. Only polynomial factors in $\log(2+n)$ and the explicit
+powers of $1+u$ are needed beyond this bound in Section~\ref{s:step}.
+The label lengths still have logarithm $O_p(\log(2+m))$. This proves
+the last assertion.
+\end{proof}
+
+This calculation pays for each $j$ in the middle. The large rectangles
+of Appendix~\ref{a:route} reuse the source word to hold a query index,
+so the label vector for the XOR operation is no longer present there.
+The proposition alone does not improve the exponent $\beta$.

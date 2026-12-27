@@ -6,7 +6,7 @@ Fix $B_0$. For central indeterminates with $2\le b_i\le B_0$,
 multiplication in
 $R[x_1,\ldots,x_n]/(x_1^{b_1},\ldots,x_n^{b_n})$ takes
 \[
-          V n\,2^{O_{B_0}(\Psi(n))},\qquad V=\prod_i b_i ,
+          V n\,2^{O_{B_0}(\Lambda(n))},\qquad V=\prod_i b_i ,
 \]
 over every unital associative ring, with control of the same order.
 \end{corollary}
@@ -31,7 +31,7 @@ conjugation. To implement $A\otimes A$ for a local matrix $A$, use the
 factors $A\otimes I$ and $I\otimes A$, each a direct sum of copies of
 $A$. An unpaired axis at each size costs constant work per entry.
 Patching and grouping by active positions as before costs
-$V\sqrt n\,2^{O_{B_0}(\Psi(n))}$ on the full box or the corresponding
+$V\sqrt n\,2^{O_{B_0}(\Lambda(n))}$ on the full box or the corresponding
 volume and dimension on any subbox. There are a fixed number of size
 groups. The basis rank is fixed. These maps themselves have localized
 coefficients. We keep the two computations separate until their
@@ -87,7 +87,7 @@ Long multiplication by the schoolbook algorithm proves the coarse
 claim. No claim of bit-optimality is implied.
 
 \subsection{Why two targets remain open in this approach}
-There is no polylogarithmic bound here for the factor $2^{C\Psi(n)}$.
+There is no polylogarithmic bound here for the factor $2^{C\Lambda(n)}$.
 In the displayed routing ledger a tradeoff is visible. If an identity
 on $V$ labels is written as a matrix of rank $r$ over a field plus
 weighted rectangles with disjoint source and destination sides, and
@@ -103,7 +103,9 @@ charged rank to $V/m$ requires an average of at least $\log_2m$
 incidences. This is a restriction on a representation, not a general
 circuit lower bound. Even a polylogarithmic cost at each level of
 \eqref{eq:rec} would require a separate argument to obtain an overall
-polylogarithm.
+polylogarithm. For the particular matrices and per-incidence charges of
+Appendix~\ref{a:covercost}, even a single stage with $m$ queries
+requires $2^{\Omega_p(\sqrt{\log m})}$ calls per label on average.
 
 The consecutive-rank trick also has a limitation. In the transpose
 of a marked tensor, a contribution of degree $i$ from a local segment
@@ -138,7 +140,8 @@ local clock and tag identities, and the binomial moment formula.
 Additional modules prove the consecutive-rank selector and global
 combination, private-state extraction, the ancestor selector and the
 unimodular translated minor for a given lower ideal. They check
-rounding and padded cycles in Appendix~\ref{a:order}, and solve
+rounding and padded cycles in Appendix~\ref{a:order}, prove the
+existence and incidence count of the greedy color schedule, and solve
 a normalized scalar recurrence conditional on the one-step
 inequalities and logarithmic shrinkage. For that argument the potential
 uses natural logarithms above a fixed cutoff and the cost is divided by

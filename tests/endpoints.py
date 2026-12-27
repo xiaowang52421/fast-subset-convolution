@@ -39,7 +39,7 @@ def inverse_mod(a, p):
     return m[:, n:]
 
 
-def check(p, a, modulus, root):
+def check(p, a, modulus, root, weighted=False):
     """Directions are over F_p. Data use Z/modulus with a primitive p-th root."""
     rng = np.random.default_rng(173 * p + a)
     rows, order, active = 2, p**5, p**4
@@ -83,6 +83,7 @@ def check(p, a, modulus, root):
 
     sources, destinations = [[layout(i, flag) for i in range(2)] for flag in (True, False)]
     assert not any(int(s[0] @ gram @ t[0]) % p for s in sources for t in destinations)
+    weights = np.array([[2, 0], [-1, 1]], dtype=np.int64) if weighted else np.ones((2,2), dtype=np.int64)
     direct = np.zeros_like(data)
     active_phase = char(-letters @ letters.T)
     for j, action in enumerate(row_maps):
@@ -100,7 +101,7 @@ def check(p, a, modulus, root):
                         block = data[src][:, cell[0], cell[1]] * active_phase % modulus
                         value = sy @ block.swapaxes(1, 2) @ xt % modulus
                         value = value * active_phase * scale % modulus
-                        direct[dst][:, cell[0], cell[1]] += (action @ value.reshape(rows, -1)).reshape(value.shape)
+                        direct[dst][:, cell[0], cell[1]] += weights[dst, src] * (action @ value.reshape(rows, -1)).reshape(value.shape)
     direct %= modulus
 
     aux_phase = char(-vectors[:, 2:] @ vectors[:, 2:].T)
@@ -161,6 +162,30 @@ def check(p, a, modulus, root):
         return np.stack([(f @ (block % modulus) @ g.T) * scale * aux_phase % modulus
                          for (f, g), block in zip(backward, accumulators)])
 
+    if weighted:
+        def masked(c):
+            # Reuse the same source and destination Fourier matrices.
+            # Accumulate the weighted, query-dependent movements pairwise.
+            out = np.zeros_like(data)
+            for j, action in enumerate(row_maps):
+                for src, (label, block) in enumerate(zip(sources, source_blocks, strict=True)):
+                    mapping, phase, _ = middle(label, j, True)
+                    at = np.zeros_like(block)
+                    at[:, mapping[:, None], mapping[None, :]] = block * phase
+                    across = (action @ at.reshape(rows, -1) % modulus).reshape(rows, p, active, p, active)
+                    across = across.transpose(0, 1, 4, 3, 2).reshape(rows, order, order)
+                    for dst, end in enumerate(destinations):
+                        loc, mult, _ = middle(end, j, False)
+                        out[dst] += c[dst,src] * across[:, loc[:, None], loc[None, :]] * mult
+            return np.stack([(f @ (block % modulus) @ g.T) * scale * aux_phase % modulus
+                             for (f, g), block in zip(backward, out, strict=True)])
+
+        np.testing.assert_array_equal(masked(weights), direct)
+        wrong = np.count_nonzero(masked(np.ones_like(weights)) != direct)
+        assert wrong
+        print(f"p={p} a={a} mod={modulus}: {direct.size} weighted entries; ignoring mask broke {wrong}")
+        return
+
     shared = routed(True)
     np.testing.assert_array_equal(shared, direct)
     mismatches = int(np.count_nonzero(routed(False) != direct))
@@ -172,3 +197,6 @@ if __name__ == "__main__":
     check(2, 1, 27, 26)
     check(3, 1, 49, 30)
     check(3, 2, 49, 30)
+    check(2, 1, 27, 26, weighted=True)
+    check(3, 1, 49, 30, weighted=True)
+    check(3, 2, 49, 30, weighted=True)

@@ -41,3 +41,9 @@
 ### 多项式乘法的模型
 
 [Cantor 与 Kaltofen 的原始技术报告](https://kaltofen.math.ncsu.edu/bibliography/87/CaKa87_techrep.pdf) 导言明确包括结合非交换环，报告中的总环运算为 \(O(m\log m\log\log m)\)，非标量相乘为 \(O(m\log m)\)。本稿的双基数缩放递归只求自包含的准线性上界，不主张改善其总运算。另以自由代数分块给出变量相乘次数 \(m\,2^{O(\log^* m)}\) 的独立构造；此处未系统核定该单独计数的历史最优值。单看域上的有限扩域乘法或 Chudnovsky 型算法不能直接得出普适整数秩。
+
+### 重叠覆盖、端点费用和交集权重
+
+- 再核对 [OpenAI 的 kernel.tex](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex#L149-L163) 中按首个不同位分割不等字母的步骤、[Silva Ortiz v2](https://doi.org/10.5281/zenodo.24600561) 的定理 1.1、1.7 和引理 7.1。前序已有正交标签、分侧端点和逐对中间操作。该版本的矩形入射界为 $(1+b)^L$，特征零 Walsh 变换给出 $\exp(O(\sqrt{\log k\log\log k}))$ 的损失。对原先的秩限制，不能将换一种叙述的证明当作新下界。第 6 节使用不交的位置集分类，但允许同一类中矩形重叠。按首个成功的着色轮选择每对的系数，入射界为 $(2bL+1)3^L$。附录 E 的谱与限制评价空间论证只约束固定矩阵及指定的费用。
+- [Björklund 等 §2.5](https://arxiv.org/pdf/cs/0611101#page=6) 在式 (18) 之后提到用秩卷积控制交集大小。附录 F 的推广在逆变换之前用一次相关运算折叠任意右侧权重，使用第 3 节的选行上界。普通异或代数的变量平移和交集计数恒等式不单列为首创。
+- 追加检索涉及覆盖分解、Hamming distance、Fourier transform、integer zeta、weighted covering product、overlap size 和 XOR convolution。比较仅限于可访问的版本。检索不到同界结果不等于证明优先权。

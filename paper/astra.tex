@@ -59,6 +59,9 @@
   \large Integral erasure recovery, dyadic scans and shared matrix roots}
 \author{{\authorscript 王祎慜} (xiaowang5242)\\[2pt]\normalsize 6.3 Astra Algorithm Research \textbar{} AI-assisted}
 \date{27 December 2026 \quad $\cdot$ \quad Research draft, version 1}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{6pt}\@dottedtocline{1}{0pt}{1.8em}{#1}{#2}}
+\makeatother
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -66,14 +69,17 @@ We give a deterministic integer-coefficient construction for all outputs of
 subset convolution on $n$ elements. With $N=2^n$, the cost over any unital
 associative ring is
 \[
- N(1+n)\exp\!\left(O\!\left(\sqrt{\log(2+n)\log\log(4+n)}\right)\right).
+ N(1+n)\exp\!\left(O\!\left(\sqrt{\log(2+n)}\right)\right).
 \]
 The bound includes scalar production from the identity. One program generates
 the linear operations and ordered products within the same bound on
 address-word operations. We give a two-channel erasure code over the
 integers, a deterministic way to apply it to products of local transforms,
 and a growing-template implementation of the prime-radix Fourier construction.
-The latter uses commuting affine matrix roots for shared algebraic circuits.
+The latter uses commuting affine matrix roots for shared circuits and
+an overlapping cover of orthogonal label pairs. For every fixed prime
+$p$ the $k$-fold Fourier tensor power over $\mathbb Z[1/p,\zeta_p]$
+costs $p^k\sqrt{1+k}\,2^{O_p(\sqrt{\log(2+k)})}$.
 An additional construction with three-state registers yields
 $N n^{1-1/\sqrt2+o(1)}$ for any fixed upward step in the Boolean
 lattice and $N n^{1/2+o(1)}$ for convolution of two rank windows
@@ -97,5 +103,7 @@ with large constants in the Fourier construction.
 \input{extra-moments}
 \input{extra-obstruction}
 \input{extra-order}
+\input{extra-optimal}
+\input{extra-xor}
 \input{sources}
 \end{document}

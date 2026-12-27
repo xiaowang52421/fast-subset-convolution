@@ -147,34 +147,133 @@ the source addition and before distribution when it commutes with
 the label coordinate conversions, as here. The endpoint work per
 incidence is at most $2D_0$ calls per row and $a$, over all $j$ combined.
 
+\subsection{Sharing endpoints on a cover}\label{s:cover}
+
+We now change the treatment of the free part for the dense transform.
+The first-differing-bit partition has up to $(1+b)^L$ incidences per
+side and label, as in \cite[Section 5.2]{OAI} and the routing estimate
+of \cite[Lemma 7.1]{Silva}. Replacing the partition by a cover saves
+an iterated logarithm inside the square root in the final bound.
+The saving is possible because the middle of this construction can
+afford polynomial work in $m$. It will be important to retain the
+partition for a different cost regime later.
+
+\begin{lemma}[Weighted subsets of a free rectangle]\label{lem:mask}
+On a rectangle $I\times J$ with all cross pairings zero, let $c_{wv}$
+be arbitrary scalar weights in $S_p$, possibly zero, for $v\in I,w\in J$.
+One can implement the blocks
+\[
+  c_{wv}\sum_j B_{ja}\otimes
+        (T_{w,j}^{-1}K_{ja}S_{v,j})
+\]
+with the same upper bound of $2D_0$ axis calls per endpoint incidence
+and independent row, for fixed $a$. Outside these calls one may
+pay separately for each $(v,w,j)$.
+\end{lemma}
+
+\begin{proof}
+Use the same $H,K$ and complements for the whole rectangle, including
+pairs of weight zero. In the coordinates of \eqref{eq:cross}, write
+the three factors of a block as $G_w U_{wv,j} F_v$. Here $F_v$ is
+the source Fourier map with its auxiliary phases, $G_w$ is the
+destination map, and $U_{wv,j}$ is a monomial movement including
+the remaining phases, frequency identifications and normalization.
+The two endpoint maps are independent of $j$. In particular $F_v$
+does not depend on the individual destination and $G_w$ does not
+depend on the individual source. On an input tuple $(x_v)$, form
+$y_v=(I\otimes F_v)x_v$ only once and return
+\[
+     (I\otimes G_w)\sum_{v\in I}\sum_j
+                 c_{wv}(B_{ja}\otimes U_{wv,j}) y_v
+                \quad(w\in J).
+\]
+Expansion proves the claim. Each $U_{wv,j}$ is evaluated by the
+coordinate changes and phases already described. The matrix of weights
+need not have rank one. There is no Fourier call for a pair in the
+middle.
+\end{proof}
+
+\begin{lemma}[A deterministic cover]\label{lem:colorcover}
+The free corrections can be assigned to subsets of free rectangles
+so that every correcting ordered pair is used exactly once. Each
+label occurs on either side at most $3^L(2bL+1)$ times. The cover
+and assignment can be constructed in polynomial time in $V$.
+\end{lemma}
+\begin{proof}
+Fix a nonempty disagreement set $D\subseteq[L]$ of size not divisible
+by $p$. Independently color every position-letter pair $(i,c)$,
+$i\in D$, with a fair bit. A pair of labels differing exactly on $D$
+is separated if its two colors are opposite at every position there.
+Its $|D|$ tests use disjoint pairs of bits. Thus $2^{-|D|}$ of the
+colorings separate it.
+
+Start with the list of all such ordered pairs. Given a nonempty
+remaining list, choose a coloring that separates at least this
+fraction of the list. Set the bits in order, choosing the value with
+larger conditional expected count, choosing zero on a tie.
+A pair failing a completed test contributes zero. Otherwise if $r$
+tests still have one or both bits unset, it contributes $2^{-r}$.
+Multiplication by $2^{|D|}$ makes all comparisons integral. The old
+expectation is the average of the two new ones. Assign the separated
+pairs to this first witness and remove them. After $2^{|D|}(2bL+1)$
+rounds the number left is at most
+\[
+ V^2(1-2^{-|D|})^{2^{|D|}(2bL+1)}
+       \le 2^{2bL}\exp(-(2bL+1))<1 .
+\]
+Thus one stops within this many rounds, with only polynomial work
+on explicit lists since $q=2^b\ge2$ and $V=q^L$.
+
+For each coloring, fix the common letters outside $D$ and a source
+color vector $\lambda\in\{0,1\}^D$. Take the Cartesian product of the
+sources with vector $\lambda$ and the destinations with its bitwise
+complement. Every distance here is $|D|$, so all cross pairings vanish.
+Give weight $-P(|D|)$ to the assigned pairs and zero to all others.
+Discard rectangles without assigned pairs. For each $D$ and round,
+a label can participate in at most one rectangle on each side.
+It specifies its own common letters and colors. Summing the rounds
+uses $\sum_{D\subseteq[L]}2^{|D|}=3^L$. Orientations do not give
+a further factor in this incidence count.
+\end{proof}
+
 \subsection{Call count and a special case used later}
-Set
+For the dense algorithm set
 \[
  \begin{gathered}
- x=\ceil{\log_2(2m)},\qquad y=\ceil{\log_2(2x)},\qquad
- L=\max(3,\ceil{\sqrt{x/y}}),\\
+ x=\ceil{\log_2(2m)},\qquad L=\max(3,p,\ceil{\sqrt x}),\\
  t=\floor{L/p},\qquad b=\ceil{x/(L-t)},\qquad q=2^b .
  \end{gathered}
 \]
-Then $V\le2^{2x+L}$, $D_0\le(1+Lq)^2$, and the number of calls
+Then $V\le2^{2x+L}$, $D_0\le(1+Lq)^{p-1}$, and the number of calls
 per row and pencil stage, averaged over the labels, is at most
 \begin{equation}\label{eq:calls}
- O\left(D_0\bigl(2^L+(1+b)^L+m\,2^Lq^{t-L}\bigr)\right)
-             = \Fexp m .
+ O_p\left(D_0\bigl(3^L(2bL+1)+m\,2^L q^{t-L}\bigr)\right)
+              = 2^{O_p(\Lambda(m))}.
 \end{equation}
-Indeed $b=O(\sqrt{x\log(2x)})$, $L\log_2(1+b)=O(\Psi(m))$
-and $mq^{t-L}\le1$. The fixed number of powers $a$ is included.
-The cost incurred at one level in calls per independent input row is
+Indeed $b,L=O_p(\sqrt{x})$ and $m q^{t-L}\le1$.
+The first term uses Lemmas~\ref{lem:mask} and~\ref{lem:colorcover}
+for all $j$ combined. The second uses the original rank-one
+charged rectangles, including a separate call cost for each $j$.
+The fixed number of powers $a$ is included. With $W$ independent
+input rows, the total number $\sigma$ of axis calls in a level satisfies
 \begin{equation}\label{eq:sigma}
- \sigma/W \le O\left(\sqrt{m\log(2m)}\Fexp m
-                                  +(m+D_0)s/W_0\right)
-             \le \sqrt m\,\Fexp m ,
+ \sigma/W\le O_p\left(\sqrt{m\log(2m)}\,2^{O_p(\Lambda(m))}
+                             +(m+D_0)s/W_0\right)
+                 \le\sqrt m\,2^{O_p(\Lambda(m))},
 \end{equation}
 because a full conversion takes $2d$ calls and the inverse is obtained
-by negating frequencies and scaling.
+by negating frequencies and scaling. Costs outside calls are verified
+in Section~\ref{s:uniform}.
 
-We record a version of the routing alone. It requires no congruence
-on the number of queries because no full product is taken.
+For the following special case, the middle is more expensive relative
+to the allowed budget. Return to the original disjoint partition,
+with $x$ as above, $y=\ceil{\log_2(2x)}$,
+$L=\max(3,p,\ceil{\sqrt{x/y}})$ and the same rules for $t,b,q$.
+Then $b=O_p(\sqrt{x\log(2x)})$, $L\log_2(1+b)=O_p(\Psi(m))$.
+The partition gives the analogue of \eqref{eq:calls} with
+$(1+b)^L$ in place of $3^L(2bL+1)$ and loss $\Fexp m$ for $p=2,3$.
+No congruence on the number of queries is needed because no full
+product is taken.
 \begin{lemma}[Sum of equal blocks]\label{lem:sum}
 Use at most $m$ disjoint pairs of $f$-digit axes, and a separate
 polynomial number $V$ of labels as above. Let $U_j$ be the pair
@@ -197,7 +296,7 @@ borrow $D_0-1$ pairs from the other and use one routed sum. The result
 has a common auxiliary factor, independent of $j$. Undo it once by
 the inverse of \eqref{eq:pair} on the borrowed pairs and exchange the
 roles of the halves. The auxiliary pairs have been restored on arbitrary
-data. Equation~\eqref{eq:calls} bounds the calls. In the middle each
+data. The partition analogue of \eqref{eq:calls} bounds the calls. In the middle each
 incidence incurs at most $m$ monomial movements or partial row
 permutations. Column changes affect $O(D_0)$ directions and cost a fixed
 polynomial in $D_0$ per entry by prefix enumeration, as detailed below.

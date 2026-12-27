@@ -1,0 +1,247 @@
+\section{固定距离矩阵的端点费用}\label{ca:covercost}
+
+本附录单独分析第 6 节的重叠覆盖对端点费用的改进。问题受 Silva Ortiz~\cite[定理 1.1、1.7]{Silva} 的显式余项及收费秩限制启发。主定理不依赖本附录。
+
+\subsection{模型和结论}
+
+固定素数 $p$，取整数 $L\ge p$、$q=2^b\ge2$。记
+
+\[
+\mathcal V=[q]^L,\qquad V=q^L,\qquad s=p-1,\qquad t=\lfloor L/p\rfloor .
+\]
+
+以 $\delta(v,w)$ 表示汉明距离。固定两套矩阵
+
+\[
+\Gamma(v,w)=1-\delta(v,w)^s\quad\text{于 }\mathbb F_p,\qquad
+P(v,w)=\prod_{\nu=1}^t\left(1-\frac{\delta(v,w)}{p\nu}\right)\quad\text{于 }\mathbb Q .
+\]
+
+设 $E$ 是 $\mathbb F_p$ 上维数 $D_0$ 的非退化对称配对空间，有向量 $d_v$ 实现 $\langle d_v,d_w\rangle=\Gamma(v,w)$。标准构造可取 $D_0=\operatorname{rank}_{\mathbb F_p}\Gamma$，即从 $\mathbb F_p^{\mathcal V}$ 以该型的根空间取商。下界允许更大的非退化空间。
+
+我们只讨论以下计费方式，计数单位是每个独立数据行上的单轴 Fourier 调用。固定一个非零幂和一个矩阵阶段，令查询数为 $m$。
+
+\begin{itemize}
+\item 将 $P$ 分解为 $R$ 个特征零域上的秩一矩阵。每项对每个查询支付一次 $2D_0$ 轴的变换。
+\item 余项 $I-P$ 的非零位置恰为 $\mathcal A=\{(v,w):p\nmid\delta(v,w)\}$。用任意数目的非空矩形 $I_a\times J_a\subseteq\mathcal A$ 覆盖它。矩形可重叠，每张矩形的内部系数可以任意，包括取零。只要求所有需要修正的位置都被覆盖。
+\item 对矩形 $a$ 取子空间 $H_a$，包含所有 $w\in J_a$ 的方向 $d_w$，且 $H_a^\perp$ 包含所有 $v\in I_a$ 的方向 $d_v$。记 $h_a=\dim H_a$、$k_a=D_0-h_a$。每个源端点付 $2h_a$ 次调用，每个目的端点付 $2k_a$ 次调用，均已由全部查询共享。各次端点入射分别计费。
+\end{itemize}
+
+按标签平均的总费用和其中的免费矩形端点费用分别为
+
+\[
+C=\frac{2mD_0R}{V}+C_{\rm end},\qquad
+C_{\rm end}=\frac2V\sum_a (h_a|I_a|+k_a|J_a|).
+\]
+
+所谓免费仅指端点费用无需再乘查询数 $m$。以下允许内部搬移和任意掩码均不收费。若每个矩形上的所有距离都相同，则称其为固定距离矩形，允许不同矩形使用不同的距离。每个矩形固定分歧位置集是其特例。
+
+\field{结论。} 对 $q\ge8$，若矩形均为固定距离矩形，或 $p=2$ 且允许混合距离，则
+
+\[
+C_{\rm end}\ \ge\ c_p q^{p-1}(3-4/q)^L. \tag{E.1}
+\]
+
+对任意固定奇素数 $p$，允许混合距离也有
+
+\[
+C_{\rm end}\ \ge\ c_p q^{p-1}
+     \left(\max\left\{\cos(\pi/p),\,q/(2q-2)\right\}\right)^{-L}. \tag{E.2}
+\]
+
+这里及以下 $c_p>0$ 可以随式子改变，只依赖 $p$。令 $x=\log_2 m$。对式 (E.1) 所述情形，在全部 $L,b$ 和上述实现中优化，取标准商空间的上界和任意实现的下界，得
+
+\[
+\inf\log_2 C
+     =2\sqrt{p(\log_2 3)x}+O_p(\log(2+x)). \tag{E.3}
+\]
+
+即使奇素数分支允许混合距离，仍有 $\inf\log_2 C=\Theta_p(\sqrt x)$。这些结论只约束所列费用模型，不涉及任意 Fourier 电路的下界，也不排除改变矩阵、跨入射共享或改变收费策略带来的改进。
+
+\subsection{谱估计}
+
+取 $0<\alpha<1$。记 $\mathbf J$ 为 $q$ 阶全一矩阵，对模长为一的复数 $z$ 置
+
+\[
+A_z=\alpha I+\frac{(1-\alpha)z}{q-1}(\mathbf J-I),\qquad
+\mu(v,w)=A_1^{\otimes L}[v,w].
+\]
+
+每行 $\mu(v,\cdot)$ 是概率分布，距离服从参数 $(L,1-\alpha)$ 的二项分布。矩阵 $A_z^{\otimes L}$ 的条目为 $\mu(v,w)z^{\delta(v,w)}$。由常数子空间和零和子空间的正交分解，其算子范数为
+
+\[
+\|A_z^{\otimes L}\|_2
+   =\max\left\{|\alpha+(1-\alpha)z|,
+             \left|\alpha-\frac{(1-\alpha)z}{q-1}\right|\right\}^{L}.
+\]
+
+对任意矩形 $I\times J$，用两个指示向量夹取矩阵即可将条目和的绝对值界为该范数乘 $\sqrt{|I||J|}$。
+
+第一种情形中，所有距离有相同奇偶性。取 $z=-1$ 和
+
+\[
+\alpha=\frac{q-2}{3q-4},\qquad \rho=\frac{q}{3q-4},
+\]
+
+则上式两个绝对值都为 $\rho$，而矩形内的符号恒定。因此
+
+\[
+\mu(I,J):=\sum_{v\in I,w\in J}\mu(v,w)\le \rho^L\sqrt{|I||J|}. \tag{E.4}
+\]
+
+第二种情形取 $\alpha=1/2$。在矩形内有 $\sum_{z^p=1} z^{\delta(v,w)}=0$。移去 $z=1$ 并对其余项使用三角不等式，得
+
+\[
+\mu(I,J)\le (p-1)\rho^L\sqrt{|I||J|},\qquad
+\rho=\max\{\cos(\pi/p),q/(2q-2)\}. \tag{E.5}
+\]
+
+两种情形均有 $\alpha\le\rho<1$。对 $q\ge8$，$\alpha$ 落在 $[3/10,1/2]$ 内。只统计
+
+\[
+\mathcal A_*=\{(v,w)\in\mathcal A:\delta(v,w)\ge s\}
+\]
+
+就有 $\mu(\mathcal A_*)\ge c_p V$。事实上对每一行，用 $p$ 次单位根平均筛出距离为 $p$ 倍数的概率，得到
+
+\[
+\Pr[p\mid\delta]=\frac1p\sum_{z^p=1}(\alpha+(1-\alpha)z)^L
+              =\frac1p+O_p(\kappa_p^L)
+\]
+
+其中 $\kappa_p<1$ 可在该闭区间上一致选取。距离小于 $s$ 的概率至多 $O_p((1+L)^s2^{-L})$。其余有界的 $L\ge p$ 可单取距离 $s=p-1$，在同一闭区间上概率下界为正常数。由式 (E.4)、(E.5) 和算术几何平均不等式，即使只统计无权入射，已有
+
+\[
+\frac1V\sum_a (|I_a|+|J_a|)\ \ge\ c_p\rho^{-L}. \tag{E.6}
+\]
+
+\subsection{小维数端点的加权估计}
+
+以下证明乘积下界所需的额外 $q^s$。固定一个矩形，略去下标 $a$。写 $h=\dim H$、$k=D_0-h$。矩阵 $\Gamma$ 限制到列集 $J$ 时秩至多 $h$，因为对应列由 $H$ 中的方向生成。交换两侧可用 $k$。即使限制配对本身退化，两个秩上界也成立。
+
+\field{局部估计。} 当 $h<q^s$ 时，对每个 $v\in I$ 有
+
+\[
+\sum_{\substack{w\in J\\\delta(v,w)\ge s}}\mu(v,w)
+                 \le C_p\alpha^L h/q^s . \tag{E.7}
+\]
+
+\field{选锚及低次函数。} 令 $J_u=\{w\in J:\delta(v,w)=u\}$，固定 $s\le u\le L$。每个位置独立选一个不同于 $v_i$ 的均匀字母 $c_i$，取不使用任何锚字母的子集 $J'_u=\{w\in J_u:\forall i,\ w_i\ne c_i\}$。每个目标只有 $u$ 处可能碰到锚，故可选得
+
+\[
+|J'_u|\ \ge\ (1-1/(q-1))^u |J_u|.
+\]
+
+允许各层分别选锚。以下若 $J'_u$ 为空则该距离无需估计。
+
+对列 $w$ 记 $X_{ia}(w)=[w_i=a]$。在 $s$ 个相异位置组成的集合 $S$ 上，令行标签在 $a_i$ 与 $c_i$ 间取混合差分，其他位置固定。展开
+
+\[
+\Gamma(x,w)=1-\left(L-\sum_i X_{i,x_i}(w)\right)^s .
+\]
+
+少用任一指定位置的项都会消失，剩下
+
+\[
+(-1)^{s+1}s!\prod_{i\in S}(X_{i,a_i}-X_{i,c_i}).
+\]
+
+该系数在 $\mathbb F_p$ 上非零。在 $J'_u$ 上每个锚指标为零，故任意 $s$ 个不同位置的字母指标之积均在限制行空间内。含锚的乘积本身为零。对较低次数，在另外的位置补足至 $s$ 次并对补入位置的所有字母求和，因为各位置的字母指标之和是 $1$。同一位置的重复指标可约为一次或零。因此所有次数至多 $s$ 的单项式在 $J'_u$ 上的评价空间维数不超过 $h$。
+
+\field{单项式基的计数。} 只用 $a\ne v_i$ 的变量 $X_{ia}$。将所有次数至多 $u$ 的单项式按总次数、再按字典序从小到大排列，在 $\mathbb F_p$ 上逐一保留评价向量不在先前张成空间内的单项式。所得列表是全部函数的一组基，因为每个 $w\in J'_u$ 在其 $u$ 个分歧位置上的字母指标之积恰为该点的指示函数。基中不会有同位置重复变量，因为它们化为零或更低次数。该基向下封闭。若一个单项式可用较早单项式线性表示，则对等式两端乘同一单项式，只要总次数仍不超过 $u$，右边仍全部早于左边。因此落选单项式的倍式也落选。
+
+记次数 $r$ 的基单项式数为 $M_r$，则 $\sum_{r=0}^s M_r\le h$。对 $s<r\le u$，把每个基单项式的 $r$ 个互异变量按所有次序排列，得到 $r!M_r$ 个互异元组。任取 $s$ 个位置投影，由向下封闭性，至多得到 $s!M_s$ 个不同元组。因此
+
+\[
+r!M_r\le (s!M_s)^{r/s}\le (s!h)^{r/s}. \tag{E.8}
+\]
+
+这里给出投影计数的证明。总元组数为零时不需证明。否则取一个均匀随机元组 $Z=(Z_1,\ldots,Z_r)$，熵定义为 $\mathcal H(Z)=-\sum_z \Pr(Z=z)\log\Pr(Z=z)$。条件熵定义为相应条件分布熵的平均。把联合概率分解为条件概率之积可得链式法则。由 $-x\log x$ 的凹性，混合分布的熵不小于其各成分熵的平均，故增添条件不能增大条件熵。相同凹性也给出熵至多为支撑大小的对数。对每个 $s$ 元位置集 $B$ 按原顺序展开，得
+
+\[
+\log(s!M_s)\ge\mathcal H(Z_B)
+    \ge \sum_{i\in B}\mathcal H(Z_i\mid Z_1,\ldots,Z_{i-1}).
+\]
+
+遍历全部 $B$，每项出现 $\binom{r-1}{s-1}$ 次，右边合为该数乘 $\log(r!M_r)$。化简即式 (E.8)。
+
+\field{加权求和。} 上述整数计数给出
+
+\[
+|J'_u|\le h+\sum_{r=s+1}^u\frac{(s!h)^{r/s}}{r!}.
+\]
+
+取 $\lambda=(1-\alpha)/(\alpha(q-1))$，$\lambda'=(1-\alpha)/(\alpha(q-2))$。对式 (E.4) 的 $\alpha$ 有 $\lambda'=2(q-1)/(q-2)^2\le 2/(q-3)$，对式 (E.5) 则为 $1/(q-2)$。故 $q\ge8$ 时均有 $\lambda'\le 2/5$ 及 $\lambda'\le4/q$。令 $z_0=\lambda'(s!h)^{1/s}\le4(s!)^{1/s}$。按非负项换序，得
+
+\[
+\begin{aligned}
+\sum_{u=s}^L \lambda^u|J_u|
+ &\le \sum_{u=s}^L (\lambda')^u |J'_u|\\
+ &\le \frac{(\lambda')^s h+
+          \sum_{r=s+1}^\infty z_0^r/r!}{1-\lambda'}
+ \le C_p h/q^s .
+\end{aligned}
+\]
+
+最后用 $\sum_{r\ge s}z_0^r/r!\le z_0^s e^{z_0}/s!$。乘 $\alpha^L$ 就是式 (E.7)。排除低于 $s$ 的距离使求和从 $s$ 开始，这对 $q^{-s}$ 因子很重要。
+
+\field{二进制的短证。} 在 $p=2$、$h<q-1$ 时，固定一个位置，让两行标签只在该位置取不同字母，两行之差就是相应两个字母的指示函数之和。该位置若出现全部 $q$ 个字母，则只取一个固定字母与其他字母的差就给出 $q-1$ 个独立函数，矛盾。用未出现的字母作差即可得到该位置的每个字母指标。固定 $v\in I$，在 $a\ne v_i$ 的全部单字母指标中选一组基，长度至多 $h$。对 $w\in J$，基取值的非零支撑互异，且均非空，因为全体指标能区分目标且 $v\notin J$。其大小至多为 $\delta(v,w)$。于是
+
+\[
+\sum_{w\in J}\mu(v,w)\le
+\alpha^L\sum_{\varnothing\ne B\subseteq[h]}\lambda^{|B|}
+=\alpha^L((1+\lambda)^h-1)
+\le C\alpha^L h/q .
+\]
+
+这里 $\lambda=2/(q-2)\le1$。该短证对 $q=4$ 也成立。两端维数都至少 $q-1$ 时直接应用式 (E.4) 即可。
+
+\subsection{端点的乘积下界}
+
+若 $h<q^s$，按 $v$ 求和应用式 (E.7)。若 $k<q^s$，交换两侧。若两者都至少为 $q^s$，用式 (E.4) 或式 (E.5) 及 $\sqrt{|I||J|}\le(|I|+|J|)/2$。三种情形均给出
+
+\[
+\mu((I\times J)\cap\mathcal A_*)\le
+    C_p\rho^L q^{-s}(h|I|+k|J|).
+\]
+
+所有矩形覆盖 $\mathcal A_*$。由于 $\mu$ 非负，重叠只会使各矩形质量之和增大。用 $\mu(\mathcal A_*)\ge c_p V$ 即得式 (E.1)、(E.2)。
+
+\subsection{收费秩与最优首项}
+
+\field{收费秩。} 令 $z=L-\delta$ 为相等位置数。将 $P$ 按 $\binom zj$ 展开，最高项系数为 $p^{-t}$，因为 $z^t$ 的系数是 $1/(p^t t!)$。指定相等位置集合 $S$ 对应张量矩阵，在 $S$ 上为恒等，在其余位置为全一矩阵。对每个 $t$ 元集合 $T$，取 $T$ 上的零和子空间和其余位置的常数子空间作张量积。这些空间构成直和，且只有 $S=T$ 的项非零，在该空间上是 $p^{-t}q^{L-t}$ 倍恒等。因此
+
+\[
+R\ge\operatorname{rank}_{\mathbb Q}P
+   \ge\binom Lt(q-1)^t\ge q^t .
+\]
+
+最后一步用 $\binom Lt\ge(L/t)^t$ 和 $L/t\ge p\ge2$。秩在特征零扩域上不变。特别地 $C\ge m q^{t-L}$。在 $q=p=2$ 时还有更强的界。偶重量标签之间的距离是偶数，限制得到 $V/2$ 阶恒等，故 $C\ge m$。
+
+\field{上界的实现。} 矩阵 $\Gamma$ 的秩至多 $(1+Lq)^s$，因为展开后只用至多 $s$ 个位置及其字母的相等指标之积，重复位置可约去或给出零。对 $P$ 的第 $j$ 项指定 $j$ 个相等位置和共同字母，得 $R\le2^Lq^t$。其权重属于 $\mathbb Z[1/p]$。对每个异于 $p$ 的素数 $\ell$，序列 $p\nu-\delta$ 中至少有 $\lfloor t/\ell^a\rfloor$ 个 $\ell^a$ 的倍数，约去分母中 $t!$ 的对应因素。二项式基按 $z=0,\dots,t$ 作单位三角求解，保留此性质。
+
+对固定非空分歧位置集 $D$，$p\nmid|D|$，给每个位置字母对独立着二色。每个目标有序对在 $D$ 的所有位置异色的概率为 $2^{-|D|}$。每轮选择至少分开此比例未分配对的着色，至多 $2^{|D|}(2bL+1)$ 轮，因为 $V^2\exp(-(2bL+1))<1$。逐位取两种选择中条件期望较大者即可确定性构造。给定共同字母、源颜色向量及与之逐位互补的目的向量形成矩形，每对只分配给首次成功的着色。每轮每标签每侧最多入射一次，合计至多 $3^L(2bL+1)$。于是
+
+\[
+C\le O((1+Lq)^s(3^L(2bL+1)+m2^L q^{t-L})).
+\]
+
+对足够大的 $m$，置 $c=\log_2 3$，$L=\max(p,\lceil\sqrt{p x/c}\rceil)$、$b=\lceil x/(L-t)\rceil$。有 $m q^{t-L}\le1$、$s b\le p x/L+s$。因此 $\log_2 C\le2\sqrt{p c x}+O_p(\log(2+x))$。若只用整数运算，令 $x_0=\lceil\log_2(2m)\rceil$，以 $\lfloor\log_2(3^{x_0})\rfloor/x_0$ 替代 $c$，并以 $x_0$ 替代 $x$，不改变此估计。
+
+\field{下界的小字母表。} 固定距离矩形对 $q=2,4$ 可取 $\alpha=1/2$、$z=\mathrm i$，相位在每个矩形内恒定，两个特征值的模都至多 $1/\sqrt2$。允许混合距离时，若 $q=4$，对一切素数 $p$ 用式 (E.5) 仍有 $\rho<1$。若 $q=2$ 且 $p$ 为奇素数，直接使用 $p$ 次单位根，所有 $z\ne1$ 均有 $\max(|1+z|,|1-z|)/2<1$。因此除已单独处理的 $q=p=2$ 外，小字母表同样强制 $C\ge c_p 2^{c_p L}$，这里用 $h_a,k_a\ge1$。两端至少一维是因为两侧非空且标签向量自配对为一。
+
+\field{优化。} 只需考虑 $\log_2 C\le C'_p\sqrt x$ 的候选，取足够大的固定 $C'_p$，其余已满足所需下界。由上述谱估计 $L=O_p(\sqrt x)$，由收费秩
+
+\[
+b(L-t)\ge x-O_p(\sqrt x).
+\]
+
+这排除了有界 $q$，且给出 $b=\Omega_p(\sqrt x)$。式 (E.1) 或 (E.2) 又给出 $b=O_p(\sqrt x)$，于是 $L=\Theta_p(\sqrt x)$。现在 $L-t=(s/p)L+O(1)$，故 $sb\ge p x/L-O_p(1)$。对式 (E.1) 的情形有
+
+\[
+\log_2 C\ge s b+ L\log_2(3-4/q)-O_p(1)
+           \ge p x/L+cL-O_p(1)
+           \ge 2\sqrt{p c x}-O_p(1).
+\]
+
+这里 $L/q=o(1)$。结合上界即得式 (E.3)。在混合距离的奇素数情形中，用式 (E.2) 的任一统一正指数取代 $c$ 即得平方根阶下界。

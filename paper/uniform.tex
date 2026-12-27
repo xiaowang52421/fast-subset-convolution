@@ -35,8 +35,17 @@ Depth in local gates and sequential child calls on a path &
 Here are details supporting those estimates. The degree in
 \eqref{eq:predict} is $O(m)$ and the register construction contributes
 $O(m^3\log(2m))$ bits of address. The estimate for $V$ follows from
-$L\le x$ for large $m$. Free rectangles are disjoint subsets of $V^2$
-and the charged count is at most $2^Lq^t\le 2^LV$.
+$L\le x$ for large $m$. The assigned sets of
+ordered pairs, one nonempty set per retained free rectangle, are
+disjoint subsets of $\calV^2$. The rectangles themselves may overlap.
+There are at most $V^2$ of them, and the charged count is at most
+$2^Lq^t\le 2^LV$. The coloring algorithm may use a table of all
+ordered pairs and their first witnesses. A simple polynomial
+implementation scans at most $V^2$ pairs for each of $Lq$ bits
+in each round. The comparisons have $O(\log(2V))$ bits since
+$L\le\log_2 V$. The total rounds over all patterns are at most
+$3^L(2bL+1)$. Listing retained rectangles by the witnesses
+and forming their two endpoint lists is polynomial as well.
 Use $D_0\le m$ or fall back to ordinary bit passes. All Gram computations
 can be done by Gaussian elimination over $\FF_p$. Form quotient bases
 by retaining an independent set modulo the kernel, then solve for the
@@ -45,7 +54,10 @@ in time polynomial in $V$ and $m$.
 
 Even a loop over all rectangles and both endpoint label lists, all
 $m$ variables and all $O(m)$ stages has fewer than $O(m^{20})$
-iterations before the local matrix operations. The per-row action of a
+iterations before the local matrix operations. This estimate permits
+looping over the Cartesian product of the two lists in the middle,
+with one table lookup to test the pair assignment. For fixed $p$,
+all constants in the ledger can depend on $p$. The per-row action of a
 coefficient of a pencil uses at most $O(m^3(1+D)^2)$ small operations.
 Extension multiplications can be expanded as dense maps on
 $O(m^5)$ coordinates per row. In the repair table a basis expansion
@@ -109,7 +121,8 @@ wires also fits addresses of $O(1+k)$ bits.
 At length $k=0$ return the one-entry identity. Fix $\gamma=1/10000$
 and at length $k>0$ take the greatest
 $m\le\floor{k^\gamma}$ with $m\equiv1\bmod p$. Integer roots suffice.
-For $m<16$ use the direct transform. Set $r=\ceil{\log_p W}$ and
+For $m<\max(16,p)$ use the direct transform. Thus $p^m(m^{-7})^{m^2}<1$
+whenever the shift search is required. Set $r=\ceil{\log_p W}$ and
 \[
                     f=\floor{(k-r)/A}.
 \]
@@ -126,16 +139,16 @@ all its $f$-digit fibers. Divide the cost by $p^k$ and call the result
 $T(k)$. The setup in the ledger divided by $p^k$ is bounded since
 $m^{100}\le k^{1/100}$. For all sufficiently large $k$,
 \begin{equation}\label{eq:rec}
- T(k)\le C m^{100}+C\sqrt m\,2^{C\Psi(m)} T(f)
+ T(k)\le C m^{100}+C\sqrt m\,2^{C\Lambda(m)} T(f)
 \end{equation}
 by \eqref{eq:sigma}. We have $mf\le k$, $f\ge1$ at a recursive call and
 $\log f\le(1-\gamma/2)\log k$ for all large $k$.
 Divide by $\sqrt k$ and replace the quotient at each length by its
 maximum with $1$. The logarithm of this new quantity increases by at
-most $O(1+\Psi(k))$ over the child. Along the path the square roots
-of the logarithms decrease geometrically, with ratio bounded by
-$\sqrt{1-\gamma/2}<1$, while the iterated logarithms are nonincreasing.
-The sum of the losses is $O(\Psi(k))$ including the bounded final cases.
+most $O(1+\Lambda(k))$ over the child. Along the path the square roots
+of the unshifted logarithms decrease geometrically, with ratio bounded by
+$\sqrt{1-\gamma/2}<1$. Above the cutoff $1+\Lambda(k)=O(\sqrt{\log k})$.
+The sum of the losses is $O(\Lambda(k))$ including the bounded final cases.
 This proves the operation and control estimate.
 
 \subsection{Denominator paths}

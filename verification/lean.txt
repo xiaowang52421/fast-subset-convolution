@@ -14,9 +14,12 @@ Building ProjectB/Skew
 Building ProjectB/Ball
 Building ProjectB/Certificate
 Building ProjectB/Clock
+Building ProjectB/Dense
 Building ProjectB/Moments
+Building ProjectB/Overlap
 Building ProjectB/Transfer
 Building ProjectB/Combined
+Building ProjectB/Cover
 Building ProjectB/LocalUnit
 Building ProjectB/Padding
 Building ProjectB
@@ -56,6 +59,17 @@ Building ProjectB
 'ProjectB.Clock.product_preserves' depends on axioms: [propext, Quot.sound]
 'ProjectB.Combined.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Combined.packed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Cover.shift' depends on axioms: [propext, Quot.sound]
+'ProjectB.Cover.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Cover.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Cover.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Cover.ownership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Cover.halves' depends on axioms: [propext, Quot.sound]
+'ProjectB.Cover.exhausted' depends on axioms: [propext, Quot.sound]
+'ProjectB.Cover.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Dense.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Dense.subpower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Dense.close_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.join' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Flags.untag' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -80,6 +94,8 @@ Building ProjectB
 'ProjectB.LocalUnit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.short_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Moments.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Overlap.union_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProjectB.Overlap.weighted_union' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Padding.periodic' depends on axioms: [propext]
 'ProjectB.Padding.compatible' does not depend on any axioms
 'ProjectB.Padding.turn' depends on axioms: [propext, Quot.sound]
@@ -128,4 +144,4 @@ Building ProjectB
 'ProjectB.Transfer.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ProjectB.Transfer.ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
-Passed: 20 modules, 108 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']
+Passed: 23 modules, 121 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

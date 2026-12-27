@@ -1,0 +1,261 @@
+\section{The endpoint cost for the distance matrices}\label{a:covercost}
+
+This appendix measures the improvement in Section~\ref{s:cover} within
+a specified template. It has no role in the validity of the upper
+bounds. The explicit rate in \cite[Theorems 1.1 and 1.7]{Silva} and
+the charged-rank restriction there motivate asking how much more one
+can save in this step.
+
+\subsection{A precise charging rule}
+
+Fix a prime $p$. Write $s=p-1$, $L\ge p$, $q=2^b\ge2$,
+$t=\floor{L/p}$ and $V=q^L$. Fix the two matrices of
+Section~\ref{s:routes} on all words in $\calV=[q]^L$:
+\[
+ \Gamma(v,w)=1-\delta(v,w)^s\ \text{over }\FF_p,\qquad
+ P(v,w)=\prod_{\nu=1}^t\left(1-\frac{\delta(v,w)}{p\nu}\right)
+                  \ \text{over }\QQ .
+\]
+Use any nondegenerate symmetric pairing in dimension $D_0$
+realizing $\Gamma$ on vectors $d_v$. We count a stage with $m$
+queries for one nonzero power $a$. Decompose $P$ into $R$ rank-one
+matrices over a characteristic-zero field, at a price of $2D_0$
+axis calls for each term and query. Cover the support
+$\mathcal A=\{(v,w):p\nmid\delta(v,w)\}$ of $I-P$ by any nonempty
+rectangles $I_i\times J_i\subseteq\mathcal A$. Overlaps and arbitrary
+weights on individual pairs are allowed. Choose a subspace $H_i$
+containing the directions of $J_i$ with the directions of $I_i$
+in $H_i^\perp$. Put $h_i=\dim H_i$ and $k_i=D_0-h_i$. Charge each
+endpoint incidence separately and allow cost zero in the middle:
+\begin{equation}\label{eq:ledger}
+ C=\frac{2mD_0R}{V}+C_{\rm end},\qquad
+ C_{\rm end}=\frac2V\sum_i (h_i |I_i|+k_i |J_i|).
+\end{equation}
+Both $h_i$ and $k_i$ are positive by the self-pairings. A rectangle
+is called constant-distance if $\delta$ is constant on it. The
+coloring construction has this property.
+
+\begin{theorem}\label{th:ledger}
+Let $x=\log_2 m$ and $c=\log_2 3$. With constant-distance rectangles,
+the infimum over $L,b$ and the choices in \eqref{eq:ledger} satisfies
+\[
+             \inf\log_2 C=2\sqrt{p c x}+O_p(\log(2+x)).
+\]
+With arbitrary rectangles inside $\mathcal A$ this formula still
+holds for $p=2$, and for every fixed odd prime one has
+$\inf\log_2 C=\Theta_p(\sqrt x)$ as $x\to\infty$.
+\end{theorem}
+
+This is a lower bound for \eqref{eq:ledger}. It does not bound the
+complexity of general Fourier or convolution circuits. In particular,
+one may ask about different matrices, sharing across incidences, or
+a different way of implementing the charged terms.
+
+\subsection{A spectral estimate for a rectangle}
+
+First suppose $q\ge8$. We prove
+\begin{equation}\label{eq:productfloor}
+ C_{\rm end}\ge c_p q^s \rho^{-L},\qquad
+ \rho=
+ \begin{cases}
+ q/(3q-4)&\text{for constant distance or }p=2,\\
+ \max(\cos(\pi/p),q/(2q-2))&\text{otherwise},
+ \end{cases}
+\end{equation}
+where $c_p>0$ depends only on $p$. Constants denoted by $c_p,C_p$
+may change between estimates. Let $\mathbf J$ be the all-ones
+matrix of size $q$ and for $|z|=1$ set
+\[
+ A_z=\alpha I+\frac{(1-\alpha)z}{q-1}(\mathbf J-I),
+ \qquad \mu(v,w)=A_1^{\otimes L}[v,w].
+\]
+Each row of $\mu$ is a probability distribution. The entries of
+$A_z^{\otimes L}$ are $\mu(v,w)z^{\delta(v,w)}$. Splitting the
+constant direction from its orthogonal complement gives the operator
+norm
+\[
+  \|A_z^{\otimes L}\|_2=
+   \max\left(\left|\alpha+(1-\alpha)z\right|,
+             \left|\alpha-\frac{(1-\alpha)z}{q-1}\right|\right)^L .
+\]
+For constant distance or $p=2$, every rectangle under consideration
+has constant parity of distance. Take $z=-1$ and
+$\alpha=(q-2)/(3q-4)$ so the two absolute values are $\rho$.
+For mixed distances and odd $p$, take $\alpha=1/2$. The sum of
+$z^\delta$ over the $p$-th roots is zero on every allowed pair.
+Separate the $z=1$ term. The norms for the remaining roots are bounded
+by $\rho^L$. Testing against the two indicator vectors proves in
+either case
+\begin{equation}\label{eq:spectralcost}
+  \mu(I\times J)\le(p-1)\rho^L\sqrt{|I||J|}.
+\end{equation}
+
+In these choices $3/10\le\alpha\le1/2$ and $\alpha\le\rho<1$.
+Keep only $\mathcal A_*=\{(v,w)\in\mathcal A:\delta(v,w)\ge s\}$.
+It has mass at least $c_p V$. Indeed the distance in a given row is
+binomial with parameters $L,1-\alpha$. The probability of a multiple
+of $p$ is
+\[
+ \frac1p\sum_{z^p=1}(\alpha+(1-\alpha)z)^L
+                   =1/p+O_p(\kappa_p^L)
+\]
+for some $\kappa_p<1$ uniformly on this interval of $\alpha$.
+The probability of distance below $s$ is $O_p((1+L)^s2^{-L})$.
+For the bounded remaining values of $L$ use distance $s=p-1$ itself,
+of positive probability uniformly on that interval.
+
+\subsection{Bounding the mass on a small span}
+
+Fix a rectangle $I\times J$ and omit its subscript. Suppose
+$h=\dim H<q^s$. The restriction of $\Gamma$ to the columns in $J$
+has rank at most $h$, regardless of the radical of the restricted
+pairing. We show for each $v\in I$ that
+\begin{equation}\label{eq:spanmass}
+   \sum_{\substack{w\in J\\\delta(v,w)\ge s}}\mu(v,w)
+                    \le C_p\alpha^L h/q^s .
+\end{equation}
+
+For $u\ge s$ write $J_u=\{w\in J:\delta(v,w)=u\}$.
+Independently choose at each coordinate an anchor letter $a_i\ne v_i$,
+uniformly among its $q-1$ choices. Each word in $J_u$ avoids all
+anchors with probability $(1-1/(q-1))^u$. Choose anchors leaving
+a set $J'_u$ of at least this fraction. The choice may depend on
+$u,v$. An empty original layer needs no estimate.
+
+Set $X_{i,d}(w)=[w_i=d]$. In the rows of
+\[
+       \Gamma(y,w)=1-\left(L-\sum_i X_{i,y_i}(w)\right)^s
+\]
+take a difference in each of $s$ distinct positions $i\in S$,
+setting $y_i$ to $d_i$ versus $a_i$. All terms missing one of these
+positions vanish. What remains is
+\[
+             (-1)^{s+1}s!\prod_{i\in S}(X_{i,d_i}-X_{i,a_i}).
+\]
+The prefactor is nonzero in $\FF_p$ and the anchor indicators vanish
+on $J'_u$. Thus all degree-$s$ products at distinct positions belong
+to the restricted row space. For lower degrees fill the missing positions
+and sum over all letters there. Repeated indicators reduce to one
+indicator or to zero. Hence the evaluation space in all degrees up
+to $s$ has dimension at most $h$.
+
+Use only variables $X_{i,d}$ with $d\ne v_i$. List all monomials
+of degree at most $u$ in increasing total degree, breaking ties
+lexicographically on exponent vectors. Keep an evaluation vector
+when it is independent of all earlier ones. This gives a basis of
+all functions on $J'_u$, because the $u$ mismatches of a word specify
+its point indicator on this layer. A retained monomial has no repeated
+position. The basis is closed under divisors: a linear dependence on
+earlier monomials remains such after multiplication by a common
+monomial within the degree cutoff. Let $M_r$ count its degree-$r$
+members. We have $\sum_{r\le s}M_r\le h$. For $r>s$, the $r!M_r$
+ordered lists of variables in these monomials project on any $s$
+positions to at most $s!M_s$ lists, so
+\[
+                      r!M_r\le (s!h)^{r/s}.
+\]
+For completeness, choose a uniform ordered list $Z$ if any exist.
+Writing the entropy of any $s$-coordinate projection by the chain
+rule and conditioning each term on all earlier coordinates gives
+\[
+  \log(s!M_s)\ge {\cal H}(Z_B)\ge
+       \sum_{i\in B}{\cal H}(Z_i\mid Z_1,\ldots,Z_{i-1}).
+\]
+Here entropy is $-\sum t\log t$ on probabilities and conditional
+entropy is its conditional average. The chain rule follows by
+factoring joint probabilities, and the support bound and decrease
+under conditioning follow from concavity of $-t\log t$. Sum over
+all $B$ of size $s$; each term occurs $\binom{r-1}{s-1}$ times.
+This gives the asserted count.
+
+Put $\lambda=(1-\alpha)/(\alpha(q-1))$ and
+$\lambda'=(1-\alpha)/(\alpha(q-2))$. For $q\ge8$,
+$\lambda'\le2/5$ and $\lambda'\le4/q$ for both choices of $\alpha$.
+Let $z_0=\lambda'(s!h)^{1/s}\le4(s!)^{1/s}$. Then
+\[
+\begin{aligned}
+ \sum_{u=s}^L\lambda^u |J_u|
+ &\le\sum_{u=s}^L(\lambda')^u |J'_u|\\
+ &\le\sum_{u=s}^L(\lambda')^u
+       \left(h+\sum_{r=s+1}^u\frac{(s!h)^{r/s}}{r!}\right)\\
+ &\le\frac{(\lambda')^s h+\sum_{r>s} z_0^r/r!}{1-\lambda'}
+   \le C_p h/q^s .
+\end{aligned}
+\]
+The last estimate uses $\sum_{r\ge s}z_0^r/r!\le z_0^s e^{z_0}/s!$.
+Multiplication by $\alpha^L$ proves \eqref{eq:spanmass}. Starting
+the sum at $s$ was essential.
+
+If $h<q^s$ sum \eqref{eq:spanmass} over the sources. If $k<q^s$ use
+the symmetric argument on the other side. If both are at least $q^s$
+use \eqref{eq:spectralcost} and the arithmetic-geometric mean inequality.
+In all cases
+\[
+ \mu((I\times J)\cap\mathcal A_*)\le
+       C_p\rho^L q^{-s}(h|I|+k|J|).
+\]
+Now sum over the cover. All masses are nonnegative and
+$\mu(\mathcal A_*)\ge c_p V$, proving \eqref{eq:productfloor}.
+
+\subsection{Optimization of the charge}
+
+\begin{proof}[Proof of Theorem~\ref{th:ledger}]
+Write $y=L-\delta$ for the number of equal positions. In the expansion
+of $P$ in $\binom{y}{j}$, the coefficient at $j=t$ is $p^{-t}$,
+by comparing leading coefficients. A term specifying a set $S$
+of equal positions is the tensor product of identities on $S$ with
+all-ones matrices elsewhere. For each $T$ of size $t$ take the tensor
+product of the zero-sum spaces on $T$ and the constant spaces elsewhere.
+These products form a direct sum. On each such product only $S=T$
+survives, giving $p^{-t}q^{L-t}$ times the identity. Hence
+\[
+ R\ge \rk_{\QQ}P\ge\binom Lt(q-1)^t\ge q^t .
+\]
+Here $\binom Lt\ge(L/t)^t$ and $L/t\ge p\ge2$. Rank does not change
+under extension of the characteristic-zero field. It follows that
+$C\ge m q^{t-L}$. For $q=p=2$, even-weight words have pairwise even
+distances, giving an identity principal submatrix of order $V/2$ and
+$C\ge m$.
+
+For the upper bound take the quotient of $\FF_p^{\calV}$ by the
+radical of the form with matrix $\Gamma$. Its dimension is at most
+$(1+Lq)^s$, by expansion in the constant term and $Lq$ indicators of
+matching position and letter. Indeed, for each subset of at most $s$
+positions and its letters there is just one required rank-one matrix.
+Use the decomposition $R\le 2^Lq^t$ of Section~\ref{s:routes}
+and its coloring cover. Then
+\[
+ C=O\big((1+Lq)^s(3^L(2bL+1)+m 2^L q^{t-L})\big).
+\]
+For large $m$ take $L=\max(p,\ceil{\sqrt{p x/c}})$ and
+$b=\ceil{x/(L-t)}$. Now $m q^{t-L}\le1$ and $s b\le p x/L+s$.
+Thus $\log_2 C\le 2\sqrt{p c x}+O_p(\log(2+x))$. Integer choices
+with the same estimate use $x_0=\ceil{\log_2(2m)}$ in place of $x$
+and $\floor{\log_2(3^{x_0})}/x_0$ in place of $c$.
+
+For the reverse inequality, first handle $q=2,4$. For constant
+distance use $\alpha=1/2$ and $z=\mathrm i$. The phase is constant
+on each rectangle and the two eigenvalues have modulus at most
+$1/\sqrt{2}$. For mixed distances with odd $p$ and $q=4$ the
+root-of-unity estimate still has $\rho<1$. For $q=2$ and odd $p$,
+each nontrivial $p$-th root satisfies
+$\max(|1+z|,|1-z|)/2<1$. For $p=2$, $q=4$ the nontrivial
+root $-1$ gives modulus at most $2/3$. Thus, except for $q=p=2$
+handled above, $C\ge c_p 2^{c_p L}$ by the spectral estimate
+and $h_i,k_i\ge1$. The mass argument works at $\alpha=1/2$ as well.
+
+It suffices to consider candidates with $\log_2 C\le C'_p\sqrt x$
+for a sufficiently large constant $C'_p$. The spectral bounds give
+$L=O_p(\sqrt x)$ and the rank estimate gives
+$b(L-t)\ge x-O_p(\sqrt x)$. This excludes bounded $q$ and implies
+$b=\Omega_p(\sqrt x)$. By \eqref{eq:productfloor}, $b=O_p(\sqrt x)$,
+so $L=\Theta_p(\sqrt x)$. Since $L-t=(s/p)L+O(1)$, we have
+$sb\ge p x/L-O_p(1)$. For constant distance or $p=2$ this yields
+\[
+ \log_2 C\ge s b+L\log_2(3-4/q)-O_p(1)
+       \ge p x/L+c L-O_p(1)
+       \ge 2\sqrt{p c x}-O_p(1),
+\]
+using $L/q=o(1)$. For odd $p$ with mixed distances,
+\eqref{eq:productfloor} gives the stated square-root order.
+\end{proof}

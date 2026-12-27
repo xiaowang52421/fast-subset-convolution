@@ -61,6 +61,9 @@ integral moment inversion: 18943 rank intervals and addresses passed
 p=2 a=1 mod=27: 4096 outputs agree; omitting coset phases breaks 3892
 p=3 a=1 mod=49: 236196 outputs agree; omitting coset phases breaks 231166
 p=3 a=2 mod=49: 236196 outputs agree; omitting coset phases breaks 231045
+p=2 a=1 mod=27: 4096 weighted entries; ignoring mask broke 3970
+p=3 a=1 mod=49: 236196 weighted entries; ignoring mask broke 231351
+p=3 a=2 mod=49: 236196 weighted entries; ignoring mask broke 231425
 
 [tests.tagged_power]
 h=2 mod=2 clocks=256: 36864 agree; replacing floor(rank/a) by rank breaks 8043
@@ -130,5 +133,29 @@ p=3: 2832 simultaneous frame changes, 384 singular restrictions
 
 [tests.generalized]
 Generalized binomial selector: 95421 entries; clamping a negative exponent to zero broke 37628
+
+[tests.cover]
+p=2, L=3, q=4: 240 rectangles, 136 non-Cartesian masks, 2304 unique pairs, 12 maximum incidence, counting every cover hit broke 1088 entries
+p=3, L=3, q=4: 336 rectangles, 192 non-Cartesian masks, 2304 unique pairs, 15 maximum incidence, counting every cover hit broke 768 entries
+p=2, L=2, q=8: 96 rectangles, 64 non-Cartesian masks, 896 unique pairs, 6 maximum incidence, counting every cover hit broke 512 entries
+p=2, L=2, q=16: 256 rectangles, 192 non-Cartesian masks, 7680 unique pairs, 8 maximum incidence, counting every cover hit broke 5632 entries
+p=3, L=2, q=8: 120 rectangles, 84 non-Cartesian masks, 4032 unique pairs, 12 maximum incidence, counting every cover hit broke 2880 entries
+p=5, L=5, q=2: 960 rectangles, 0 non-Cartesian masks, 960 unique pairs, 30 maximum incidence, counting every cover hit broke 0 entries
+p=7, L=7, q=2: 16128 rectangles, 0 non-Cartesian masks, 16128 unique pairs, 126 maximum incidence, counting every cover hit broke 0 entries
+Hermite quotient for seven prime radices
+p=5: all digit pairs and powers, exact Fourier kernel verified
+p=7: all digit pairs and powers, exact Fourier kernel verified
+
+[tests.cover_bound_checks]
+Mixed differences over four prime fields: 3288
+Standard monomial bases: 107 slices, 59 nonempty higher degrees
+
+[tests.linear_cover_xor]
+Linear color covers: 636112 pair incidences, 328 nonconstant masks, 1167 wrong outputs if masks are ignored
+Division-free XOR convolution: 2044 integer entries
+
+[tests.overlap]
+Right weights and XOR: 2794 entries each, 1170 errors for left weights
+Quadratics: 3465 constant components, all root components zero
 
 All finite checks passed.

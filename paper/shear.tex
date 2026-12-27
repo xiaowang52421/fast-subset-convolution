@@ -5,10 +5,10 @@ and $S_p=\ZZ[1/p,\zeta]$. The following result will be proved in the next
 three sections. In recording a coefficient we always use a fixed integral
 basis and separate the denominator power.
 \begin{theorem}[Growing prime-radix circuit]\label{th:prime}
-For $p=2,3$ there is a deterministic generator for $D_p^{\otimes k}$
+For each fixed prime $p$ there is a deterministic generator for $D_p^{\otimes k}$
 over $S_p$ of cost
 \[
- p^k\sqrt{1+k}\,\Fexp{k}
+ p^k\sqrt{1+k}\,2^{O_p(\Lambda(k))}
 \]
 in linear operations and in control steps. The inverse has the same
 bound. The total denominator exponent on any directed path is polynomial
@@ -18,7 +18,7 @@ bit length per numerator and exponent.
 \end{theorem}
 
 \subsection{A word in four coordinates}
-Use $B_2=\ZZ[1/2]$ and
+Only $p=2,3$ are needed for the reduction to the shear. Use $B_2=\ZZ[1/2]$ and
 $B_3=\ZZ[1/3,t]/(t^6+t^3+1)$ with $\omega=t^3=\zeta_3$.
 Their basis ranks over the corresponding localizations are $1$ and $6$.
 For $9\nmid j$, $1-t^j$ is a unit since the product of the primitive
@@ -113,7 +113,7 @@ constants. The extended Euclidean algorithm gives polynomial-bit $c_2,c_3$
 with $c_2 2^{E_2}+c_3 3^{E_3}=1$. Combine the two scaled results.
 Only integer operations remain. This proves
 \begin{equation}\label{eq:dense}
-                  \cost(Z)\le N\sqrt n\,\price
+                  \cost(Z)\le N\sqrt n\,2^{O(\Lambda(n))}
 \end{equation}
 subject to Theorem~\ref{th:prime}, and explains why reduction modulo
 any composite integer is legitimate.
