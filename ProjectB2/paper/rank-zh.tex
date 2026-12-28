@@ -1,0 +1,35 @@
+\documentclass[a4paper,11pt]{article}
+\newcommand{\doclabel}{二元型乘积与子集卷积}
+\input{zh-common}
+\hypersetup{pdftitle={二元对称张量乘积的秩与子集卷积}}
+\begin{document}
+\titlepart{二元对称张量乘积的秩与子集卷积}{两端合并、耦合求值与正特征例外}
+\thispagestyle{plain}
+
+\noindent\field{摘要}\quad
+考虑若干组对称二元张量组成的外张量积。设各因子的边界秩为 $r_i$，对称秩为 $R_i$。
+在代数闭零特征域上，乘积的普通张量秩与部分对称秩都等于
+\[
+ \left(\prod_i r_i\right)\left(1+\sum_i\frac{R_i-r_i}{r_i}\right).
+\]
+将每组的 $r_i-1$ 个位置一起并入第一大端，再取同样多个位置并入第二大端，数值依然不变。
+下界的左右两端使用相互独立的线性形式。上界将多个一元多项式商沿共同参数变形，
+由极点处的求值构造分解。正特征下若最低递推构成不可分的有理映射，会出现额外项。
+本文也给出这些情形的精确公式。
+
+对子集卷积，如果每个双线性项在同一个端上按位分离，而另两端任意，则在任何域上至少需要
+$2^n+n2^{n-1}$ 项。代数闭域上可以达到。我们还用独立的路径计数证明了无碰撞群编码的最小体积，
+并刻画了达到最小值的群。该下界依赖分离条件。一般子集卷积的三端可任意使用跨位线性形式，
+所以更快算法仍有可能。
+
+\medskip
+\noindent\field{稿件状态}\quad
+本稿为 6.3 Astra Algorithm Research 的 AI 辅助研究稿。项目内已做第二路复核，尚未经过外部同行评审。
+任意域上的子集卷积单端分离下界有 Lean 4 证明。其余一般定理为书面证明。
+\tableofcontents
+\clearpage
+\input{zh-ranks}
+\input{zh-upper}
+\input{zh-bad}
+\input{zh-subset}
+\end{document}

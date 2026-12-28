@@ -1,0 +1,84 @@
+\section{Packing and a common deformation}\label{s:jet}
+
+\subsection{Three digits and the prime axes}
+Take the longest prefix of one list with prime product $L$ satisfying
+$eL\le a/X$. Write $d$ for the prefix length and take
+$r=\lceil8a/(eL)\rceil$. For large $a$ the prefix is nonempty and
+has a successor, since $e=a^{o(1)}$ and $2T$ primes more than suffice.
+Consequently
+\[
+ a/X^2< eL\le a/X,\quad 8a\le erL\le9a,\quad
+ d\le X\le r\le 9X^2,\quad d=O(T/\log(2T)).
+\]
+The last bound uses $p_i\ge X/2$. Use the bounded-length exception
+of Section~\ref{s:primes} if the prefix or size inequalities fail.
+
+Write the input index with radices $\lceil e/2\rceil,\lceil r/2\rceil,
+\lceil L/2\rceil$, least significant first. The product of the radices
+is at least $a$. Map the digits $i,j,k$ to $\zeta_M^i z^j x^k$ in
+\[
+              (E[z]/z^r)[x]/(x^L-1).
+\]
+For a product of any two occupied monomials each digit sum is strictly
+below the corresponding full length $e,r,L$. No power-basis reduction,
+jet truncation or cyclic wrap occurs on these monomials. In the result
+sum all coordinates with the same index obtained by the original
+radix weights, even when a digit sum exceeds its half length.
+This is ordinary polynomial convolution.
+
+CRT on exponents permutes the cyclic basis to the Cartesian product
+of the $d$ prime cyclic bases. By Lemma~\ref{lem:odd} the product splits
+into blocks indexed by the set $A$ of nontrivial components. With
+$W_A=\prod_{i\in A}2m_i$ we have $\sum_A W_A=L$.
+It remains to multiply two arrays with $W_A$ coefficients in
+$E[z]/z^r$, using one quadratic and one binomial relation per active
+axis.
+
+\subsection{Two charts of a free algebra}
+Introduce one central parameter $t$ and replace the relations by
+\begin{equation}\label{eq:jet}
+ Y_i^{m_i}=1+(\lambda_i-1)t,\qquad
+ U_i^2+U_i+b_{p_i}t=0\qquad(i\in A).
+\end{equation}
+Both define free algebras by monicity. We describe the two coordinate
+changes at the ends of the deformation.
+
+At $t=1+z$ map the deformed binomial generator to the old $Y_i$
+times the $m_i$th root of
+$1+(\lambda_i-1)z/\lambda_i$ with constant term 1.
+Map the deformed quadratic generator to the root lifting the old
+$U_i$. This is possible and unique: at each new order the coefficient
+of the unknown correction is the constant derivative, here $m_i$
+or $2U_i+1$ with $(2U_i+1)^2=-p_i$. The new quadratic root has form
+$\alpha+\beta U_i$ with $\beta(0)=1$, hence the coordinate change
+is invertible by a unit pivot. Both changes and their inverses consist
+of diagonal multipliers and disjoint two-coordinate operations.
+
+At $t=0$, i.e.\ modulo $t^H$ for $H=2r+2d\le4r$, take the binomial
+root lifting 1 and all its multiples by $m_i$th roots of unity.
+Evaluation is a diagonal scaling followed by a geometric matrix.
+The quadratic has roots lifting $0,-1$ with unit difference.
+Evaluation on the two roots is invertible with unit pivots.
+These changes split the algebra into $W_A$ copies of $E[t]/t^H$.
+They and their inverses are covered by Lemma~\ref{lem:sync}.
+
+Starting with the two data arrays in the original block, apply the
+inverse change at $1+z$ and take the unique coefficient representatives
+of degree $<r$ in $z$. Substitute $z=t-1$. Multiply in \eqref{eq:jet}
+by the split changes at 0, pointwise jet products, and inverse changes.
+Each coordinate in a product of basis monomials needs at most one
+binomial reduction and one quadratic reduction per active axis.
+Therefore each reduced coefficient has $t$-degree at most $2r-2+2d<H$.
+The answer modulo $t^H$ determines the entire polynomial. Translate
+by $t=1+z$, retain $r$ terms, and apply the forward change at $1+z$.
+This is precisely multiplication in the original block. Invert the
+prime changes and the cyclic permutation to finish.
+
+\paragraph{Translations.}
+No factorial is inverted. For length $h$, split $P=P_0+X^k P_1$,
+$k=\lfloor h/2\rfloor$. Translate the two smaller polynomials and
+multiply the second by $(X\pm1)^k$ before adding. Use short
+convolutions separately on each cyclotomic coordinate. Precompute
+the integral binomial polynomials by addition. The sum of lengths
+per level is $O(h)$, with $O(\log(2h))$ levels. Every convolution
+can use lengths at most $2h$.

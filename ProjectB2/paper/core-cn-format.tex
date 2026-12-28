@@ -1,0 +1,74 @@
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=14mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,tabularx}
+\usepackage{fontspec,xeCJK,xcolor,enumitem,fancyhdr}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{173C5B}
+\definecolor{teal}{HTML}{09695F}
+\definecolor{graytext}{HTML}{516573}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={王祎慜 (xiaowang5242) / 6.3 Astra Algorithm Research / AI-assisted}}
+\IfFontExistsTF{SimSun}{%
+\setmainfont{Cambria}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmonofont{SimHei}
+}{%
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{\sffamily 6.3 Astra Algorithm Research}}
+\fancyhead[R]{\small\textcolor{ink}{\sffamily Project B.II\enspace / \enspace \doclabel}}
+\fancyfoot[L]{\small\textcolor{graytext}{xiaowang5242 \textbar{} AI-assisted}}
+\fancyfoot[R]{\small\textcolor{ink}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.6pt}
+\renewcommand{\baselinestretch}{1.19}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\clubpenalty=8000 \widowpenalty=8000
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\refname}{参考文献及核查版本}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\proofname}{证明}
+\newtheoremstyle{plainzh}{7pt plus 1pt}{7pt plus 1pt}{\normalfont}{}{\bfseries\color{ink}}{}{.65em}{}
+\theoremstyle{plainzh}
+\newtheorem{thm}{定理}[section]
+\newtheorem{lem}[thm]{引理}
+\newtheorem{cor}[thm]{推论}
+\newtheorem{prop}[thm]{命题}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\softO}{\widetilde O}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rate}[1]{2^{O(\Psi(#1))}}
+\newcommand{\low}{\begin{pmatrix}1&0\\1&1\end{pmatrix}}
+\newcommand{\upz}{\begin{pmatrix}1&0\\z&1\end{pmatrix}}
+\newcommand{\Fexp}[1]{2^{O(\Psi(#1))}}
+\newcommand{\field}[1]{\textcolor{ink}{\bfseries #1}}
+\newcommand{\titlepart}[2]{%
+  \par\noindent{\small\sffamily\bfseries\textcolor{teal}{6.3 ASTRA ALGORITHM RESEARCH \quad / \quad PROJECT B.II}}\par
+  \vspace{9pt}\noindent{\fontsize{22}{28}\selectfont\sffamily\bfseries\color{ink}#1}\par
+  \vspace{4pt}\noindent{\large\sffamily\textcolor{graytext}{#2}}\par
+  \vspace{8pt}\noindent{\sffamily 王祎慜（xiaowang5242）\textbar{} AI-assisted\hfill 2026 年 12 月 27 日}\par
+  \vspace{2pt}\noindent{\color{teal}\rule{\linewidth}{.9pt}}\par\vspace{5pt}}
+\raggedbottom

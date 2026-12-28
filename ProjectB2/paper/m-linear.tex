@@ -1,0 +1,387 @@
+\section{Generating an integral linear-rank formula}\label{s:linear}
+
+For the two main theorems this appendix is needed only for the
+simultaneous bound on bilinear products. Their total arithmetic
+bounds hold without it. The conditional argument in
+Appendix~\ref{s:tree} uses both directions of the construction.
+A University of Waterloo seminar announcement by Schost~\cite{Schost}
+reports a proof by ChatGPT of linear rank over the integers by lifting
+the Chudnovsky construction. We found the announcement, not a public
+account of that proof. We make no priority claim for existence. We
+give the details of our derivation, in particular the generation bound
+used in Section~\ref{s:count}. How much the methods overlap is unknown.
+
+\begin{theorem}\label{th:gen}
+In deterministic time polynomial in $a$, measured in bit operations,
+one can produce an integer bilinear formula of length $O(a)$ for the
+ordinary product of two polynomials of length $a$. All its integer
+coefficients have polynomial bit length. Ordered multiplication suffices.
+\end{theorem}
+
+\subsection{From bounded local factors to an exact rational formula}
+
+For a finite nonempty set of primes $S$, let
+$D_S=\{x\in\QQ:v_p(x)\ge0\text{ for all }p\in S\}$.
+It is a semilocal principal ideal domain. Integral in this subsection
+means in $D_S$. Take a finite free commutative unital $D_S$-algebra
+$A$ of rank $r$ with separable generic fibre. Assume all local factors
+of $A/pA$ have dimension at most a fixed $B$ over $\FF_p$, for every
+$p\in S$. We claim its multiplication has bilinear rank $O_B(r)$
+over $D_S$. Generation is polynomial in $r$, the input table bit size,
+and $\sum_{p\in S}p$.
+
+For $r<B$ direct multiplication suffices. Otherwise enlarge the algebra
+by a direct product with free scalar factors so that its new rank is
+$h=2B\ceil{r/B}\le4r$. Modulo each $p$ pack the old factors successively,
+closing a packet as soon as its dimension reaches $B$. Every packet has
+dimension at most $2B$ and there are at most $\ceil{r/B}$ of them.
+Use the scalar factors to obtain exactly that many packets of dimension
+$2B$. The partitions can differ with $p$. We retain the letter $A$ for
+the enlarged algebra and project back at the end.
+
+These partitions lift to $\ZZ_p$ by lifting the orthogonal idempotents.
+For clarity, over $\FF_p$ find the fixed space of Frobenius $x\mapsto x^p$
+by linear algebra. This is exactly the product of the prime fields
+on the local factors. On each local factor the residue of a fixed
+element is in the prime field and its nilpotent difference from that
+scalar is fixed, hence zero. Split with the projectors
+$1-(x-c)^{p-1}$ for a basis of this space and all $c\in\FF_p$.
+Discard zero refinements, so there are at most $h$ live pieces.
+Lift $e^2-e=0$ to any requested precision by Newton iteration, since
+$(2e-1)^2=1$ modulo $p$. Uniqueness gives orthogonality and sum one.
+In each packet pick projected standard vectors independent modulo $p$.
+Together these form a $\ZZ_p$-basis with matrix $W_p$.
+
+Pick a primitive element $x$ of $A_\QQ$ integral in the given basis.
+Try coefficient vectors $(1,t,\ldots,t^{h-1})$. Each pair of distinct
+characters rules out at most $h-1$ integers. Test independence of
+$1,x,\ldots,x^{h-1}$, using $O(h^3)$ trials. Write $U$ for this
+power-basis matrix in the original basis and $F$ for the characteristic
+polynomial of $x$. Then $F\in D_S[X]$ is monic separable and $U$ may
+have nonunit determinant.
+
+Over $\ZZ_p$ the packet characteristic polynomials $F_{pi}$ multiply
+to $F$. Write $R_p$ for the matrix taking a polynomial of degree
+below $h$ to its remainders in the short power bases. Let $C_{pi}$
+map those short power coordinates to packet basis coordinates by
+evaluating at the projection of $x$, using the packet idempotent as
+constant one. These matrices are integral locally. With $C_p$ their
+block diagonal sum,
+\[
+              W_p C_p R_p=U.
+\]
+In particular each $C_{pi}^{-1}$ loses at most
+$d_p=v_p(\det U)$ digits of precision. This change of basis matters.
+The short power bases need not be bases of the integral packets.
+
+Let $V$ be the order-$(2h-1)$ Vandermonde matrix at $0,\ldots,2h-2$,
+$\eta_p=v_p(\det V)$. By simultaneous CRT choose monic integral
+polynomials $G_i$ and integral matrices $C_i$ approximating $F_{pi}$
+and $C_{pi}$ respectively to precision
+\[
+                            k_p=3d_p+\eta_p+1.
+\]
+Write $G=\prod_iG_i$, $R_G$ for the joint remainder matrix and $C$
+for the block diagonal matrix. The rational map $C R_G U^{-1}$ is
+congruent to $W_p^{-1}$ to precision $k_p-d_p\ge1$ for every $p$.
+Its inverse is therefore integral too. Let $\mu_H$ denote short
+multiplication modulo a monic $H$. The packet tensors
+\[
+                C_i\mu_{G_i}(C_i^{-1}\,\cdot,C_i^{-1}\,\cdot)
+\]
+are integral. Indeed each new inverse loses at most $d_p$ digits by
+the determinant, and differs from the old one to precision at least
+$k_p-2d_p$ by the inverse difference identity. Monic remaindering
+and $\mu_H$ are polynomial in the coefficients of $H$. The new tensor
+thus differs from the exact packet tensor to precision at least
+$k_p-3d_p$. The latter tensor is integral by its packet basis.
+Compute the rational matrices and tensors during setup and reduce
+their entries to lowest terms. We never apply a nonintegral change of
+basis to data in the algorithm.
+
+Applying the joint change, these short tensors and the inverse change
+computes, on inputs $a_1,a_2$, the vector
+$U(f_1 f_2\bmod G)$ with $f_i=U^{-1}a_i$ in polynomial coordinates.
+Indeed $R_G$ is invertible over $\QQ$ and identifies the rational
+quotient with the direct product. This costs at most $2Bh$ products.
+The correction to get the actual answer is exactly
+\[
+     U\big((G-F)Q\bmod F\big),\qquad Q=(f_1 f_2)\mathbin{\rm div}G .
+\]
+To see the sign, write $f_1f_2=GQ+R$ and reduce modulo $F$.
+Evaluate both $\operatorname{adj}(U)a_i$ on the $2h-1$ nodes and
+multiply, apply $\operatorname{adj}(V)$ to the products and take the
+monic quotient by $G$. The result is $(\det U)^2\det(V)\,Q$.
+Use the fixed integral polynomial
+$(G-F)/((\det U)^2\det V)$ in the remaining output map.
+Its integrality follows directly from $k_p$. This costs only $2h-1$
+additional products. In particular the approximation leads to an
+\emph{exact} formula, with no division by a data-dependent value.
+
+All numbers required here have polynomial bit length. Powers up to
+$h$ of an integral-coordinate element use a common denominator raised
+to $O(h)$, with numerator growth bounded by the multiplication table.
+Determinants and Gaussian elimination with reduced fractions satisfy
+the usual minor bounds. Thus $d_p,\eta_p$ and the bit length of the
+CRT modulus are polynomial. Packet operations modulo $p^{k_p}$ use
+only polynomially many digits. Monic reductions involve polynomial
+degrees and a polynomial number of steps, each multiplying by fixed
+coefficients with a common denominator. The remaining rational matrix
+products and inverses have bounded nesting depth. This proves the claim.
+
+\subsection{A simultaneous interpolation divisor}
+
+Assume $a\ge3$, put $S=\{p\le2a:p\text{ prime}\}$, and take a prime
+$2a<\ell<4a$ by Bertrand's postulate. Exhaustive trial division suffices.
+Put $d=\ell+1$. We specify the geometric facts used in the construction.
+\begin{itemize}
+\item Use the compact coarse modular curve $\mathcal X=X_0(\ell)$
+over $D_S$, with $X=j:\mathcal X\to\mathbb P^1$. This is normal and
+projective, finite locally free of degree $d$ over the line and smooth
+over $D_S$. See \cite[Section 6.1 and Proposition 6.4]{Ces}.
+In particular $\ell$ is invertible, and the assertions include
+residue characteristics two and three. On the open elliptic locus
+geometric points classify elliptic curves with a cyclic subgroup of
+order $\ell$.
+\item In characteristic zero the functions $X=j(\tau)$ and
+$Y=j(\ell\tau)$ generate the function field, with symmetric monic
+relation $\Phi_\ell(X,Y)$ over $\ZZ$ of degree $d$ in either variable.
+At the two cusps their expansions are
+$(j(q),j(q^\ell))$ and the exchanged pair, where
+$j(q)=q^{-1}+744+\cdots$ has integral coefficients.
+See \cite[Chapter 6, Theorem 6.1]{Milne} and
+\cite[Theorems 19.14 and 19.17]{Suth}. The generic curve is
+geometrically connected. So are its fibres by Stein factorization
+\cite[Tag 03H0]{Stacks}, since global functions are integral over $D_S$
+and lie in $\QQ$. All fibres have genus at most $d$, by the
+prime-level genus formula in \cite[Section 3.3]{EK} or constancy
+of genus in a smooth proper family.
+\item For each $p\ne\ell$ there exist supersingular points and all
+such geometric points of $X_0(\ell)$ lie over $\FF_{p^2}$ with
+residue degree at most two. This is the classical prime-level fact
+used in \cite[proof of Theorem 3.5, pp.\ 7--8]{EK}.
+\end{itemize}
+
+Here are two useful details about these facts. The cusp expansions
+really do specialize over $D_S$. Each substitution gives an embedding
+of the rational function field of the curve into
+$\operatorname{Frac}(D_S[[q]])$. On the affine chart in $1/X$ the
+coordinate algebra is integral over $D_S[1/X]$. The substitution
+therefore lands in $D_S[[q]]$ by normality of this power series ring.
+The resulting special-fibre maps are nonconstant since $1/X$ is,
+so that rational functions can be read on their generic points.
+The expansions for $Y$ can also be read after reduction, by first
+multiplying by $X^{-\ell}$, regular on the chart by the horizontal
+pole bounds and monicity over $D_S[X]$ at the vertical generic points.
+The two places have pole orders $(1,\ell)$ and $(\ell,1)$ since one
+order in each pair is one. In particular $X,Y$ generate degree $d$
+over the $X$-line in every fibre. In the subfield they generate, the
+two distinct places already contribute $1+\ell$ over infinity.
+The width-one section $P$ has local parameter $u=1/X$ along each fibre.
+
+Second, at any finite geometric point the ramification index of $X$
+is at most 12, also in small characteristic. Represent the point by
+$(E,C)$ and vary the five coefficients of a general Weierstrass
+equation along a line through $E$ over the algebraic closure.
+Choose a smooth second member of different $j$. Along the formal
+line the starting discriminant is a unit and $j=c_4^3/\Delta_E$
+is nonconstant of numerator and denominator degrees at most 12
+by the Weierstrass formulas. The subgroup lifts since $\ell$ is
+invertible and the complete local base is strictly Henselian, so
+the $\ell$-torsion is finite étale and split there. We obtain a
+formal map to the curve through the chosen point. The order of
+$j-j(E)$ on this map is at most 12 and is a positive multiple of
+the ramification index. This argument avoids any tameness assumption.
+
+Let $J=X^*(\infty)$ and $L_m=H^0(\mathcal X,\mathcal O(mJ))$.
+For each $p\in S$ take a supersingular $j$-value and its $p$th power
+as roots of a monic quadratic $H_p$ over $\FF_p$, repeating a root
+if necessary. Choose a monic integral polynomial $H$ of degree 10
+reducing to $H_p^5$ at all these primes. Vary its constant term by
+multiples of $\prod_{p\in S}p$ to make $H$ separable and avoid branch
+values in characteristic zero. Only finitely many shifts are excluded.
+The affine divisor $H(X)=0$ has finite free algebra $A$ of rank $10d$
+over $D_S$ and separable generic fibre. Every local factor modulo
+$p$ has dimension at most $2\cdot10\cdot12=240$. The preceding
+construction applies with this fixed bound.
+
+For $m\ge4$ the sections $L_m$ are free and commute with reduction.
+Over each residue field the degree $md>2g-2$ kills $H^1$, also
+after subtracting $(2a-1)P$ for $m=4$. See \cite[Tag 0E3B]{Stacks}.
+For the base assertion localize at $p$, use the exact sequence of
+multiplication by $p$ and the finiteness of cohomology
+\cite[Tag 02O3]{Stacks}. Nakayama gives vanishing of $H^1$ and reduction
+of sections is onto. The modules of sections are torsion free.
+It follows that
+\[
+ L_4\longrightarrow D_S[u]/u^{2a-1},\qquad f\longmapsto u^4f\bmod u^{2a-1}
+\]
+is surjective, by the jet exact sequence and reduction at each $p$.
+Also $L_8\to A$ is split injective since on every fibre
+$8d<10d$, so no nonzero section can vanish along the entire divisor.
+Both splittings follow by maximal minors generating the unit ideal.
+
+Lift each input, padded with zeros to length $2a-1$, by the first
+map. Multiply the restrictions in $A$, recover the product in $L_8$
+and read its jet after multiplication by $u^8$. This gives the exact
+ordinary product, of rank $O(a)$ over $D_S$. Clear all denominators
+in the three matrices. Their combined scale is prime to every $p\in S$.
+The elementary formula at integer nodes $0,\ldots,2a-2$ has only
+primes from $S$ in its denominator. Clear that formula too, then
+combine by Bézout. The resulting integral identities hold on every
+pair of basis vectors and use only ordered products.
+
+\subsection{Polynomial bit complexity of the section spaces}
+
+In this subsection polynomial bounds refer to $a$. Work first over
+$\QQ$. Only $4\le m\le28$ is needed. Write $P_*=\Phi_\ell$ and
+$D(X)=\operatorname{disc}_Y(P_*)$. Both have polynomial degrees and
+coefficient bit lengths. To compute $P_*$ form the signed elementary
+symmetric functions of the prime-level conjugates
+\[
+ j(q^\ell),\qquad j(\zeta_\ell^k q^{1/\ell})\quad(0\le k<\ell)
+\]
+as in \cite[Section 19.3]{Suth}. Recover polynomials in $j(q)$ of
+degree at most $d$ by triangular subtraction through the constant term.
+Polynomial precision suffices since there are $d$ factors of pole
+orders at most $\ell$. Use the series
+$j=E_4^3/(q\prod_{m\ge1}(1-q^m)^{24})$ with
+$E_4=1+240\sum_{m\ge1}(\sum_{b\mid m}b^3)q^m$.
+The truncations, polynomial products, prime cyclotomic reductions
+and triangular solution have polynomial bit lengths by coefficient
+sums and determinant bounds.
+
+All sections over $\QQ$ belong to the candidate space
+\begin{equation}\label{eq:candidate}
+          \frac{\sum_{j<d} B_j(X)Y^j}{D(X)},\qquad
+          \deg B_j\le m+3d^2\ell .
+\end{equation}
+Indeed the trace of $fY^j$ to $\QQ(X)$ is regular at finite places
+with pole order at infinity at most $m+j\ell$, normalizing the
+pole of $X$ to one. The trace matrix of $Y^i,Y^j$ has entries of
+degrees at most $2d\ell$ and determinant $D$. Apply its adjugate
+to the trace vector. The polynomial $D$ does not vanish identically
+modulo any $p\in S$: the reduced relation is minimal by the two-place
+argument and the map is separable since a pole has order one.
+At the generic point of such a fibre the order of \eqref{eq:candidate}
+is the minimum coefficient valuation of the $B_j$. Divide out that
+valuation and use independence of the powers of $Y$ over $\FF_p(X)$.
+After the characteristic-zero pole conditions, the $D_S$-module sought
+is the intersection with integral coefficient vectors, by the
+codimension-one criterion for regularity on a normal scheme applied
+to the line bundle.
+
+\paragraph{A rational trace calculation.}
+First impose regularity at finite places, then the pole bound at
+infinity. Test $f$ at finite places and $X^{-m}f$ at infinity; use
+the same scaling on all test vectors. Denote scaled vectors again by
+$f$. Possible positive pole orders in the base normalization have
+denominators at most $d$ and are bounded, for instance, by
+$\deg D+m+3d^2\ell+d\ell+1$. Visit the positive fractions in this
+range in descending order. Suppose all vectors in the current space
+have pole orders at most $s$. Let $g(t)=\sum_{j=0}^{l-1} t^j e_j$
+in a basis of its $l$ dimensions. For $0\le k<d$ and integers
+$0\le t\le d^2 l$ impose the linear tests
+\[
+      \operatorname{Tr}(f\,g(t)^k)
+           \text{ has pole order strictly less than }(k+1)s.
+\]
+The zero space requires no tests. At finite places it suffices to
+test all roots of $D$ simultaneously. With a fixed power of $D$ as
+denominator, compute the required numerator divisibilities from its
+square-free decomposition by gcd. At infinity use degree tests after
+clearing a fixed denominator.
+
+Fix a place over algebraically closed constants and take the $d$
+conjugate expansions in a common fractional power variable.
+The coefficients at order $-s$ are linear functionals on the space.
+If $f$ loses this leading term everywhere, it passes. Conversely
+some tested $t$ separates the values of all distinct functionals on
+$g(t)$, since each pair excludes at most $l-1$ choices. The vanishing
+leading trace coefficients for $0\le k<d$ give the Vandermonde system
+on those distinct values. Its unknowns are the leading values on
+$f$ times their multiplicities, nonzero integers in characteristic
+zero. All unknowns vanish. When $(k+1)s$ is nonintegral, the
+corresponding leading trace coefficient is automatically zero and
+gives the same equation. This proves the descending step even after
+extension of constants. At termination the required orders hold.
+
+\paragraph{Why intermediate heights stay small.}
+Put each surviving space in reduced echelon form in the original
+candidate coordinates. Over algebraic numbers it is also described by
+vanishing of the forbidden Laurent coefficients just identified.
+At a finite root $\alpha$ of $D$ a branch of ramification index
+$e\le d$ has a parameter $z$ with $X=\alpha+z^e$, by taking a root
+of a unit in characteristic zero. At infinity use $X=z^{-e}$.
+Use $Y$ at finite places and $X^{-\ell}Y$ at infinity. These are
+power series satisfying separable polynomial equations of polynomial
+bidegree and polynomial absolute logarithmic height, by substitution
+into $P_*$ and clearing powers of $z$. The height of $\alpha$ is
+polynomial by the coefficient bound for $D$.
+The global Eisenstein theorem of Bilu and Borichev
+\cite[Theorem 6.1]{BBheight} gives polynomial height for each of the
+first polynomially many coefficients. For bidegrees $(m',n')$ and
+projective height $h_0$ their bound at index $k$ is
+\[
+ h_0+\log3+
+ k\big((3n'-1)h_0+3n'\log(m'n')+7n'\big)
+\]
+when both degrees are positive. Constant equations need just the
+ordinary algebraic root bound.
+
+Only polynomially many coefficients are used since the pole orders,
+exponents in \eqref{eq:candidate}, and orders of substituted
+denominators are polynomially bounded. Products, and reciprocals
+after removing leading powers, retain polynomial height. Each needed
+coefficient is a polynomial of polynomial degree in the preceding
+coefficients and inverse leading coefficient, with coefficient sum
+at most exponential in a polynomial by the finite geometric expansion.
+The affine logarithmic height of a list is at most the sum of
+individual heights. An integer polynomial of degree $b$ and absolute
+coefficient sum $M$ has value of height at most $b$ times the list
+height plus $\log\max(1,M)$ by the placewise triangle inequalities.
+The same estimates apply to minors and their ratios. There are
+polynomially many branch equations. The unique echelon coordinates,
+rational by the trace algorithm, therefore have polynomial bit length.
+No joint number field is constructed. Within one trace step powers
+up to $d$, monic reductions and linear systems have polynomial degrees
+and bit lengths by common denominators and determinant estimates.
+The total number of rational steps is polynomial.
+
+\paragraph{Integral bases and evaluation matrices.}
+Clear the rational basis denominators. If the columns are dependent
+modulo $p\in S$, replace a column by a dependence divided by $p$,
+taking its coefficient one and the others in $0,\ldots,p-1$.
+The entries remain integers. Any fixed nonzero full column minor
+drops by a factor $p$ in absolute value and entries grow by a factor
+at most the number of columns. Thus polynomially many steps of
+polynomial bit size give full column rank modulo every $p$.
+By local minors this generates the integral intersection.
+
+Compute jets at the width-one cusp using the first expansion and
+triangular substitution $u=1/j(q)=q+\cdots$. Only polynomial precision
+is needed to divide the Laurent series. These calculations have
+polynomial bit size by series inversion and triangular solution.
+Use either identification
+\[
+             A=L_{14}/H L_4=L_{28}/H L_{18},
+\]
+from restriction and the same $H^1$ vanishings, where $H$ means $H(X)$.
+Choose basis complements modulo each $p$, then use CRT to obtain
+integral complements. The completed matrices have determinant a
+unit in $D_S$. Multiply representatives of $L_{14}$ in $L_{28}$,
+reducing by the monic relation and solving in the section bases.
+The inclusion identifies the quotient bases by an invertible matrix.
+Every needed splitting of a full-rank reduction is obtainable by
+the same complement construction or by combining maximal minors.
+
+For each $p$ simply try all monic quadratics over $\FF_p$, test the
+algebra for its fifth power by the quotient construction modulo $p$,
+and accept one with local dimensions at most 240. The geometric
+argument guarantees success. To choose the final lift, exclude repeated
+roots and roots of $D$ by gcd tests. At most $9+\deg D$ distinct
+constant terms are excluded. This also ensures generic separability.
+All searches, matrix sizes and integer bit bounds are polynomial.
+Clearing denominators and the final Bézout combination preserve
+the bound. This proves Theorem~\ref{th:gen}.
+\qed

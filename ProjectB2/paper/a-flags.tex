@@ -1,0 +1,100 @@
+\section{Three interpolation bases}\label{sec:flags}
+
+The construction starts with three different ways to order the same
+grid. At every grid point it controls the \emph{sum} of the largest
+degrees visible in the three bases. The initial polynomials are independent
+of the deformation parameter.
+
+\subsection{Interpolation with ordered rows}
+
+On an axis of length $b$ take $b$ distinct nodes. A cost on this axis
+is a permutation of $0,\ldots,b-1$ written at the nodes. In a pair of
+axes of lengths $b,c$, order the first coordinate arbitrarily and assign
+to each of its rows its own ordering of the second coordinate. The cost
+of a point is its row index plus its index in that row, starting at zero.
+Either axis can be primary. Call these the allowed orders.
+
+\begin{lemma}\label{lem:flags}
+For every allowed order with cost $\ell$, the points of cost at most $k$
+are unisolvent for polynomials of total degree at most $k$ having individual
+degrees below the respective axis lengths. Consequently each monomial $y^a$
+has a representative
+\[
+          q_a(y)=y^a+\text{terms of strictly smaller total degree},
+      \qquad q_a(y)=0\quad\text{if }\ell(y)<|a|.
+\]
+The same conclusion about representatives holds for a disjoint union
+of blocks by multiplying their representatives and adding their costs.
+\end{lemma}
+
+\begin{proof}
+The number of allowed monomials equals the number of prescribed values.
+In one variable use ordinary interpolation. In a pair suppose the values
+vanish. After the first $i$ rows vanish identically, divide by the $i$
+corresponding monic factors in the primary variable. The restriction to
+row $i$ has degree at most $\min(c-1,k-i)$, and has
+$\min(c,k-i+1)$ distinct roots if $i\le k$. It vanishes identically.
+Once all rows are exhausted, or more than $k$ factors have been removed,
+the polynomial must be zero. Subtract from $y^a$ the interpolant on
+points of cost below $|a|$. In a product of blocks an excessive sum of
+degrees is excessive on some block.
+\end{proof}
+
+\subsection{Balancing the three costs}
+
+We need three allowed orders whose pointwise sum is as constant as possible.
+The node indices below are ordinary integers, even in positive characteristic.
+
+\begin{lemma}\label{lem:balance}
+For axes of lengths $b_i$, put $D'=\sum_i(b_i-1)$.
+There are three product orders with costs $\ell_h$, $1\le h\le3$,
+whose sum at every point is
+$\lfloor3D'/2\rfloor$ or $\lceil3D'/2\rceil$.
+If these numbers differ, each is taken at half the points. In that case
+only one unpaired axis determines which sum occurs.
+\end{lemma}
+
+\begin{proof}
+For an odd length $b=2c+1$, label the nodes $j=0,\ldots,2c$.
+Use the three costs
+\[
+             j,\qquad k=(j+c)\bmod b,\qquad 3c-j-k .
+\]
+The third sequence runs first through the even and then through the odd
+indices, decreasing within each group. Their sum is constant.
+
+Pair the even lengths. For a pair $2c,2e$ write node indices as
+$r+\beta c,s+\gamma e$, where $0\le r<c$, $0\le s<e$ and
+$\beta,\gamma\in\{0,1\}$. Put $\eta=(\beta+\gamma)\bmod 2$.
+Each row of the following table is one order, with cost the sum of its entries.
+\[
+\begin{array}{c|cc}
+ &\text{first axis}&\text{second axis}\\ \hline
+ 1&r+\beta c&s+\gamma e\\
+ 2&r+(1-\beta)c&2e-2-2s+1-\eta\\
+ 3&2c-2-2r+\eta&s+(1-\gamma)e
+\end{array}
+\]
+In order 2 the first axis is primary, in order 3 the second is primary.
+Within a primary row the other cost runs through its full range once.
+All six entries sum to $3(c+e-1)$. For equal lengths $b$ one can
+also use the shorter rule
+\begin{equation}\label{eq:pair}
+  i+j,\qquad b-1-i+k,\qquad b-1-j+(b-1-k),
+                 \quad k=(i+j)\bmod b .
+\end{equation}
+For a last unpaired even axis use
+$r+\beta c,\ r+(1-\beta)c,\ 2c-2-2r+\beta$.
+The two sums are $3c-2$ and $3c-1$, equally frequent.
+\end{proof}
+
+For example, on a square of four points choose three distinct vertices
+$u,v,w$. Use an order of costs zero at $u$, two at $v$, and one at the
+other two points. The corresponding polynomials can be taken to be
+\[
+ 1,\qquad X-u_1,\qquad Y-u_2,\qquad
+          (X-\bar v_1)(Y-\bar v_2),
+\]
+where the bar exchanges the two nodes on the axis. Rotate $(u,v,w)$
+on the other two sides. The sum of the three costs is three at each point.
+This is the version used in the four-copy certificate.

@@ -1,0 +1,154 @@
+\section{Linear work per inserted coordinate}\label{s:network}
+
+A scalar code whose entries are arbitrary dense polynomials would be
+expensive. Instead we evaluate a short network on polynomial data.
+We give the graph construction and the path argument to make the
+finite constants and the uniformity explicit.
+
+\begin{lemma}\label{lem:graph}
+For every $H\ge1$ there is a directed acyclic network with $H$ sources
+and $H$ sinks, at most $c_0H$ edges and $O(H)$ vertices. Any equally
+large sets of sources and sinks can be joined, in some order, by
+vertex-disjoint paths. Give edge $i$ the weight $T^{2^i}$, numbering
+from zero. Let $A(T)$ be its transfer matrix over $\ZZ[T]$. Every
+square minor has first nonzero coefficient $\pm1$ and degree at most
+$D=2^{\#\text{edges}}-1$. The graph, any such minor and its matrix
+of cofactors can be computed in $2^{c_1H}$ bit operations for absolute,
+effective constants $c_0,c_1$.
+\end{lemma}
+\begin{proof}
+Round up to a power of two $v<2H$ and ignore excess terminals.
+For $v<16$ connect every pair directly. Otherwise use three sparse
+bipartite graphs. In the first give each source 1024 independent
+uniform sinks, with replacement. The expected number of pairs of
+$v/16$-sets with no edge is at most
+$4^v(1-1/16)^{1024v/16}\le4^v\exp(-4v)<1$.
+In the second give each source eight independent choices among $v/2$
+fresh ports. The expected number of sets of size $k\le v/16$, $k\ge1$,
+together with $k$ ports containing all their neighbors, summed over
+$k$, is at most
+\[
+ \sum_{k=1}^{v/16}\binom{v}{k}\binom{v/2}{k}(2k/v)^{8k}
+ \le \sum_{k=1}^{v/16}\big(128\,\mathrm e^2(k/v)^6\big)^k<1.
+\]
+The third graph is a reversed copy using different ports at the sinks.
+Fix each choice deterministically at a value minimizing the conditional
+expectation for its graph. Enumerate the at most $4^v$ set pairs.
+The terms are zero for violated constraints and otherwise powers of
+the remaining allowed fraction. A common denominator uses $O(v\log v)$
+bits. This takes $2^{O(v)}$ bit operations and leaves no bad event.
+
+Between the two sets of ports use a network of size $v/2$ recursively.
+Given terminal subsets take a maximal direct matching. The two unmatched
+sets have equal size below $v/16$. Each can be matched to ports by
+the neighbor condition (for completeness, a maximum matching leaving
+an unmatched left vertex gives, by alternating paths from it, a set
+with fewer neighbors unless there is an augmenting path). The inner
+network connects the matched ports. Sizes sum geometrically.
+
+Each matrix entry is the sum of path weights. Expand a minor by
+permutations and then paths. At the topologically first intersection,
+swap the two tails with smallest source labels through that vertex.
+This weight-preserving rule is an involution reversing sign. The
+survivors are disjoint path families. At least one exists. Their edge
+sets determine the paths, and distinct edge sets have distinct binary
+weight sums. Hence every surviving coefficient is $\pm1$ and its
+degree is at most $D$. This also covers the empty minor.
+
+Propagate basis vectors to compute the entries. To compute a minor,
+use a table indexed by subsets of its columns, taking as many initial
+rows as selected columns and expanding by the last row. Repeat on
+each cofactor. There are at most $2^H$ states per table, with products
+of degree at most $2D$ before summation. Schoolbook arithmetic suffices.
+For instance edge count $c_0=5000$ follows from the two geometric
+sums and rounding. The above enumerations use
+$\mathrm{poly}(H)4^{2H}2^H(1+D)^2$ times a polynomial in $H$
+bit operations, since path and minor coefficients after summation
+are $0,\pm1$ and intermediate sums use $O(H+\log(2+H))$ bits.
+Thus one can take $c_1=20000$ up to an absolute prefactor.
+\end{proof}
+
+\begin{theorem}[One distant level]\label{th:far}
+For $B=|2j-n|\ge B_0$, $D_j Z$ has a deterministic integer linear
+program of cost $O(Nn/B)$, including control and setup.
+\end{theorem}
+\begin{proof}
+Assume the high orientation as before. Fix a sufficiently large
+integer $C$, e.g.\ $C=2^{20}$ with the above constants.
+Partition the $n$ bits into $C$ intervals of lengths differing by at
+most one. At least one interval has excess at least $B/C$. Assign
+a target to the first such interval. We run the following algorithm
+separately on the original input for each interval. Let its length be
+$h$, and put
+\[
+ r=\left\lceil\frac{h+B/C}{2}\right\rceil,\qquad
+ a=\lfloor B/(4C)\rfloor,\quad H=h+a,\quad M=2^{\lfloor n/4\rfloor}.
+\]
+Ignore $r>h$. For bounded small lengths use bit passes whenever
+$a<B/(8C)$, $H>2n/C$, $h<n/(2C)$ or $aD\ge M$ with $D$ from the
+network of size $H$. All fail conditions disappear for large $n$ by
+the choice of $C$ and $B_0$. The fixed number of intervals is large
+but independent of the input size. For $h\le l\le H$,
+\[
+ 2r-l\ge3B/(4C),\qquad
+ 2^{-l}\#\{X:|X|\ge r\}\le\exp(-c_2 B^2/n)
+\]
+for some fixed $c_2>0$. All $X$ in such a count have length $l$.
+
+Pack $\lfloor n/4\rfloor$ external bits as the $M$ coefficients of a
+polynomial in the same central variable $T$. Initially we have
+$g_0=2^{n-h}/M$ tables on $h$ active bits. Apply Lemma~\ref{lem:insert}
+$a$ times, always using the first $L=l+1$ columns and first $L-r$
+rows of the single network. Send zero on unused inputs. Give the last
+group zero padding. Every forward path adds at most $D$ degrees
+in a layer, including internal vertices. Thus arrays of length $2M$
+suffice. Each shift is just a change of offset. For one group and
+one new address the cost is $O(MH)=O(ML)$ in operations and control,
+including inserting bits, clearing buffers and traversing all edges.
+
+At the end perform the full $H$-bit transform coefficientwise. Decode
+from last to first, using only high addresses. At one such address
+take the specified square subsystem in \eqref{eq:insert}, if nonempty.
+Multiply the right side by the adjugate, keeping length $4M$.
+Its determinant is $\pm T^b u(T)$ with $u(0)=1$. Remove the sign,
+discard $b$ low coefficients and multiply by the inverse of $u$
+modulo $T^{2M}$. This is exact since the system was obtained from the
+old entries, multiplication by $T^b$ is injective on polynomial lists
+and $u$ is a formal unit. The inverse iteration in Appendix~\ref{s:int}
+uses no ring divisions. All claims can first be checked on formal
+integer inputs. Unpack and transform the remaining coordinates only
+on recovered high rows. This gives every assigned target.
+
+To count work put $l_i=h+i$, $V_i=M2^{l_i}g_i$, so $V_0=N$.
+With the same rounding of $g_i$ as in \eqref{eq:volume} we get
+\[
+ V_{i+1}\le(1-c_3 B/n)V_i+M(l_i+1)2^{l_i+1},
+ \qquad \sum_{i<a} M(l_i+1)2^{l_i+1}\le 2Mn2^H=:E'.
+\]
+Here $c_3>0$ is absolute since $(2r-L)/L\ge3B/(8n)$.
+The term $E'$ is exponentially smaller than $N$. Hence
+$\sum_i V_i=O(Nn/B)$ and
+$V_a\le N\exp(-c_4 B^2/n)+E'$ with fixed $c_4>0$.
+This covers the forward work including padding and $O(nV_a)=O(N)$
+at the last transform.
+
+For each high address even a new cofactor table costs at most
+$O(2^{n/8})=O(M)$ bit operations. Per group the decoder uses
+$M\,\mathrm{poly}(n)$ work. Indeed the two-radix recursion of
+Lemma~\ref{lem:poly} on lengths $O(M)$ needs only
+$\mathrm{poly}(\log(2M))$ bit setup for lengths, digit rules and
+scale integers. Along either radix there is just one distinct smaller
+length per depth. Twiddle powers are cyclic shifts and folds, and
+only the two final scales need a Bézout calculation. The same bound
+applies to the doubling lengths for unit inversion. Degree arrays
+and inverse coefficients are computed in the ring. There is no
+$\mathrm{poly}(M)$ setup charge in this application. The high-address
+factor $\exp(-c_2 B^2/n)$ absorbs every such polynomial in $n$.
+It pays also for the external transform. Weight tables by prefixes
+and selection of the first successful interval take $O(N)$ additional
+control. All shifts, addresses and stage volumes fit the stated words.
+\end{proof}
+
+Summing the bound of Theorem~\ref{th:far} gives
+$O(Nn\sum_{k=1}^n1/k)=O(Nn\log(2+n))$. This proves the linear part
+of Theorem~\ref{th:main}. No value-dependent sparsity assumption is used.

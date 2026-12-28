@@ -1,0 +1,206 @@
+\section{Subset convolution and collision-free groups}\label{sec:conv}
+
+\subsection{One separated factor}
+For $N=2^n$, pair the output of subset convolution with a third input
+indexed by complements. The trilinear tensor is
+\[
+ T_n(f,g,b)=\sum_{A\sqcup B\sqcup C=[n]}f(A)g(B)b(C),\qquad
+ W=e_{100}+e_{010}+e_{001}.
+\]
+It is obtained from $n$ copies of $W$ by collecting the three families
+of corresponding legs. Undoing only the last collection restricts a
+decomposition of $T_n$ to the form
+\begin{equation}\label{eq:one}
+ T_n=\sum_{\ell=1}^R A_\ell\otimes B_\ell\otimes
+             \bigotimes_{i=1}^n C_{\ell i},\qquad A_\ell,B_\ell\in K^N .
+\end{equation}
+
+\begin{corollary}\label{cor:one}
+Every decomposition \eqref{eq:one} over a field has length at least
+$N+nN/2$, with equality attainable over any algebraically closed field.
+The same lower bound holds for identities of coefficient tensors over
+nonzero commutative unital rings.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} with $k_i=e_i=1$, extending scalars for the
+lower bound. An identity over a nonzero commutative unital ring can be
+reduced modulo a maximal ideal. The reduced decomposition has at most
+the original length, even if some terms disappear.
+\end{proof}
+
+The same statement holds with any one \emph{fixed} family separated.
+An output complement swaps the two basis vectors in each bit and
+preserves the restriction. The accompanying Lean development proves the
+field lower bound directly, from the coefficient identity.
+There is no assumed normalization of the gate factors.
+For truncated box multiplication with third coordinate vectors of lengths
+$b_i=k_i+1$, consider the tensor
+$\prod_i[a_i+b_i'+c_i=k_i]$ on three copies of
+$\prod_i\{0,\ldots,k_i\}$. If just the third copy is separated over
+coordinates, the exact length over an algebraically closed field is
+\[
+              V+\sum_i k_iV/(k_i+1),\qquad V=\prod_i(k_i+1).
+\]
+Indeed take the weight-$k_i$ tensor on $3k_i$ legs and merge the last
+$k_i$ legs within each group. The restriction to one word per weight is
+reversible by duplicating entries. The block capacity in
+Proposition~\ref{prop:lower} is exactly $k_i$ here.
+
+\subsection{Limited directions and varying blocks}
+The first estimate also applies to decompositions with an arbitrary
+matrix on the other two sides, charging its rank by splitting it into
+rank-one matrices. A direction means a nonzero vector up to scalar.
+
+\begin{proposition}\label{prop:directions}
+Let $t_i$ count the distinct directions of $C_{\ell i}$ other than
+$(1,0)$, after deleting zero terms. Then
+\[
+ R\ge N\prod_i(1+1/(2t_i)).
+\]
+Over $\FF_q$ this gives $R\ge (2+1/q)^n$.
+\end{proposition}
+\begin{proof}
+Each $t_i$ is positive by the two-dimensional local support.
+At bit $i$ choose uniformly among the indicated $t_i$ directions and
+$(1,0)$, independently. Contract with a nonzero vector $z_i$ annihilating
+the chosen direction. A given term survives with probability
+$\prod_i t_i/(t_i+1)$. The local target matrix is
+$\left(\begin{smallmatrix}z_{i1}&z_{i0}\\ z_{i0}&0\end{smallmatrix}\right)$,
+of rank one for the distinguished direction and two otherwise.
+Its tensor product has expected rank $\prod_i(2t_i+1)/(t_i+1)$.
+The rank after contraction is at most the number of surviving terms.
+Finally $t_i\le q$ over $\FF_q$.
+\end{proof}
+
+This implies $\sum_i t_i=\Omega(n^2/\log(2+n))$ for $R/N$ polynomial in
+$n$, by taking logarithms and applying Cauchy--Schwarz.
+One can also relax separation differently in different terms.
+
+\begin{proposition}\label{prop:blocks}
+Let the last factor of term $g$ be a product over a partition
+$\mathcal P_g$ of the bits, with arbitrary vectors within each block.
+For every $J\subseteq[n]$,
+\[
+ N(1+|J|/2)\ \le\ R+
+ \sum_g\sum_{B\in\mathcal P_g}|B\cap J|(|B\cap J|-1).
+\]
+Thus a fixed partition with $b$ blocks gives $R\ge N(1+b/2)$.
+If all blocks have size at most $s\ge2$ and $n\ge1$,
+$R\ge N(1/2+\tfrac14\sqrt{n/(s-1)})$ even for varying partitions.
+\end{proposition}
+\begin{proof}
+Test bit $i$ by $(1,t_i)$ with independent parameters, and let $h_g$
+be the nonzero multiaffine polynomial obtained on the last factor.
+Put $D_{gi}=\partial_i h_g/h_g$. In basic arrays with columns
+$A_g,B_g$ append for each $i\in J$ the rows
+$D_{gi}A_g(x)-A_g(x\cup\{i\})$ for $i\notin x$ and their $B_g$
+counterparts. Pair with weights $h_g$. The basic block is the tensor
+product of $\left(\begin{smallmatrix}t_i&1\\1&0\end{smallmatrix}\right)$.
+Its cross blocks with extra rows vanish by differentiation.
+In extra diagonal block $i$ all correction terms vanish, and the remaining
+weight is $(\partial_i h_g)^2/h_g$. Its coefficient of $t_i^{-1}$ at
+infinity is $\partial_i h_g$, including when this derivative is zero.
+Thus the leading matrix is the invertible product over the other bits.
+
+For distinct $i,j$ the only discrepancy from a zero block is the
+replacement of $\partial_{ij}h_g$ by
+$\partial_i h_g\,\partial_j h_g/h_g$. Their difference vanishes for
+different blocks of $\mathcal P_g$. Each remaining ordered pair contributes
+at most one rank per term to the discrepancy matrix, since it multiplies
+a restricted column times a restricted row. Removing the discrepancies
+leaves the full-rank block diagonal matrix. Rank subadditivity proves the
+claim. For a fixed partition take one bit per block. For varying partitions
+include each bit independently with probability
+$p=1/\sqrt{n(s-1)}$. Taking expectations gives
+$N(1+np/2)\le R(1+p^2n(s-1))$.
+\end{proof}
+
+\subsection{The smallest groups}
+Let $b_i=k_i+1$, $k_i\ge1$, $e_i\ge0$, $V=\prod_i b_i$. For this
+subsection put $L_0=V+\sum_i e_i V/b_i$. A labelled finite abelian
+group with weights $w_i$ is admissible if
+\begin{equation}\label{eq:admissible}
+ \sum_i z_i w_i=0,\qquad -(b_i-1)\le z_i\le b_i-1+e_i
+ \quad\Longrightarrow\quad z=0 .
+\end{equation}
+This tests equality to the weight vector $(k_i)$ with group totals
+ranging from zero to $2k_i+e_i$.
+
+\begin{theorem}\label{thm:group}
+Every admissible group has at least $L_0$ elements. The presentation
+\begin{equation}\label{eq:lattice}
+                 b_iw_i=\theta,\qquad \theta+\sum_i e_iw_i=0
+\end{equation}
+attains this number. When all $e_i>0$, every minimum example is isomorphic
+to \eqref{eq:lattice} as a labelled group.
+\end{theorem}
+\begin{proof}
+Eliminating $\theta$ gives the lattice of~\cite[Section 8]{ZN}, with
+column matrix $\diag(b_i)+\bb e\mathbf1^\tr$. Its determinant is $L_0$,
+by the determinant formula for a rank-one update. A relation has
+$z_i=m_i b_i+t e_i$ and $t=\sum_i m_i$, with integer coefficients.
+Under \eqref{eq:admissible}, $t>0$ would imply $m_i\le0$ for every $i$,
+and $t<0$ would imply $m_i\ge0$. At $t=0$ all $m_i\ge0$ and their sum
+vanishes. Thus the presented group works.
+
+Let $B_0=\prod_i\{0,\ldots,b_i-1\}$ in the integer lattice.
+Translate it along any increasing unit-step path from zero to $\bb e$.
+A step in direction $i$ adds a new face of $V/b_i$ points at a height
+never reached before. The union therefore has $L_0$ points. The difference
+of a point from a later box and one from an earlier box satisfies the
+bounds in \eqref{eq:admissible}. Thus the whole union injects into
+every admissible group.
+
+Now assume equality and all $e_i>0$. The image of any coordinate
+subbox, with all other coordinates fixed at zero, has trivial translation
+stabilizer. A stabilizing element has a representation $c=\sum a_iw_i$
+in the subbox. If $a_i>0$, translate $(b_i-a_i)w_i$ by $c$ and express
+the result in the same subbox. Subtraction gives a forbidden relation
+with $i$th coordinate in $[1,b_i]$, a contradiction.
+
+Compare two paths which take their first two steps in opposite orders
+$i,j$ and $j,i$ and then coincide. The two unions differ only on the faces
+with respective $(i,j)$-coordinates $(b_i,0)$ and $(0,b_j)$, all remaining
+coordinates ranging over the initial subbox. Both unions biject onto the
+whole group, so the two faces have identical images. Triviality of the
+subbox stabilizer gives $b_iw_i=b_jw_j=:\theta$. For a single coordinate
+use $\theta=b_1w_1$ directly.
+
+Along a full path, each added face is the removed face translated by
+$\theta$. The removed faces together with the final box partition the
+group, and the added faces together with the initial box do likewise.
+Writing $E=\sum e_iw_i$, we obtain $B_0=B_0+E+\theta$ in the group.
+Thus $E+\theta=0$. The weights generate the group since a path union
+fills it. The presentation now maps onto a group of the same size.
+\end{proof}
+
+For subset convolution take $b_i=2$, $e_i=1$ and write
+$p(A)=\sum_{i\in A}w_i$. Then $p(A)+p(B)=p(S)$ exactly when
+$A\sqcup B=S$. In particular the addresses are distinct.
+Zero-fill the two arrays at these addresses and take a group convolution,
+reading the result at $p(S)$. This identity uses addition and ordered
+multiplication in any associative ring. When $n\ge2$ the group is
+$\mathbb Z/(2(n+2))\times(\mathbb Z/2)^{n-2}$: set $z=w_1$ and
+$u_i=w_i-z$ for $i>1$, so $2u_i=0$ and $(n+2)z=-\sum_{i>1}u_i$,
+then eliminate one $u_i$. For $n=1$ it is cyclic of order three.
+
+Even allowing a nonabelian target and three maps with
+$\phi(A)\psi(B)=\chi(S)$ exactly for disjoint union cannot reduce
+the minimum. Evaluation with an empty input normalizes them to
+$p(A)=\phi(\varnothing)^{-1}\chi(A)\psi(\varnothing)^{-1}$ and
+$p(A)p(B)=p(S)$ with the same equivalence. Singleton images commute
+and generate all normalized images. Every difference vector in
+$\{-1,0,1,2\}^n$ is representable as
+$\mathbf1_A+\mathbf1_B-\mathbf1_S$. Thus \eqref{eq:admissible} holds
+in the generated subgroup. Its minimum and the equality classification
+follow.
+
+This discussion counts group elements or pure terms. Evaluating a group
+convolution, generating scalar constants and converting between bases have
+their own arithmetic costs. In particular the explicit group size does
+not give a ring-operation bound of that same order. Over a field containing
+the necessary roots of unity with invertible group order, character
+expansion does give the corresponding number of pure terms, as in
+\cite{ZN}. The coupled construction avoids this characteristic restriction
+over algebraically closed fields. Neither argument supplies an algorithm
+of the same length over an arbitrary finite ring.

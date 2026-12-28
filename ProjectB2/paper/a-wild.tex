@@ -1,0 +1,117 @@
+\section{A grid when the characteristic divides the side}\label{sec:wild}
+
+Assume $p\mid b$, $b>2$. Write $B=b-1$, $d=\floor{n/2}+1$,
+$P=(N-1)/B$ and $\Gamma=\{0\}\cup\mu_B$. We need no addition law on
+$\Gamma$. In the free box algebra with $x_i^b=t x_i$, let $z^B=t$.
+At $t\ne0$ the grid is $z\Gamma^n$, and the top coefficient is
+\[
+               (-t)^{-n}\sum_{x\in z\Gamma^n}\operatorname{ev}_x .
+\]
+This follows from the leading Lagrange coefficients since the derivative
+of $x^b-tx$ is $-t$. We construct polynomial representatives reducing to
+the standard basis at zero. Their weighted degrees use weight one on $x$
+and $B$ on $t$. Along a line $(x,t)=(zy,z^B)$ this becomes ordinary
+degree in $z$.
+
+\subsection{Orders respecting the scalar orbits}
+
+Distinguish the origin. Each other orbit has $B$ points and a unique
+representative $y$ whose first nonzero coordinate is one. There are $P$
+representatives. Construct three costs $c_h$ on the affine grid by a
+tree of interpolation orders. While the first $i-1$ coordinates are zero,
+put zero last at position $i$ in the first $u_i$ orders, first in the others,
+where
+\[
+       u_i=1+((n-i)\bmod 2).
+\]
+Order the nonzero entries arbitrarily. Once a nonzero entry $v$ is
+encountered, apply Lemma~\ref{lem:balance} to the remaining positions
+divided by $v$. Use the same three tail orders for each $v$ after
+this normalization. Sum the indices along the path, beginning at zero
+at each node. This is again an interpolation order. At a primary
+coordinate successively divide out the rows already found to vanish,
+as in Lemma~\ref{lem:flags}, and apply the induction hypothesis on each
+remaining row. In particular the cost multiset is the multiset of
+degrees of the box monomials, and values at cost at most $k$ determine
+all box polynomials of degree at most $k$.
+
+On a nonzero orbit each cost takes $B$ consecutive values. Let $L_h(y)$
+be the largest, and set $L_h(0)=c_h(0)$, a multiple of $B$.
+Write $C(y)=\sum_h L_h(y)$. For first nonzero position $i$,
+\[
+         C(y)=B\sum_{j<i} u_j+3B-u_i+\sigma,\quad
+ \sigma\in\{\floor{3(n-i)B/2},\ceil{3(n-i)B/2}\}.
+\]
+Define the number to be removed at $t=1$ by
+\[
+           m_y=(n+d+1)B-1-C(y),\qquad m_0=n+d-C(0)/B .
+\]
+The first formula is for the nonzero orbits only.
+For $u_i=1$ it gives zero. For $u_i=2$ it gives one plus a rounding
+of $B/2$, at most $B$ since $B\ge2$. At the origin $m_0=1$.
+
+\subsection{Prescribing all coefficients above the caps}
+
+\begin{lemma}\label{lem:weight}
+Fix $h$ and $r\ge B$. The weighted homogeneous polynomials of degree
+$r$ divisible by $t$, with box exponents in $x$, can prescribe
+independently the coefficients of $z^r$ at all nonzero orbit
+representatives with $L_h(y)<r$. Include the origin when $B\mid r$
+and $L_h(0)<r$. These prescriptions determine a unique polynomial.
+\end{lemma}
+\begin{proof}
+The coefficient at $y$ is the value there of a box polynomial with
+degrees $\le r-B$ congruent to $r$ modulo $B$. If the prescribed
+values are zero, this polynomial vanishes everywhere of cost at most
+$r-B$. Indeed the largest cost on any such nonzero orbit is at most
+$r-1$, and all the allowed monomials have the same character under
+scaling. At zero the other residue classes vanish automatically.
+Interpolation therefore proves injectivity. The number of conditions
+equals the number of monomials. A string of $B$ successive costs
+contains one cost congruent to $r$ and at most $r-B$ exactly when
+its maximum is $<r$. The origin contributes precisely when included
+above. Use the cost multiset to conclude.
+\end{proof}
+
+First correct each monomial of degree $r$ with a term as in
+Lemma~\ref{lem:weight} so its evaluation has degree at most $L_h(y)$
+on each line, including the origin. This sets its degree-$r$ value
+to zero wherever the cap is below $r$. For $r<B$ no correction is
+required, since each nonzero orbit has maximum cost at least $B-1$.
+At the origin a positive-degree monomial already vanishes.
+
+Modify only the first side further. For each nonzero orbit choose any
+$m_y$ distinct $B$th roots of unity. For each input monomial, process
+the weights in increasing order. Once all coefficients through $L_1(y)$
+are fixed, prescribe the next $m_y$ coefficients so that evaluation at
+the chosen roots vanishes. The matrix is Vandermonde with invertible
+row scalings. Prescribe all subsequent coefficients to be zero. At
+the origin only multiples of $B$ occur. Use the coefficient of weight
+$L_1(0)+B$ to cancel the value at one, then prescribe zeros.
+
+At each weight $r$ the prescriptions are all above the relevant caps,
+so the lemma implements them simultaneously by a correction divisible
+by $t$. Equivalently, solve for the desired values minus the current
+coefficients. An effect on another line at or below its cap is
+incorporated when that line reaches its cap. This triangular procedure
+ends at the largest final cap or initial monomial degree, whichever
+is greater. All representatives still specialize to their original
+monomials at zero.
+
+After multiplication, summing over each orbit leaves only multiples
+of $B$. The nonzero lines have degree at most $(n+d+1)B-1$ and the
+origin at most $(n+d)B$. After division by $(-t)^n$ the degree in $t$
+is at most $d$, with no negative powers by construction in the free
+algebra. At one the indicated evaluations disappear. Summing the three
+costs in two ways gives
+\[
+ B\sum_{y\ne0} C(y)-3PB(B-1)/2+C(0)=3nBN/2,
+\]
+where $y\ne0$ ranges over orbit representatives. Thus
+\[
+       (d+1)N-m_0-\sum_{y\ne0}m_y
+                 =N(1+n/2)+P(B-1)/2=N(1+\beta).
+\]
+Use one and $d$ other distinct nonzero $B$th powers as parameters.
+This proves the upper bounds over any field with all $B$th roots of
+unity and enough such powers. For $b=2$ use Section~\ref{sec:split}.

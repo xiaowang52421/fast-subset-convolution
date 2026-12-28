@@ -1,0 +1,67 @@
+\section{沿均匀层传播并比较高度}\label{nz:layer}
+令 $\Aa_r$ 为次数 $r$ 的一层，$d_r=\dim\Aa_r=[z^r](1+\cdots+z^B)^n$，$\gamma_{r+1}=d_{r+1}/d_r$，其中 $d_{D+1}=0$。上阴影指有效地把一个指数增加一所得到的全部单项式。
+
+\begin{lem}\label{nz:shadow}
+可耦合相邻的两个均匀层，使恰好一位增加一。因此一层内比例 $\theta$ 的集合，其上阴影至少占下一层的比例 $\theta$。若 $W\subseteq\Aa_r$，则 $\dim\sum_j x_j W\ge\gamma_{r+1}\dim W$。
+\end{lem}
+\begin{proof}
+序列 $d_r$ 对数凹。带矩阵 $([0\le j-i\le B])_{i,j}$ 的所有二阶子式非负，可直接验证。由 Cauchy--Binet 其幂也有相同性质。取足够大的有限截断，第 $n$ 次幂的相邻子式给出对数凹性。
+
+对 $n$ 归纳，$n=1$ 显然。设前 $n-1$ 位的层大小为 $d'_r$。给定总次数 $r$ 和 $r+1$，最后一位为 $j$ 的概率分别正比于 $d'_{r-j},d'_{r+1-j}$。由对数凹性，第二个概率与第一个之比在公共支撑上递增，支撑端点均右移或保持。对任意分割线两侧的交叉乘积不等式求和，即知第二分布随机占优。又把第一分布右移一格，重叠处未归一化的权相同，第二分布只可能独占较小的端点，故被平移后的第一分布支配。用同一均匀分位数耦合，最后一位保持或增加一。条件于这两个值，对余下各位用归纳或同一取值即可。
+
+对子空间取字典序首项。消元说明首项数等于维数。若乘以 $x_i$ 后原首项仍然有效，它仍是首项，因为次序平移不变，无效的项只会消失。因此上阴影计数给出维数结论。
+\end{proof}
+
+用 $p_{i,r}$ 表示 $V_i$ 在第 $r$ 层的首项缺失比例，$b_{i,r}$ 表示 $W_i$ 在此层比 $V_i$ 多出的首项数。即使子空间不分次，由式~\eqref{nz:prop} 也有
+\[
+ p_{0,r}=0,\quad p_{i+1,r+1}\le p_{i,r}+b_{i+1,r+1}/d_{r+1},\qquad
+ \sum_r b_{i,r}\le s .
+\]
+迭代 $k$ 步，在目标层集 $J\subseteq[k,D]$ 上得到
+\begin{equation}\label{nz:loss}
+ \sum_{r\in J}d_r p_{k,r}\le
+        ks\max_{r\in J,\,0\le j\le k} d_r/d_{r-j}.
+\end{equation}
+
+\subsection{不用多项式松弛的层大小之比}
+令 $\mu=B/2$，用正比于 $\exp(\theta j)$ 的概率抽取单个数字 $0\le j\le B$。均值 $m(\theta)$ 的导数为方差，故均值从零到 $B$ 严格递增，$m(0)=\mu$，$m'(0)=\sigma^2$。在 $|i-n\mu|\le c_b n$ 的区间，取充分小的固定 $c_b>0$。选 $\theta$ 使 $n m(\theta)=i-C_b\sqrt n$，其中 $C_b$ 是充分大的固定常数。于是
+\begin{equation}\label{nz:tilt}
+ \ln(d_i/d_{i-1})\le-\theta
+ =\frac{n\mu-i+C_b\sqrt n}{n\sigma^2}
+       +O_b\left(\frac{(i-n\mu)^2}{n^2}+\frac1n\right).
+\end{equation}
+因为新分布总和的概率正比于 $d_j e^{\theta j}$，仍对数凹。若 $d_i e^\theta/d_{i-1}\ge1$，则在 $i$ 之前一直不减。总方差至多 $n B^2$，均值左右 $C_b\sqrt n/5$ 内质量大于 $2/3$。将此区间右移 $\lfloor C_b\sqrt n/2\rfloor$，对大 $n$ 不相交且仍在 $i$ 之前，质量不降，矛盾。等式由紧区间上逆均值函数的 Taylor 展开得到。
+
+对 $0<u<\mu$，求导知 $H_b(u)$ 的下确界在 $t=e^\theta$，$m(\theta)=u$ 时达到，且导数为 $-\log_b t>0$。由此或极限分布可知端点连续。对固定的这个 $u$，
+\[
+                     d_{\lceil un\rceil}=b^{nH_b(u)+o(n)} .
+\]
+上界用生成函数代入 $t$。下界把数字 $2,\ldots,B$ 的各概率乘 $n$ 后取整，再由总数和总次数解出零和一的出现次数。误差仅依赖 $b$，大 $n$ 时各数非负。对应的多项式组合数用积分比较得到的 $\ln(k!)=k\ln k-k+O(\log(2+k))$ 估算，指数即数字分布的熵 $H_b(u)$。由对数凹性和对称性，从 $\lceil un\rceil$ 到 $D-\lceil un\rceil$ 整个区间有相同的指数下界。
+
+\subsection{从局部深度到整体}
+从第三端 $G$ 中选 $m_0\ge N-|E|$ 个独立列。若零点上方每处都有 $\dim U(h)\ge N-\Delta$，则在局部原始列归一化下，这些列组成的每个非零满列子式的归一化阶至少为 $(m_0-\Delta)_+h$。把独立提升补成整基后，至多 $\Delta$ 行没有阶条件，展开子式即可。换回基的矩阵仍整。恢复原列的缩放后，须在这个估计上再加所选各列的最小坐标阶。在其他地方至少有这些最小阶的和。固定同一个非零满列子式，利用乘积公式及零点上方的分歧指数和为 $l$，得
+\[
+                         \sum_{j\in G}h(c_j)\ge(m_0-\Delta)_+h .
+\]
+其余两端同理。与式~\eqref{nz:global} 合并，若 $\Delta=o(N), h\to\infty$ 则 $\mathcal L\ge(1-o(1))h$。若只保留固定正比例的深方向也有 $\mathcal L=\Omega(h)$。只在局部论证中作有限扩张不会改变归一化 Smith 阶，因为可以用各阶子式的最小阶计算它们。
+
+\subsection{所有相对余量趋零的情形}
+取 $\rho=1/(2b)$，$l_0=k$，式~\eqref{nz:bad} 足以控制 $h=k\rho$。在 $n\mu$ 左右 $C\sqrt n$ 的目标区间，取 $C$ 足够大使区间外总维数至多 $N/16$。当 $k\le c_b n/2$ 时对式~\eqref{nz:tilt} 求和，式~\eqref{nz:loss} 中最大比值至多为 $\exp(O_b(k/\sqrt n+k^2/n))$。可取
+\[
+              \Delta=N/16+ks\exp(O_b(k/\sqrt n+k^2/n))+bks .
+\]
+置 $x=N/(s\sqrt n)$，取 $k=\lfloor c_0\sqrt{n\ln(1+x^2)}\rfloor$。充分小的 $c_0>0$ 使 $k$ 满足前述限制，且 $\Delta\le N/4$。具体地，$ks/N\le c_0\sqrt{\ln(1+x^2)}/x$。$x\le1$ 时指数因子有界，$x\ge1$ 时可取小常数使该因子至多为常数乘 $\sqrt x$。因 $N/s\to\infty$，$k$ 也趋于无穷，定理~\ref{nt:all} 第一式得证。
+
+\subsection{过渡区间}
+令 $0<\delta<1$ 固定，取
+\[
+ k=\floor{(1-\delta)\sqrt{2\sigma^2 n y}},\quad
+ \rho=(1-y^{-1/4})/b,\quad l_0=\ceil{k/(1-b\rho)} .
+\]
+分裂时取 $\rho=1$，$l_0=k$。在 $|r-n\mu|\le y^{1/4}\sqrt n$ 的目标区间中，最大比值的对数至多 $k^2/(2n\sigma^2)+o(y)$。式~\eqref{nz:tilt} 的余项累加至多
+$O_b(k(k+y^{1/4}\sqrt n)^2/n^2+k/n)=o(y)$，线性项的偏移只增加 $O_b(k(y^{1/4}+1)/\sqrt n)=o(y)$。由方差估计区间外维数为 $o(N)$。此时 $ks/N=O_b(\sqrt y\,e^{-y})$，$l_0s/N=O_b(y^{3/4}e^{-y})$，总损失为 $o(N)$。代回高度估计，先取极限再令 $\delta\downarrow0$，即得第二式。
+
+\subsection{固定指数和分裂退化阶}
+取 $H_b^{-1}(c)<u<\mu$ 和 $j_0=\lceil un\rceil$。从 $j_0$ 到 $D-j_0$ 每层大小至少为 $b^{(c+\epsilon')n}$，其中 $\epsilon'>0$ 固定。令 $k=\lfloor n\mu-n^{2/3}\rfloor-j_0$，目标为 $n\mu$ 左右 $n^{2/3}$ 内各层。逐层损失比例指数小，区间外维数为 $o(N)$。取 $\rho=(1-1/n)/b$，$l_0=nk$，分裂时改为 $\rho=1,l_0=k$。坏列只再损失 $o(N)$ 个方向。代回高度界再令 $u\downarrow H_b^{-1}(c)$ 得定理~\ref{nt:exp} 中一般及分裂两项。
+
+对退化阶用分裂论证，改从 $j_0$ 走至 $D-j_0$，令 $k=D-2j_0$。终点层维数仍远大于最后一次损失的 $bks$ 个方向，故存在一个在全部列上达到阶 $k$ 的原始整提升。原始多项式分解的第三端各列是其局部归一化列的整倍。把它与由另两端列阵收缩得到的整行矩阵相乘，所得恰为 $t^q M_w$，其中 $M_w(0)$ 可逆。用该提升左乘，最小阶恰为 $q$，故 $q\ge k$。取同样的极限即得退化阶断言。

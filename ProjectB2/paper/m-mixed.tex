@@ -1,0 +1,332 @@
+\section{Mixed tensor transforms and box products}\label{s:mixed}
+
+The insertion method is not confined to a single two by two matrix.
+This section also treats matrices whose entries are supplied with the
+input. Our comparison is with the field results of
+Zhao~\cite[Theorems 4.1 and 6.2]{Zhao}, the field changes of
+basis in~\cite[Lemma 6.1]{OAI} and the bounded boxes in~\cite{Prev}.
+All constants here may depend on a fixed $b\ge2$.
+
+\begin{theorem}\label{th:mixed}
+On a box of volume $V=\prod_{i=1}^n b_i$, $2\le b_i\le b$,
+let $P=\bigotimes_i P_i$. Supply invertible $b_i$ by $b_i$
+matrices and their inverses over the center of the input ring.
+Give each local output letter an integer score in $[0,b]$, possibly
+different on each axis. Write $\pi_j$ for projection to total score
+$j$, and $\mu$ for the mean score of a uniform address.
+The following deterministic bounds hold for both ring and control work.
+\begin{enumerate}
+\item Applying $P$ costs $V\sqrt n\,2^{O_b(\Lambda(n))}$.
+\item For $\Delta=|j-\mu|\ge n^{.502}$, applying $\pi_jP$
+costs $O_b(Vn/\Delta)$.
+\item Computing $\sum_j\pi_jP f_j$ for independent inputs costs
+$O_b(Vn\log(2+n))$. The same holds for all $P\pi_j f$ from one
+input, with scores on input letters.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We construct the dense transform before treating the two score ranges.
+
+\paragraph{Dense transforms with arbitrary central parameters.}
+First consider a tensor of elementary shears with parameters
+$a_1,\ldots,a_k$. When these are units, conjugate by local
+diagonals to give unit-parameter additions. Apply the resulting
+integer shear on each product of local pairs and singletons as
+in Section~\ref{s:count}. Diagonal products use prefix enumeration.
+For arbitrary parameters work over the free central extension
+\[
+  R[u]\big/\left(u\prod_{i=1}^k(u-a_i)-1\right).
+\]
+Here $u$ and $u-a_i$ have explicit inverses by the defining relation.
+Split every shear into parameters $u$ and $-(u-a_i)$.
+Pack $k+1$ independent tables as the coefficients of $u$.
+The result is the original tensor on \emph{each} table, since its
+entries descend to $R$. In particular there is no extraction loss.
+One extension operation costs $(k+1)\log^{O(1)}(2+k)$ ring and
+control operations by the elementary product and monic reduction.
+Preparation takes $\mathrm{poly}(n)$ work. The same calculation applies
+to a direct sum of disjoint pairs with the same parameter in a
+local axis. We next supply enough independent tables.
+
+A general invertible matrix need not admit the desired elimination
+in its original size. Split the axes into $O(\log(2+n))$ batches of
+at most $\lfloor n/(8l)\rfloor$ axes for
+$l=\ceil{\log_2(2n)}$. Take $n$ large, using direct evaluation for
+the bounded exceptions. In a batch of $k$ axes, the other axes
+supply at least $2^{n-k}$ independent copies. Partition these copies
+into arrays with $kl$ binary flags and $k+1$ coefficient slots, padding
+only the final array. This increases volume by at most a factor two.
+Assign $l$ private flags to each active axis. All slots contain
+data, including slots used by other axes.
+
+On axis $i$, at round $t=0,\ldots,l-1$ act only if its preceding
+$t$ flags were ones. On the two values of the next flag act by
+$\operatorname{diag}(A,A^{-1})$ with $A=P_i^{2^t}$.
+After $t$ rounds the all-ones prefix has accumulated $P_i^{1-2^t}$
+and every other prefix already has $P_i$. On the final exceptional
+prefix apply $P_i^{2^l}$ directly. Doing these corrections separately
+costs $O_b(Vk/2^l)$, apart from polynomial setup. The nonexceptional
+rounds use
+\[
+ \begin{pmatrix}I&A\\0&I\end{pmatrix}
+ \begin{pmatrix}I&0\\-A^{-1}&I\end{pmatrix}
+ \begin{pmatrix}I&A\\0&I\end{pmatrix}
+ \begin{pmatrix}0&-I\\I&0\end{pmatrix}
+       =\operatorname{diag}(A,A^{-1}).
+\]
+Split each block addition into $O_b(1)$ elementary shears.
+Synchronize equal slots across axes, inserting identities. Each
+axis and its flags give only disjoint local pairs or singletons in
+a slot. The signs and permutations are monomial layers.
+The preceding extension is used afresh for each shear slot, on
+the same $k+1$ copies. All flag patterns act on disjoint groups,
+and the flags are restored in the sense that no net mixing of copies
+remains. Powers are prepared by squaring. Exceptional slices are
+listed by filling their free indices. Precomputed local lists and
+the prefix and pair traversal of Section~\ref{s:count} give linear
+address work in the layer volumes before the polylogarithmic
+overheads. Mixed-radix reindexing of all axes, even when done by
+traversing a prefix tree, is linear in the volume. This proves
+part one since fixed powers of $\log(2+n)$ are absorbed in the
+displayed exponential.
+
+\paragraph{Distant rows.}
+Partition by local size and score list and subdivide the resulting
+classes into pieces of at most $\lceil n/C\rceil$ axes, where $C$
+is a sufficiently large constant depending only on $b$.
+Bound the number of pieces by a fixed $J$. For any target some
+piece has score deviation of magnitude at least $\Delta/J$.
+Write $h$ for its length and $d$ for its alphabet size. At least one
+letter $\lambda$ has count at most $h/d-\rho$, where
+$\rho=\Delta/(J b^2)$. Indeed the positive and negative count
+deviations have the same total absolute mass on each side, and
+the deviation of the score is at most $b$ times the positive mass.
+Run each piece and letter separately and use the first successful
+choice for each target. Skip negative count thresholds.
+
+For that piece compute all rows having count of $\lambda$ at most
+$r=\lfloor h/d-\rho\rfloor$. Set $a=\lfloor\rho/4\rfloor$.
+After $t$ insertions the length is $h+t$ and the required count
+is at most $r+t$. Append an identity axis. In a group of
+$L=h+t+1$ old tables, reserve coordinate $i$ of the new box
+for letter $\lambda$ in table $i$. For $i<L$ move the old
+$i$th coordinate to the appended position and apply its old local
+matrix there before encoding. Insert $P_i^{-1}e_\lambda$ at $i$,
+using the identity for any previously appended axis. For $i=L$
+just append $e_\lambda$. This costs bounded work per entry.
+After transformation the table is supported on $X_i=\lambda$,
+with the old transformed entry at the permuted remaining address.
+No equality of the $P_i$ is required. Thus $r+t+1$ rows of the
+network suffice and the volume factor before padding is
+\[
+                   \frac{d(r+t+1)}{h+t+1}
+                    \le 1-\Omega_b(\Delta/n)\qquad(t<a).
+\]
+Throughout, the deficit below uniform frequency is at least
+$3\rho/4$. Its tail is $\exp(-\Omega_b(\Delta^2/n))$ by the
+exponential moment bound for independent Bernoulli variables.
+For example the log moment of a centered indicator has second
+derivative at most $1/4$ by tilted variance.
+
+Use Section~\ref{s:network} with $H=h+a$, $M=2^{\lfloor n/4\rfloor}$
+and $\ceil{V/(Md^h)}$ initial polynomial tables. Take $C$ so large
+that $b^H\le2^{n/8}$ and $2^{c_1H}\le2^{n/8}$ eventually, possible
+since $a\le h$ on nonempty tasks. The extra initial volume and
+the sum of all padding terms are $O_b(Mn b^H)=o(V/n^A)$ for every
+fixed $A$. The shift budget, determinant decoding and external
+transform estimates of that section now apply verbatim with
+$d^{h+t}$ addresses. In particular the terminal volume is at most
+$O_b(V\exp(-\Omega_b(\Delta^2/n))+Mn b^H)$.
+All fixed factors act on the internal coordinates, independently of
+the packed coefficients. This proves part two.
+
+\paragraph{Short windows.}
+It suffices by transposition to produce all $P\pi_j f$ for $j$ in
+one interval of $w=\max(1,\lfloor n^{1/240}\rfloor)$ scores
+starting at $a$. Project the input to it and apply part one once.
+Over $R[t]/t^w$ follow this by the tensor of
+\[
+      P_i\,\operatorname{diag}\big((1+t)^{s_i(x)}\big)_x\,P_i^{-1},
+\]
+where $s_i$ is the local score. Multiply by $(1+t)^{-a}$ and change
+from powers of $t$ to powers of $1+t$. The polynomial of degree
+below $w$ gives exactly the desired outputs. All these changes are
+integral truncated series operations.
+
+Each local matrix is the identity modulo $t$, so ordinary elimination
+has unit pivots and a bounded number of diagonal and off-diagonal
+slots. The latter have parameters $t v_i(t)$. On a subcube of pairs
+in a slot the desired map is
+$\sum_{k<w}t^k E_k(v)$, where each $k$-step has weight the product
+of the $v_i$ on changed positions. Even if these are nonunits,
+conjugate the unweighted $E_k$ by the tensor of diagonals with entries
+$1,1+zv_i(t)$ modulo $z^w$. Coefficient $[z^k]$ of the result is
+exactly $E_k(v)$. Use Theorem~\ref{th:steps} once for all $k<w$,
+truncating $k$ also to the dimension of the subcube. Inverses are
+finite series. Schoolbook work on the two series indices costs at
+most $O(w^4)$ per operation, with prefix products for all diagonals.
+Hence a window costs
+\[
+ O_b\left(V(\sqrt n+w^{36} n^{1/3})2^{O_b(\Psi(n))}\right).
+\]
+This includes the scalar recodings and filling all outputs. The
+middle uses $O(1+n^{.502}/w)$ windows, costing $o(Vn)$ since
+$1/3+36/240<1/2$ and $.502-1/240<1/2$. Part two summed outside
+the middle is $O_b(Vn\log(2+n))$. Permutations of scores and
+transposition over central parameters preserve these bounds.
+\end{proof}
+
+\subsection{Consequences for products}
+
+\begin{corollary}\label{th:boxes}
+Consider central variables with separate monic relations
+\[
+          x_i^{b_i}+\sum_{j<b_i}c_{ij}x_i^j=0,\qquad 2\le b_i\le b .
+\]
+The $c_{ij}$ may be arbitrary central inputs. In the box basis
+the product takes $V n^{3/2}2^{O_b(\Lambda(n))}$ work. If every
+product of $h$ lower coefficients, allowing repetitions, vanishes
+for a fixed $h$, this improves to $O_{b,h}(Vn\log(2+n))$.
+In particular the latter holds for every truncated box. In both
+cases $O_{b,h}(Vn)$ ordered products between the two data sets suffice
+(with dependence only on $b$ in the first case).
+\end{corollary}
+
+\begin{proof}
+Choose a fixed free central extension containing $b$ points
+$\xi_j$ with unit differences. For instance use $\xi_j=u^j$,
+$0\le j<b$, modulo the monic polynomial
+\[
+              \prod_{0\le i<j<b}(u^j-u^i)-1.
+\]
+Each inverse difference is a signed product of the other factors.
+For $Q_i$ the monic product of the first $b_i$ linear factors, use
+\[
+ L_i(X)=Q_i(X)+\sum_{j<b_i}c_{ij}\tau^{b_i-j}X^j .
+\]
+Over the truncated series ring these polynomials split. A root
+starting at $\xi$ lifts from precision $a$ to $a+1$ by subtracting
+$\tau^a[\tau^a]L_i(\text{current root})/Q_i'(\xi)$, with a known
+unit denominator. Inverse differences lift by finite geometric
+series, so the Vandermonde evaluation and interpolation matrices
+are invertible with explicitly computed inverses. Preparation at
+polynomial precision takes polynomial work.
+
+A monomial of total degree $l$ reduced by these relations to degree
+$r$ has $\tau$-degree at most $l-r$. Equality selects just the paths
+using the genuine coefficients, since every auxiliary reduction
+drops positive degree with no $\tau$-power. This rule is applied
+termwise before collecting like powers. For unrestricted coefficients
+take $D=\sum_i(b_i-1)$ and precision $2D+1$. Weight each input of
+degree $a$ by $\tau^{D-a}$. Apply the dense evaluation tensor to
+each, multiply pointwise and apply the inverse tensor. At a final
+address of degree $r$ read $[\tau^{2D-r}]$. The exponents are
+nonnegative, and by the selection rule this gives exactly the genuine
+product. Each series operation costs $n\log^{O(1)}(2+n)$ by the
+elementary routine. For the one data product per address use
+Theorem~\ref{th:prod} instead to obtain the simultaneous bilinear
+bound. Recover the constant coordinate of the extension on return.
+
+Under the vanishing hypothesis take only precision $H=b(h-1)+1$.
+A genuine path with drop at least $H$ vanishes. Separately record
+the total input degree in an ordinary polynomial tag. By
+Theorem~\ref{th:mixed} evaluate all its coefficients in the lifted
+grid. Multiply tags pointwise and at output degree $r$ interpolate
+only tag degrees $r+t$ for $0\le t<H$, adding coefficient
+$[\tau^t]$ of the corresponding answer. This is $H$ applications
+of the selected-row result, shifting the input channels. All extension
+dimensions are now bounded, and the tag product has length $O_b(n)$.
+Theorem~\ref{th:prod} and the rule above prove the assertion.
+\end{proof}
+
+For fixed finite coefficient rings and prescribed relations, the
+bounded-precision case also applies after the constant-size splitting
+and idempotent decomposition of~\cite[Appendix G]{Prev}. For clarity,
+adjoin all roots of every distinct relation by successive monic free
+extensions. The resulting finite commutative scalar ring has bounded
+cardinality $Q$. On each root difference $v$ split by the idempotent
+$v^{Q!}$, valid by eventual periodicity of powers. On its component
+$v$ is a unit, on the complement $v^{Q!}=0$. Use all patterns of
+these idempotents. Within each pattern group roots by nilpotent
+difference. Distinct classes have unit differences and give comaximal
+factors. The Chinese remainder maps and their inverses are bounded
+local matrices computed by unit inverses. Translate each class by
+one root. Its lower coefficients lie in the ideal of the finitely
+many nilpotent differences, which is nilpotent of bounded index by
+the pigeonhole principle. Apply the corollary to each resulting box,
+deleting singleton axes. Volumes sum to the original volume per
+pattern and changes of basis by local passes cost $O_b(Vn)$ up to
+fixed ring constants. Return the constant coordinate after summing
+patterns. This also works for a bounded list generating a central
+subring of bounded cardinality, given the assignment to the list.
+No branch on an opaque coefficient is needed. Inconsistent patterns
+are zero and may be discarded combinatorially.
+
+\paragraph{Two further specializations.}
+For arbitrary right weights $w_0,\ldots,w_n$ the weighted union
+$\sum_{A\cup B=S}f(A)g(B)w_{|A\cap B|}$ takes $O(Nn\log(2+n))$ work.
+As in~\cite[Appendix F]{Prev}, multiply $F_xG_x$ from
+Section~\ref{s:main} on the right by $\sum_i w_i z^{n-i}$, read
+degree $n+|S|$ after the selected inverse, and use
+$|A|+|B|-|S|=|A\cap B|$. For common central $a,b'$ this also gives
+the same bound modulo $x_i^2-a x_i-b'$ on every axis. Adjoin
+$t^2=at+b'$, translate $x_i=y_i+t$ to obtain
+$y_i^2=(a-2t)y_i$, and take $w_j=(a-2t)^j$. Basis changes cost
+$O(Nn)$ and the extension has rank two. This includes XOR convolution.
+
+\subsection{A faster bound when integration is available}\label{s:ode}
+
+\begin{proposition}
+For the unrestricted coefficients of Corollary~\ref{th:boxes},
+put $D=\sum_i(b_i-1)$. If a central inverse of $D!$ is supplied,
+the total work can be reduced to $Vn^{4/3}2^{O_b(\Psi(n))}$.
+\end{proposition}
+\begin{proof}
+Use instead $L_i(X)=(1-t)Q_i(X)+tP_i^*(X)$ with $P_i^*$ the
+desired modulus. The entries of the product table are polynomials
+of degree at most $D$ in $t$. Indeed each reduction of an input
+monomial uses one affine coefficient and on axis $i$ at most
+$b_i-1$ reductions occur along a path from degree at most $2b_i-2$
+to degree below $b_i$. Recover evaluation at $t=1$ by taking
+$[t^D]$ after multiplying by $1+\cdots+t^D$.
+Work modulo $t^{D+1}$ with the lifted grid $U(t)=\bigotimes U_i(t)$.
+The three linear maps of the coefficient tensor are $U(t),U(t)$ and
+$U(t)^{-\tr}$. Thus on each leg it suffices to apply a tensor
+$B(t)=\bigotimes B_i(t)$ to a \emph{constant} input vector. Indeed
+pair the third vector with the inverse interpolation output, then
+transpose this linear circuit back to recover the product.
+The pointwise series products and linear functional are covered
+by the ordinary polynomial bound.
+
+For $F=B(t)f$ the first term $F(0)$ costs $O_b(Vn)$ directly and
+\[
+       F'=\left(\sum_i (B_i'B_i^{-1})^{(i)}\right) F,
+\]
+where the superscript extends by identities on other axes.
+The inverse of $D!$ gives all divisions by $1,\ldots,D$ by prefix
+and suffix products. Solve for the coefficients in increasing order.
+For precision $l$, applying the sum of local series operators to
+a vector of series costs
+\[
+     V l\log^{O(1)}(2+l)\, n^{1/3} 2^{O_b(\Psi(n))}.
+\]
+Indeed the diagonal terms sum by prefix traversal, and every fixed
+off-diagonal slot over equal-sized axes is a weighted $E_1$ on
+the corresponding subcubes. The last proof with a second variable
+modulo $z^2$ gives this step, now paying for the series in $t$
+by the elementary polynomial algorithm.
+
+For detail, update coefficient $j\ge1$ by the contributions of
+$i<j$ with operator coefficient $j-1-i$, followed at completion
+by division by $j$. Bisect an interval $[u,v)$ at $m$, solve its
+left half, add all contributions from the left to the right and
+solve the right. The middle update is one application at precision
+$v-u$ to the series of the left coefficients shifted down by $u$,
+reading degrees $j-1-u$ for $m\le j<v$. All pairs are charged once.
+The precision sum per depth is $O(D+1)$, and all local series
+preparation costs $\mathrm{poly}(n)$. This proves the estimate.
+In small characteristic a differential equation can miss every
+positive multiple of the characteristic. The unrestricted
+division-free bound above does not rely on this argument.
+\end{proof}

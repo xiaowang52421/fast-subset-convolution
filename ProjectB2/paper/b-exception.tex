@@ -1,0 +1,251 @@
+\section{The exceptional rank formula}\label{sec:exception}
+
+We prove Theorem~\ref{thm:exception}. Assume $I=\varnothing$.
+Groups with $e_i>0$ have $r_i$ distinct projective nodes, which we call
+their grid. The product of these grids has $M$ labels. In a partially
+symmetric decomposition of the target obtained by expanding these groups,
+all $M$ coefficients $c_\lambda$ are nonzero by the nonsingular middle
+pairing.
+
+If $J$ is empty, all groups have simple decompositions and the claim
+follows. If $J$ is nonempty, Proposition~\ref{prop:cycle} gives an upper
+bound $M(B+1)$. For each nonbalanced $i$, absorbing all balanced groups
+into $i$ by Lemma~\ref{lem:absorb} and using
+Proposition~\ref{prop:upper} gives the upper bound $V+e_iV/r_i$.
+These prove the stated partially symmetric upper bound. If the only
+inseparable groups have $r_i=2$, they are matrices of ordinary rank two,
+giving the ordinary upper bound $V$.
+
+\subsection{Reduction to terms outside the grid}
+Consider any decomposition of the required type without zero terms.
+For the partially symmetric lower bound assume $J\ne\varnothing$.
+For the ordinary lower bound assume there is a $j\in J$ with $r_j\ge3$.
+Split every group into $k_i+e_i$ left legs and $k_i$ right legs.
+An on-grid term uses in every nonbalanced group one grid direction on
+all its legs, up to proportionality. Classify such terms by their
+labels and denote their counts by $g_\lambda$. Call the other $m$ terms
+off-grid. The classification uses the entire group, independently of
+the split. Balanced factors have no restrictions in this classification.
+
+In each nonbalanced group the left grid powers are independent,
+and so are the right ones, by Vandermonde interpolation. On the balanced
+legs retain the full spaces. Subtract all on-grid terms.
+In left and right grid bases the remaining matrix $P$ is block diagonal:
+\[
+ P_\lambda=c_\lambda M_0-G_\lambda,\qquad
+ X=\rk P=\sum_\lambda\rk P_\lambda ,
+\]
+where $G_\lambda$ is the contribution of the $g_\lambda$ terms and $M_0$
+here is the full balanced flattening, of rank $B$.
+Its matrix on independent weight representatives is the middle matrix
+of the preceding section. The number $X$ depends only on the balanced
+splits. Write $h=\#\{\lambda:g_\lambda>0\}$.
+
+\begin{lemma}\label{lem:on}
+For independent uniformly random balanced splits,
+\[
+ X\ge B(M-h),\qquad \sum_\lambda g_\lambda+\EX X\ge V+h.
+\]
+\end{lemma}
+\begin{proof}
+An empty label leaves rank $B$. For a nonempty label always
+$g_\lambda+\rk P_\lambda\ge B$. Suppose equality occurs for some split.
+Complete the on-grid terms by a minimal matrix decomposition of
+$P_\lambda$. In the resulting $B$-term decomposition of $c_\lambda M_0$
+the left and right vectors are bases of the respective images. Those
+images are exactly the products of the symmetric half-spaces, by
+symmetry and their dimensions. Thus every on-grid term in this label
+has proportional directions within each of the two halves of each
+balanced group. This follows by swapping any two positions in a pure
+tensor. Upon taking weight representatives, the paired basis columns
+have nonzero inverse pairing, since the decomposition is of full rank.
+In the partially symmetric case this contradicts Lemma~\ref{lem:bezout}.
+
+In the ordinary case fix one such term and the chosen $j\in J$.
+Its two directions in group $j$ must be different by the same inverse
+pairing. There are exactly $k=k_j\ge2$ of each. Under a random equal
+split both halves contain both directions with probability
+$1-2/\binom{2k}k\ge2/3$. Then both columns lie outside the respective
+symmetric images. For this split write the combined decomposition as
+$UV^\tr$ with $g_\lambda+\rk P_\lambda$ columns. Its two column ranks
+are at least $B+1$, so Sylvester's inequality gives at least $B+2$
+columns. Thus the expected count is at least $B+1$ in all cases.
+\end{proof}
+
+Set
+\[
+ \eta=\min\bigl(\{1/B\}\cup\{e_i/r_i:e_i>0\}\bigr),\qquad
+ w=\eta/(1+\eta).
+\]
+For a fixed balanced split it suffices to prove
+\begin{equation}\label{eq:off}
+                          X\le(1-w)m .
+\end{equation}
+Indeed, adding the expected lower bounds then gives
+$V+h+\eta B(M-h)\ge V+\eta V=V+\Delta$ terms.
+If $m=0$ the inequality holds immediately.
+
+\subsection{A dimension estimate and the partially symmetric case}
+For a subspace $U$ of a coordinate space and a diagonal operator $D$ let
+$u_t=\dim\sum_{a=0}^{t-1}D^a U$. Its successive increments are nonincreasing:
+multiplication by $D$ surjects one successive quotient onto the next.
+In particular $u_b\ge (b/c)u_c$ for $1\le b\le c$.
+We can use affine coordinates for any finite collection of directions
+by avoiding a point at infinity and absorbing nonzero scalars into
+columns.
+
+In the partially symmetric case restrict the left factor matrix to the
+off-grid terms and denote it by $U$. Block its columns by the first
+nonbalanced group $i$ outside the grid, in a fixed order. Take the left
+rows which vanish on the grid in this group, allowing arbitrary rows on
+all other groups. On later blocks they vanish. On this block they
+include the evaluations of $q_i$ times monomials of degrees
+$0,\ldots,e_i-1$ and all spectator rows, where spectator means all the
+other factors on this side. The nonzero values of $q_i$ can be scaled
+out. The increment estimate with $b=e_i$, $c=r_i+e_i$ shows that the rank
+on this block is at least $e_i/(r_i+e_i)\ge w$ times its full left rank.
+Block triangularity adds these ranks. If $q$ denotes the dimension
+of the resulting row space, $\rk P\le\rk U-q$ since its image lies in
+the grid space. Summing the block estimates gives $\rk P\le(1-w)m$.
+
+\subsection{The ordinary case}
+Now $B\ge3$ and $w\le1/4$. A row vanishing on a specified left grid
+space means a linear functional annihilating that space, tensored with
+arbitrary rows on all other left factors. We use analogous right rows.
+For a set $Z$ of terms, denote its two factor matrices by $U_Z,V_Z$
+and its contribution by $P_Z=U_Z V_Z^\tr$.
+
+Order the nonbalanced groups with $k_i=1$ first. Let $S_i$ contain the
+terms for which $i$ is the first of these groups failing the on-grid
+condition on the whole group. Put $S=\bigcup_i S_i$. Among the remaining
+off-grid terms make the following disjoint classes, in order:
+\begin{enumerate}
+ \item $A$: in some nonbalanced group with $k_i\ge2$, the left legs are
+ not all proportional to one grid direction.
+ \item $D$: in some such group the right legs are not all proportional.
+ \item $C$: the remaining terms.
+\end{enumerate}
+Let $D_i=\rk U_{S_i}$ and $q_i^{\rm row}$ be the rank on $S_i$ of the
+left rows vanishing on the grid in group $i$. Denote by $q_A$ the rank
+on $A$ of the sum of left vanishing-row spaces of the nonbalanced groups
+with $k_i\ge2$. On $D$ let $q_D$ be the analogous rank using alternating
+tests on pairs of right legs in such groups.
+
+\begin{lemma}\label{lem:charge}
+For every split,
+\begin{equation}\label{eq:charge}
+ X\le\sum_i(D_i-q_i^{\rm row})+
+      (\rk U_A-q_A)+(\rk V_D-q_D)+|C|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The left image of $P_{S\cup A}$ lies in the product grid space, since
+this is true for $P$, $P_D$ and $P_C$. In $U_{S\cup A}$ the rows
+defining $q_i^{\rm row}$ vanish on later $S_j$ and on $A$. The combined
+rank of grid-vanishing rows is therefore at least $\sum_i q_i^{\rm row}+q_A$.
+Subtracting this rank from the sum of column ranks bounds
+$\rk P_{S\cup A}$. Next quotient the left space by
+$\im P_{S\cup A}+\im P_C$. The remaining projected matrix is the projection
+of $P_D$ and its right image lies in the right grid space because it is
+also the projection of $P$. Thus it has rank at most $\rk V_D-q_D$.
+The removed dimensions cost at most $\rk P_{S\cup A}+|C|$.
+\end{proof}
+
+Choose independent uniformly random orders in each nonbalanced group,
+giving the first $k_i+e_i$ legs to the left.
+
+\begin{lemma}\label{lem:small}
+For each two-node group,
+$\EX(D_i-q_i^{\rm row})\le 3|S_i|/4$.
+\end{lemma}
+\begin{proof}
+Write $q=q_i^{\rm row}$ in the present split.
+Separate the columns of $S_i$ into those whose left legs in group $i$
+are on one grid direction and the others. In the latter part let the
+rank of the left spectator columns be $a$. In grid coordinates, the grid space is spanned by
+$e_0^{\otimes(1+e_i)}$ and $e_1^{\otimes(1+e_i)}$, where $e_0,e_1$ are
+the two basis vectors. Since $1+e_i\ge2$, the only pure columns in that
+span are the two coordinate directions. A generic linear functional
+vanishing on both powers is therefore nonzero on every other column
+of this finite list. This gives $q\ge a$. The intersection of the latter
+part's column span with the left grid space in group $i$ has dimension
+at most $2a$.
+
+For the former part, the single right leg must differ from the common
+left direction. Exchange it with the last left leg, keeping the first
+left leg fixed. In the new split, the two tests $01$ and $10$ on the
+kept and incoming positions isolate the two original labels and are
+nonzero on every column of the respective label. If there are more
+positions, use a row equal to one on either coordinate there.
+These are vanishing tests. Their total rank on this former part equals
+its original left column rank: for each label we recover the corresponding
+spectator columns up to nonzero scalars. Thus this rank is at most $q'$,
+the new vanishing-row rank on $S_i$. Adding the former part, which already
+lies in the grid space, gives
+\[
+                 D_i-q\le 2q+q',\qquad D_i-q\le |S_i|-q .
+\]
+Since $q'$ and $q$ have the same distribution, take expectations and
+combine the first inequality with three copies of the second.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+The expectation of the last three terms of \eqref{eq:charge} is at most
+$(1-w)(m-|S|)$.
+\end{lemma}
+\begin{proof}
+We assign a number to each term outside $S$. For a fixed split the sum
+of these numbers will be a lower bound on
+\[
+ (|A|-\rk U_A+q_A)+(|D|-\rk V_D+q_D).
+\]
+First process columns in $A$ with nonproportional left legs. Group them
+by the first such group and then by the length $b$ of the initial run
+of proportional legs. Test the determinant of legs $1,b+1$, times
+arbitrary spectator rows on the remaining legs. These rows vanish on
+every later block, including those with all left legs proportional
+within each group. On their own block their rank equals the column
+rank with these two legs removed: the determinant is a nonzero scaling
+per column. Restoring the first leg increases that rank by a factor at
+most $(b+1)/b$, by the increment estimate applied to the remaining
+$b-1$ proportional legs. Restoring leg $b+1$ costs at most a factor two.
+Hence the fraction of column rank recovered is at least
+$b/(2b+2)$. Assign $1/4$ to each such column for $b=1$, and $1/3$ for
+$b\ge2$. On $D$ do the same with the right legs.
+
+The other columns of $A$ have left legs proportional within every group.
+Group these by their first left direction outside the grid. Just as in
+the partially symmetric case, $q_i$ times $e_i$ consecutive monomials
+give a fraction at least $e_i/(r_i+e_i)\ge w$. Assign $w$ to these
+columns. Assign zero on $C$. The row ranks add by block triangularity.
+To justify charging per column, a block of size $a$ and rank $b'$ with
+row fraction $\rho$ contributes at least $a-b'+\rho b'\ge\rho a$,
+since the total column rank is at most the sum of the block ranks.
+This proves the fixed-split assertion.
+
+It remains to check the expected number for each individual term.
+If any whole group is proportional to a direction outside the grid,
+the term is always in $A$, so receives at least $w$. Otherwise take its
+first group with more than one direction among the full $d=2k+e$ legs.
+Here $k\ge2$. Unless the multiplicities are exactly $k,k+e$ on
+two directions, one side in this group is always nonproportional and
+the term belongs to $A$ or $D$. It receives at least $w$.
+For the exceptional multiplicities let
+\[
+ p=\frac{(k+e)(k+e-1)+k(k-1)}{d(d-1)},\qquad
+ c=\binom{d}{k}^{-1}.
+\]
+These are the probabilities that the first two left legs agree and
+that all left legs agree, respectively. We have $p\ge2/5$ and $c\le1/10$:
+indeed $d\ge5$, the two part sizes differ by at least one, and
+$k(k+e)\le(d^2-1)/4$. Whenever the left legs disagree, this is the
+first group so charged. The expected number is at least
+\[
+                 (1-p)/4+(p-c)/3\ \ge\ 1/4\ \ge\ w .
+\]
+Adding over the terms proves the lemma.
+\end{proof}
+
+Since $X$ is constant under these nonbalanced splits,
+Lemmas~\ref{lem:charge}--\ref{lem:large} imply \eqref{eq:off}.
+This completes the proof of Theorem~\ref{thm:exception}.

@@ -1,0 +1,82 @@
+\section{The problem and the bounds}\label{n:results}
+
+Over an algebraically closed field $K$ of arbitrary characteristic put
+\[
+ A=K[x_1,\ldots,x_n]/(x_1^b,\ldots,x_n^b),\qquad
+ B=b-1,\quad N=b^n,\quad D=nB .
+\]
+Here $b\ge2$ is fixed. Use the box monomials as a basis. The perfect
+pairing extracting the coefficient of $x_1^B\cdots x_n^B$ in a
+product identifies multiplication with the trilinear form
+$T_0(f,g,h)=[x_1^B\cdots x_n^B]fgh$. When $b=2$, reversing the third
+side by complement gives all subset convolution outputs. Each of the
+three factor spaces is merged across all $n$ variables.
+
+Let $T(t)$ have polynomial coordinates of degree at most $d$,
+$T(0)=T_0$, and rank at most $N+s$ over $\overline{K(t)}$.
+A split presentation means a sum of at most $N+s$ simple tensors
+already over $K(t)$. At a finite point use $T(t)$ and local coordinate
+$z=t-a$. At infinity use $t^{-d}T(t)$ and $z=1/t$.
+Choose points $a\ne0$ in the projective line and multiplicities
+$m_a\ge1$ with $\sum m_a=d+1$. For side $X$ let $\rho_{a,X}$ be
+the $K$-dimension of the image of the flattening to that side over
+$K[z]/z^{m_a}$. Write $(1),(2),(3)$ for increasing order at that
+point and put
+\begin{equation}\label{n:cost}
+ S_*=\frac13\sum_a(2\rho_{a,(1)}+\rho_{a,(2)}),\qquad
+ \mathcal L=\min(d,S_*/N-1).
+\end{equation}
+For simple samples $\rho$ is the usual flattening rank, so the sum
+of ordinary sample ranks is at least $S_*$. Multiplicities give a
+specific linear-algebraic measure, not a charge of $m_a$ copies of
+the rank of the value. Even when samples specialize to singular
+tensors we retain their savings in the estimate. Always $S_*\le
+N(d+1)$. The minimum in \eqref{n:cost} records the two applications
+of the same bound.
+
+\begin{theorem}\label{n:all}
+Let $1\le s=o(N)$ and $\sigma^2=(b^2-1)/12$. Uniformly in these
+families and the sample sets,
+\[
+            \mathcal L=\Omega_b\left(\sqrt{n\ln(1+N^2/(ns^2))}\right).
+\]
+If $y=\ln(N/(s\sqrt n))\to\infty$ and $y=o(n)$, then
+\[
+             \mathcal L\ \ge\ (1-o(1))\frac{\sqrt{2\sigma^2ny}}b .
+\]
+For a split presentation the factor $1/b$ in the second bound
+can be replaced by 1.
+\end{theorem}
+
+Define
+\[
+ H_b(u)=\inf_{0<t\le1}\{\log_b(1+t+\cdots+t^B)-u\log_b t\}
+                     \quad (0\le u\le B/2).
+\]
+It is continuous and strictly increasing from 0 to 1 by the tilted
+mean formula proved below. $H_2$ is binary entropy on $[0,1/2]$.
+
+\begin{theorem}\label{n:exp}
+Let $s=b^{cn+o(n)}$, $0\le c<1$. Then
+\[
+ \liminf_{n\to\infty}\frac{\mathcal L}{n}
+      \ge \eta\bigl(B/2-H_b^{-1}(c)\bigr)
+\]
+with $\eta=1/b$ in all cases, $\eta=1$ for split presentations,
+and $\eta=1/(b-1)$ if $b$ is a power of the positive characteristic.
+If polynomial columns satisfy
+$\sum_{j\le N+s}a_j(t)\otimes b_j(t)\otimes c_j(t)=
+t^q(T_0+tQ(t))$ with polynomial $Q$, then
+\[
+               \liminf q/n\ \ge\ B-2H_b^{-1}(c).
+\]
+\end{theorem}
+
+For $b=2$ the first constant in Theorem~\ref{n:exp} is
+$1/4-H_2^{-1}(c)/2$, doubled in characteristic two or for a split
+presentation. At $s=2^{o(n)}$ these constants agree with the leading
+terms of the exact $s=0$ constructions of the companion paper~\cite{Arc}.
+At $s=o(N)$ even without an exponential gap the first bound tends
+to infinity. Neither theorem bounds an unrestricted rank decomposition
+of the single tensor $T_0$. For terminology on error degree and
+degeneration order see~\cite{GKO,DL}.

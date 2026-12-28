@@ -1,0 +1,140 @@
+\section{问题与结论}
+
+\subsection{三种不同的秩}
+除另有说明外，$K$ 是代数闭域。一个 $d$ 阶二元对称张量 $F$ 的每个位置取值 $0,1$，
+所有重量为 $j$ 的字的系数相同，记为 $m_j$。等价地，$F$ 是 $S_d=K[u,v]_d$ 上的线性泛函，
+$F(u^{d-j}v^j)=m_j$。向量 $(a,b)$ 的 $d$ 次张量幂就是点 $(a,b)$ 的求值。
+这个约定直接使用张量坐标，避免在正特征下除以可能为零的二项式系数。
+
+取 $T=\bigotimes_{i=1}^n F_i$，每个 $F_i$ 非零，阶数为 $d_i$。
+普通秩 $\CP(T)$ 是把全部 $\sum_i d_i$ 个二元位置都保持独立时，所需纯张量项的最小数。
+部分对称秩 $\PS(T)$ 要求每一项在同一组内的各位置都使用同一向量，允许整体标量。
+令 $r_i$ 为存在非零 $q\in S_{r_i}$ 使 $F_i(q S_{d_i-r_i})=0$ 的最小正整数。
+将纯幂和常量因子先删去。置
+\[
+   k_i=r_i-1,\qquad e_i=d_i-2k_i,\qquad V=\prod_i r_i .
+\]
+第三种秩 $\SP(T)$ 将每组的 $k_i$ 个位置在所有组之间一起合成一个大端，同样再合成另一个大端，
+余下各位置仍独立。这两个大端内的向量可任意，故 $\SP\le\CP\le\PS$。
+把三个端都按同样方式合并会变成另一道题。
+
+\begin{thm}\label{t:main}
+记 $I$ 为 $e_i>0$ 且最低递推多项式有重根的组，令
+\[
+                       L=V+\sum_{i\in I}e_i V/r_i .
+\]
+在任意特征下 $\SP(T)=L$。若特征为零或 $I\ne\varnothing$，则
+$\SP(T)=\CP(T)=\PS(T)=L$。此外，对 $i\in I$，设最大根重数为 $\mu_i$。
+允许将该组余下的 $e_i$ 个位置任意分成若干块，每块大小至多 $\mu_i-1$，
+块内的向量任意，合并后的秩仍为 $L$。
+\end{thm}
+
+\begin{thm}\label{t:exc}
+若 $I=\varnothing$，称 $e_i=0$ 的组为平衡组。其最低递推空间是由两个互素的同次二元型张成的线性系。
+令 $J$ 为这两个二元型所定义的射影直线映射不可分的平衡组。记
+\[
+ B=\prod_{e_i=0}r_i,\quad M=\prod_{e_i>0}r_i,\quad
+ \Delta=\min\bigl(\{M\}\cup\{e_i V/r_i:e_i>0\}\bigr).
+\]
+则
+\[
+ \PS(T)=V+\Delta[J\ne\varnothing],\qquad
+ \CP(T)=V+\Delta[\exists i\in J,\ r_i\ge3].
+\]
+方括号取整数 $0,1$，空积为一。
+\end{thm}
+
+\noindent\field{例子}\quad
+在特征三上取四个位置、仅在重量二时为一的张量。它的最低递推线性系由 $u^3,v^3$ 张成。
+再乘一个九个位置、具有五个不同最低求值点的二元对称张量，此时 $M=5,B=3$。
+两个秩都是 $15+\min(5,3)=18$，而两大端合并后秩为 $15$。
+特征二下仅取一个二阶反对角单位矩阵，则普通秩为 $2$，部分对称秩为 $3$。
+
+\subsection{最低递推与中间矩阵}
+暂去组下标。次数 $j$ 的齐次递推有 $j+1$ 个未知数和 $d-j+1$ 个条件，
+所以 $r\le\lfloor d/2\rfloor+1$ 且 $e\ge0$。换齐次坐标使一个最低递推的所有根都是有限点。
+令 $q(x)$ 为其首一形式，$\mathcal A=K[x]/(q)$。由前 $r$ 个矩定义 $\mathcal A$ 上的泛函 $\ell$，
+后续矩由首一递推保证 $\ell(x^j)=m_j$ 直至 $d$。
+\begin{lem}\label{l:rec}
+配对 $\ell(fg)$ 非退化。记 $\phi_q(f)=[x^{r-1}](f\bmod q)$，则有次数小于 $r$
+且与 $q$ 互素的 $p$，使 $\ell(f)=\phi_q(f/p)$。若 $e>0$，最低递推在标量倍意义下唯一。
+若 $e=0$，所有最低递推由 $q,p$ 按 $r$ 次齐次化后张成。
+\end{lem}
+\begin{proof}
+若存在次数小于 $r$ 的非零根向量与整个商代数配对为零，将它齐次化便得到更短递推。
+$\phi_q(fg)$ 的矩阵为反三角阵，反对角全为一，故有唯一 $w$ 使 $\ell(f)=\phi_q(wf)$。
+由非退化性，乘 $w$ 无核，有限维性给出其逆 $p$。另一条 $r$ 次递推模 $q$ 后必须与
+$1,x,\ldots,x^{d-r}$ 配对为零。$e>0$ 时这些已包含一组基。$e=0$ 时正交补是一维，
+由 $p$ 张成。齐次化后 $p,q$ 在无穷远也无公共点。
+\end{proof}
+
+若存在最低递推只有单根，直接在这些根上求值即可用 $r$ 项分解。
+平衡组中若 $(q/p)'\ne0$，则只有有限多个 $t$ 会使 $q-tp$ 出现重根，
+因为重根必须是 $q'p-qp'$ 的零点。中间矩阵 $(m_{a+b})_{0\le a,b<r}$ 可逆，
+故边界秩至少为 $r$。反过来，保持初始矩不变，把首一 $q$ 变形到泛型单根情形，
+其余矩是递推系数的多项式，故按 Zariski 闭包定义，边界秩恰为 $r$。
+在特征零下对单因子应用定理~\ref{t:main}，即得摘要中的 $R_i=r_i+e_i[i\in I]$。
+
+\section{两张独立的测试表}\label{s:lower}
+
+证明定理~\ref{t:main} 的下界，允许题中所述的块内合并。对 $i\in I$ 把一个 $\mu_i$ 重根移到零。
+令 $E_i$ 为 $\mathcal A_i$ 中只在该根的局部分量取一的中国剩余幂等元。于是
+\[
+ E_i x^{\mu_i}=0,\qquad \ell_i(E_i x^{\mu_i-1})\ne0 .
+\]
+第二式成立，因为该非零元素生成一维理想，若泛函也在此为零就与非退化矛盾。
+
+两个大端每组都只保留重量 $0,\ldots,k_i$ 的各一个代表字。故行可用 $\bigotimes_i\mathcal A_i$
+的单项式基编号。任一分解的第 $g$ 项在这两端的系数线性延拓记为 $A_g(f),B_g(b)$。
+$I$ 外各组的余位固定取零。每个剩余块 $\alpha$ 在组 $i$ 中，大小为 $s_\alpha$，
+也仅保留每种重量的一个代表，门在该块的向量记为 $(c_{g\alpha j})_j$。删去因此变零的项。
+
+取独立参数，置
+\[
+ H_\alpha(x)=\sum_{j=0}^{s_\alpha}t_{\alpha j}x^j,\quad
+ h_{g\alpha}=\sum_j t_{\alpha j}c_{g\alpha j},\quad h_g=\prod_\alpha h_{g\alpha}.
+\]
+在有理函数域上，$h_{g\alpha}$ 非零。$H_\alpha$ 在相应商代数中可逆，因为乘法行列式可特化到一。
+在门指标上用 $h_g$ 加权配对。由被分解的张量恒等式，对基本行列有
+\begin{equation}\label{eq:base}
+ \sum_g h_g A_g(f) B_g(b)
+  =\prod_i\ell_i\left(f_i b_i\prod_{\alpha\text{ 属于 }i}H_\alpha\right),
+ \qquad f=\bigotimes_i f_i,\quad b=\bigotimes_i b_i.
+\end{equation}
+右边是 $V$ 维空间上的可逆配对。
+
+固定一个块 $\alpha$，在该块用次数至多 $s_\alpha$ 的 $P$ 表示参数方向。
+记 $D_g(P)=\sum_j P_j c_{g\alpha j}/h_{g\alpha}$。左边增加一行
+\[
+                 D_g(P)A_g(f)-A_g(Pf/H_\alpha).
+\]
+括号内只改变所属局部商中的因子，取次数小于 $r_i$ 的代表。右边用 $Q,b$ 构造相应列。
+新增行与基本列配对为零，因为第一项等于把式~\eqref{eq:base} 中的 $H_\alpha$ 换为 $P$，
+第二项正好扣掉它。两处替换在不同块上可以同时应用，故不同块之间的混合配对也是零。
+
+同一个块内，置 $s=s_\alpha$。取
+\[
+\begin{array}{lll}
+ p=1,\ldots,s & f_i=E_i, & P=x^p,\\
+ q=1,\ldots,s & b_i=E_i x^{\mu_i-1-q}, & Q=\sum_{j=q}^s t_{\alpha j}x^j .
+\end{array}
+\]
+其余所有组取完整基本行和列。由于 $f_i b_i P Q=0$，含修正项的三项都由式~\eqref{eq:base} 消失。
+只剩 $A_g(f)B_g(b)$ 乘权
+\[
+ c_{g\alpha p}
+ \frac{\sum_{j=q}^s t_{\alpha j}c_{g\alpha j}}
+ {\sum_{j=0}^s t_{\alpha j}c_{g\alpha j}}\prod_{\beta\ne\alpha}h_{g\beta}.
+\]
+这一步剩下的分式不能直接当多重线性测试。只在当前块中令 $t_{\alpha j}=z^j$，
+在无穷远取值，即取关于 $1/z$ 正则的常数项。分式极限是该块最高非零坐标至少为 $q$ 的指示。
+当 $p\ge q$ 时乘上 $c_{g\alpha p}$ 便可删掉此指示，于是得到一次普通替换 $H_\alpha\mapsto x^p$。
+当 $p>q$ 时为零。当 $p=q$ 时为
+\[
+ \ell_i(E_i x^{\mu_i-1})\prod_{\substack{\beta\ne\alpha\\\beta\text{ 属于 }i}}t_{\beta0}
+\]
+乘其余各组的可逆矩阵。$p<q$ 部分只需有界。因此极限矩阵分块上三角且对角可逆。
+各块可以用不同的特化证明自己的行列式非零，从而在共同有理函数域上同时可逆。
+
+所得总配对的秩为 $V+\sum_\alpha s_\alpha V/r_{i(\alpha)}=L$，又通过门空间分解，故门数至少为 $L$。
+若 $I$ 为空，平衡组在两端合并后只是中间矩阵，其余组按单根拆分，故此时合并秩正好为 $V$。

@@ -1,0 +1,125 @@
+\section{Inserting one coordinate}\label{s:insert}
+
+Fix a weight $j$ and set $B=|2j-n|$, $B_0=\lceil n^{251/500}\rceil$.
+For $B<B_0$ we use the window bound just once. Its cost is
+\[
+ O\big(Nn^{1+1/500-1/192}2^{O(\Psi(n))}\big)=o(Nn).
+\]
+Suppose $B\ge B_0$. By complementation assume the target has excess
+$B$ above the middle, i.e.\ twice its weight minus its length is $B$.
+Thus our one-bit matrix $P$ is either $P_0$ or $P_0^\tr$.
+Write $P_l=P^{\otimes l}$ for $l>0$ in this section.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Given $L=l+1$ independent $l$-bit tables $f_i$, request only the
+rows $|x|\ge r$ of each $P_l f_i$, $0\le r\le l$. Put $m=L-r$.
+Let $A$ have $m$ rows and $L$ columns over a central coefficient
+algebra. Insert $P^{-1}e_0$ at position $i$ of $f_i$ to obtain
+$J_i f_i$. Form $m$ new $L$-bit tables
+$g_a=\sum_i A_{ai}J_i f_i$. For $|X|\ge r$ put $I(X)=\{i:X_i=0\}$.
+Then
+\begin{equation}\label{eq:insert}
+ (P_Lg_a)(X)=\sum_{i\in I(X)}A_{ai}\,(P_l f_i)(X\setminus i).
+\end{equation}
+There are at most $m$ contributors. Each requested old entry occurs
+as one of these unknowns at exactly one new address.
+\end{lemma}
+\begin{proof}
+Here $X\setminus i$ deletes the $i$th position, preserving order.
+The newly inserted vector becomes $e_0$. Inserting a zero back at the
+prescribed position preserves weight and is inverse to this deletion
+on the contributing pairs. Both choices of $P^{-1}e_0$ have entries
+in $\{0,1,-1\}$.
+\end{proof}
+
+For example, at $l=4,r=3$, five tables become two. At $X=10110$ only
+tables 2 and 5 contribute. At $11111$ none do. A decoder need only
+solve square systems on the contributing columns using the first
+$|I(X)|$ equations. The volume ratio before rounding is $2m/L$.
+It is strictly less than one when $2r>L$.
+
+\subsection{Elementary implementation with two coefficient lists}
+We first give a version avoiding the network below. Put
+\[
+ a=\lfloor B/8\rfloor,\quad s=\lceil\log_2(2n)\rceil,\quad t=a+8s,\quad
+ h=n-t,\quad r=(n+B)/2-t .
+\]
+Use bit passes on bounded exceptions to $8s\le B/4$, $B\ge16$.
+For each of the $2^t$ assignments of the last $t$ bits, ask for the
+high rows of the first $h$ bits. Afterwards we apply the ordinary
+transform in the last $t$ bits only on recovered high rows.
+Each target has its first $h$ bits of weight at least $r$.
+
+Use $a$ insertions with unchanged threshold $r$. At stage $i$ the
+active length is $l_i=h+i$, the number of tables is $g_i$, and their
+volume is $V_i=2^{l_i}g_i$. Pad only the last group with zero tables.
+Starting at $g_0=2^t$ we have, with $L=l_i+1$,
+\begin{equation}\label{eq:volume}
+ g_{i+1}=(L-r)\left\lceil g_i/L\right\rceil,\qquad
+ V_{i+1}\le(1-B/(2n))V_i+n2^L .
+\end{equation}
+Indeed $2r-L\ge B-t-a\ge B/2$. The additive terms total at most
+$E=2nN2^{-8s}$. Geometric summation and $a\ge B/16$ give
+\[
+ \sum_{i=0}^a V_i\le 2n(N+E)/B,\qquad
+ V_a\le N\exp(-B^2/(32n))+E.
+\]
+The last complete transform costs $O(nV_a)$ per coefficient.
+At every stage the fraction of high addresses is at most
+$\exp(-B^2/(8n))$. Indeed for $l$ independent uniform signs the
+exponential moment is $(\cosh u)^l\le\exp(lu^2/2)$, so excess at
+least $v$ has probability at most $\exp(-v^2/(2l))$. Here
+$B^2/n\ge n^{1/250}$ absorbs every fixed polynomial cost in $n$ on
+high addresses.
+
+Use the two lists of Theorem~\ref{th:packet} for $n+1$ nodes,
+with the \emph{same} free coefficient algebra throughout each run.
+Set $A_{ai}=\alpha_i^a$ for $0\le a<m$. At each new input address
+the current data are $u_i=(J_if_i)(X)$. Compute the first $m$
+coefficients of
+\[
+                    \sum_{i=1}^L \frac{u_i}{1-\alpha_i z}.
+\]
+Use a balanced tree combining numerator and denominator pairs by
+$(b,c),(b',c')\mapsto(bc'+b'c,cc')$, followed by inversion of a
+series with constant term 1. The cost is $\softO(L)$ base operations
+including expansion of the $O(\log n)$ coordinates (here the hidden
+powers are in $\log(2+n)$). The linear dependence is in the numerators
+only. This direct formula avoids any choice of dual basis.
+
+On one list let $\Delta$ be the product of all ordered-by-index
+differences for the full $n+1$ nodes. Let $D$ be the integer determinant
+of multiplication by $\Delta$. For the square system on $I(X)$,
+multiply by its adjugate, then by the product of omitted differences,
+then apply the integer adjugate of multiplication by $\Delta$. This
+recovers $D$ times every unknown in \eqref{eq:insert}, in all coordinates.
+An empty system has no requested unknowns. The two $D$'s are coprime
+by the proof of Theorem~\ref{th:packet}. Determinants and adjugates
+take polynomial bit work per high address. One may use ordinary
+rational elimination on the expanded matrices or compute the
+cofactors by monic characteristic-polynomial identities. For example,
+over the rationalized free algebra one can use the trace recurrences
+for determinants, dividing by the step number only on the integer
+setup side. Equivalently precompute the inverse of multiplication by
+each node difference over the rationals, use ordinary Lagrange products
+for the transposed inverse and multiply by $D$. This last method uses
+only polynomially many factors of polynomial bit size with a common
+product denominator. The adjugate argument proves integrality.
+
+Decoding in reverse order, discard last-group dummy outputs. All
+requested results have scale $D^a$. Project the second run onto the
+constant coordinate and combine the two scales by integer Bézout once.
+There is no extension tower. Integer weights are generated by doubling
+and addition, one-time costs being polynomial in $n$, or polynomial
+per high address for the decoders. No target ring division occurs.
+
+The per-stage encoding work is $\softO(V_i+n2^L)$, and the decodes
+and external passes satisfy the same aggregate bound by sparsity.
+The final dense work is $\softO(N)$ including the rounding term.
+Deleting a bit costs a mask, shifts and a join. Weights of all
+addresses can be listed by prefix recursion in linear work.
+Generate the short encoding schedule and its constants once per length.
+Thus the same $\softO(Nn/B)$ bound applies to control for this rank.
+Summing over both tails gives $\softO(Nn)$ by the harmonic sum.
+This already proves the fixed-polylogarithmic bound of
+Section~\ref{s:main} using only the appendices for the earlier tools.

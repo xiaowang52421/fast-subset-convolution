@@ -1,0 +1,125 @@
+\section{Removing the common factor 2}\label{s:groups}
+For one of our primes write $p=2m+1$, $m$ odd and $m>1$.
+Let $\omega$ be a primitive $m$th root in $E$. Put
+$C_p=E[x]/\Phi_p(x)$ and $b_p=(p+1)/4\in\ZZ$.
+
+\begin{lemma}[A quadratic and an odd binomial]\label{lem:odd}
+For a unit $\lambda\in E^\times$ one has
+\[
+ E[x]/(x^p-1)\simeq
+ E\times\left(E[U]/(U^2+U+b_p)\otimes_E E[Y]/(Y^m-\lambda)\right).
+\]
+Both coordinate changes use two $m$-point Fourier transforms or their
+inverses, permutations and boundedly many layers of disjoint scalar
+shears and unit scalings. This is valid before inverting 2 in the
+second list.
+\end{lemma}
+\begin{proof}
+Since $\Phi_p(1)=p$ is a unit, evaluation at 1 and reduction to $C_p$
+split the two factors. The nonzero powers $x^1,\ldots,x^{p-1}$ are an
+$E$-basis in $C_p$ (multiply the usual basis by $x$). Take $g$ of order
+$m$ in the nonzero residues modulo $p$. Such a $g$ can be found by
+trial: in a finite subgroup of a field's multiplicative group, taking
+products of prime-power parts realizes the exponent, which is at least
+the order by the root bound. Since $m$ is odd, the two orbits
+$\pm g^i$ partition the nonzero residues. Set
+\[
+ A_j=\sum_{i<m}\omega^{-ij}x^{g^i},\quad
+ B_j=\sum_{i<m}\omega^{-ij}x^{-g^i},\quad
+ \Gamma_j=A_j+B_j,\quad u=A_0,\quad \Gamma=\Gamma_1 .
+\]
+These sums start at $i=0$. The $A_j,B_j$ for $0\le j<m$ are a basis
+by Fourier inversion, and $\Gamma_0=-1$. The differences $A_j-B_j$
+and the sums $\Gamma_j$ for $j\ne0$ are Gauss sums for nontrivial
+multiplicative characters with values in $E$. Their coefficient sums
+are zero by geometric summation or cancellation. For such a character,
+writing $G(\chi)=\sum_{v\ne0}\chi(v)x^v$, one obtains
+\[
+ G(\chi)G(\chi^{-1})=
+ \sum_{s\ne0}\chi(s)\sum_{v\ne0}x^{(s+1)v}=p\chi(-1).
+\]
+The inner sum is $p-1$ at $s=-1$ and $-1$ otherwise. Thus all these
+elements are units. In particular $(A_0-B_0)^2=-p$. As
+$A_0-B_0=2u+1$, torsion-freeness over $\ZZ$ gives $u^2+u+b_p=0$.
+The cancellation of 4 is made only in this auxiliary free module.
+
+Under $x\mapsto x^g$ the $\omega^j$-eigenspace has basis $A_j,B_j$,
+since the other eigenvalue differences are units. Inversion
+$x\mapsto x^{-1}$ swaps this pair. Its fixed part in that space is
+$E\Gamma_j$, without using an averaging projector. The simultaneous
+invariants are exactly $E$. Thus $\Gamma^m=\lambda\in E^\times$ and
+$\Gamma^j=\kappa_j\Gamma_j$, $\kappa_j\in E^\times$, by applying
+invariance also to inverse ratios. Write
+$u\Gamma^j=a_j A_j+b_j B_j$. Subtract its image by inversion:
+\[
+                (a_j-b_j)(A_j-B_j)=(u-B_0)\Gamma^j .
+\]
+The right side is a unit, so $a_j-b_j$ is a unit even in $E$:
+compare a basis coordinate of an inverse scalar multiplication on
+$C_p$. The blocks with columns $(\kappa_j,\kappa_j)^\tr,(a_j,b_j)^\tr$
+therefore have a unit pivot and unit determinant. Sending $U,Y$ to
+$u,\Gamma$ defines the claimed isomorphism of free algebras.
+
+For clarity let $v_*$ denote the input at exponent zero and $w^\pm$
+the sums in the two orbits. Positive Fourier transforms of the orbit
+coefficients divided by $m$ give the $A_j,B_j$ coordinates. At zero
+frequency we need
+\[
+ v_*+w^++w^-,\qquad w^\pm/m-v_* .
+\]
+Form the latter pair first, then compute the first as $pv_*$ plus
+$m$ times their sum. Only $p,m$ are needed as scaling units. All
+other changes in the mode pairs use elimination with unit pivots.
+This proves the layer assertion in both directions.
+\end{proof}
+
+\subsection{Unit shears without a factorization oracle}\label{s:unit}
+Call a map $x\gets x+cy$ a scalar shear. To synchronize it with many
+other axes, we shall express it as two additions conjugated by
+invertible diagonal matrices. All coefficients of the local words
+are to be specified over the initial $E$ first. This includes the
+words in the next two sections. The following step is applied only
+after their specification.
+
+\begin{lemma}\label{lem:unit}
+Let $D>1$ be an integer coprime to $S$. For $c\in E[z]/z^h$ write
+$c=u+v$ so that $u,v$ become units after adding rational denominators
+coprime to $D$. The construction is polynomial in $M,h$ and the
+input bit lengths. It does not factor $D$.
+\end{lemma}
+\begin{proof}
+Write $c_0=c(0)$, $\xi=\zeta_M^{M/\ell}$. Let $b$ be the bit length
+of $D$, $K=2eb+2$. Find by trial division the primes $q\le K$ dividing
+$D$ and let $Q$ be their squarefree product. For each such $q$ the
+ring $E/qE$ is a product of finite fields: $q\nmid M$, so $x^M-1$
+is separable, and the roots of $\Phi_M$ are the primitive ones.
+Frobenius sends exponents to their $q$-multiples and has orbit
+length the order of $q$ modulo $M$, which divides $e$. Thus in
+every field factor $d^{q^e-1}=1$ for $d\ne0$. Take
+\[
+ u_q=1+(\xi-1)\bigl(1-(c_0-1)^{q^e-1}\bigr)\pmod q .
+\]
+This gives $\xi$ where $c_0=1$ and 1 elsewhere. Both $u_q$ and
+$c_0-u_q$ are units. Lift by CRT in each basis coordinate to $u_0$,
+taking $u_0=0$ for $Q=1$.
+
+For any larger prime $q\mid D$, the determinant of multiplication by
+$(u_0+Qt)(c_0-u_0-Qt)$ modulo $q$ is a polynomial of degree $2e$
+with unit leading coefficient $(-Q^2)^e$. Among $0\le t\le 2eb$
+it forbids at most $2e$ values, and there are at most $b$ such primes.
+Choose the first value for which the determinant numerator is coprime
+to $D$, by gcd tests. Take $u=u_0+Qt$, $v=c-u$. Adjoin the numerator
+to the allowed denominators. The adjugate makes the two constant
+terms units, hence both series are units. The modular powers have
+exponents of bit length $O(e\log K)$, and determinants can be computed
+by rational elimination with polynomial bit growth as in
+Appendix~\ref{s:int}.
+\end{proof}
+
+Use the second initial $S$ as $D$ for every split in the first list.
+Use the first \emph{final} denominator product as $D$ for the second
+list. This order preserves coprimality. The new diagonal conjugations
+need no new shear coefficients: for a unit $u$,
+$\operatorname{diag}(u,1)\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)
+\operatorname{diag}(u^{-1},1)$ is the required shear. There is no
+iteration of the denominator choice.

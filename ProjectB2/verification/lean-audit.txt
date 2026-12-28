@@ -1,0 +1,106 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Building ProjectB2/Blocks
+Building ProjectB2/Correction
+Building ProjectB2/Four
+Building ProjectB2/Mixed
+Building ProjectB2/Shifted
+Building ProjectB2/Cube
+Building ProjectB2/FourRing
+Building ProjectB2/Insertion
+Building ProjectB2/Moments
+Building ProjectB2/Clear
+Building ProjectB2/Specialize
+Building ProjectB2/Lower
+Building ProjectB2
+def Astra.Represents.{u_1, u_2, u_3} : {ι : Type u_1} →
+  {K : Type u_2} →
+    {G : Type u_3} →
+      [Field K] →
+        [Fintype ι] → [Fintype G] → (Astra.Word ι → G → K) → (Astra.Word ι → G → K) → Astra.Bits ι G K → Prop :=
+fun {ι} {K} {G} [Field K] [Fintype ι] [Fintype G] A B c =>
+  ∀ (x y z : Astra.Word ι), ∑ g, A x g * B y g * ∏ i, c g i (z i) = ∏ i, Astra.triple (x i) (y i) (z i)
+def Astra.triple.{u_2} : {K : Type u_2} → [Field K] → Bool → Bool → Bool → K :=
+fun {K} [Field K] x y z => if x = true then if (y || z) = true then 0 else 1 else if (y == z) = true then 0 else 1
+Astra.one_separated_side.{u_1, u_2, u_3} {ι : Type u_1} {K : Type u_2} {G : Type u_3} [Field K] [Fintype ι]
+  [DecidableEq ι] [Fintype G] {A B : Astra.Word ι → G → K} {c : Astra.Bits ι G K} (h : Astra.Represents A B c) :
+  2 ^ Fintype.card ι + Fintype.card ι * 2 ^ (Fintype.card ι - 1) ≤ Fintype.card G
+def Astra.Four.triple : ℕ → ℕ → ℕ → Bool :=
+fun i j k => i ||| j ||| k == 15 && i &&& j ||| i &&& k ||| j &&& k == 0
+Astra.Four.exact (i j k : Fin 16) :
+  (List.map (fun s => s.a.getD (↑i) 0 * s.b.getD (↑j) 0 * s.c.getD (↑k) 0) Astra.Four.certificate).sum =
+    if Astra.Four.triple ↑i ↑j ↑k = true then 768 else 0
+Astra.Four.rank36.{u_1} (R : Type u_1) [CommRing R] (h : IsUnit 768) :
+  ∃ A B C, ∀ (i j k : Fin 16), ∑ g, A g i * B g j * C g k = if Astra.Four.triple ↑i ↑j ↑k = true then 1 else 0
+Astra.Insert.insertion.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [DecidableEq ι] [Fintype ι] [CommRing R] (upper : Bool)
+  (i : ι) (f : Astra.Word (Astra.Insert.Rest i) → R) (x : Astra.Word ι) :
+  Astra.Insert.zeta upper (Astra.Insert.extend upper i f) x =
+    if x i = false then Astra.Insert.zeta upper f (Astra.Insert.drop i x) else 0
+Astra.Insert.encoded_row.{u_1, u_2} {ι : Type u_1} {R : Type u_2} [DecidableEq ι] [Fintype ι] [CommRing R]
+  (upper : Bool) (f : (i : ι) → Astra.Word (Astra.Insert.Rest i) → R) (a : ι → R) (x : Astra.Word ι) :
+  Astra.Insert.zeta upper (fun y => ∑ i, a i * Astra.Insert.extend upper i (f i) y) x =
+    ∑ i with x i = false, a i * Astra.Insert.zeta upper (f i) (Astra.Insert.drop i x)
+Astra.Insert.contributors.{u_1} {ι : Type u_1} [Fintype ι] (x : Astra.Word ι) (r : ℕ) (h : r ≤ Astra.Insert.weight x) :
+  {j | x j = false}.card ≤ Fintype.card ι - r
+Astra.Insert.unique_place.{u_1} {ι : Type u_1} [DecidableEq ι] [Fintype ι] (i : ι)
+  (y : Astra.Word (Astra.Insert.Rest i)) :
+  ∃! x, x i = false ∧ Astra.Insert.drop i x = y ∧ Astra.Insert.weight x = Astra.Insert.weight y
+Astra.Insert.shifted_regular.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) (u p : Polynomial R) (h : IsUnit (u.coeff 0))
+  (hp : Polynomial.X ^ b * u * p = 0) : p = 0
+Astra.Insert.selected_injective.{u_1, u_2} {R : Type u_1} [CommRing R] {J : Type u_2} [DecidableEq J] [Fintype J]
+  (A : Matrix J J (Polynomial R)) (b : ℕ) (u : Polynomial R) (h : IsUnit (u.coeff 0))
+  (hd : A.det = Polynomial.X ^ b * u) : Function.Injective A.mulVec
+Astra.Lift.scaled_quotient.{u_1} {R : Type u_1} [CommRing R] (s : R) (P G : Polynomial R) (hg : G.Monic) :
+  Polynomial.C s * P /ₘ G = Polynomial.C s * (P /ₘ G)
+Astra.Lift.correction.{u_1} {R : Type u_1} [CommRing R] (P F G K : Polynomial R) (s : R) (hf : F.Monic) (hg : G.Monic)
+  (hd : G.degree = F.degree) (hk : G - F = Polynomial.C s * K) : P %ₘ F = P %ₘ G + K * (Polynomial.C s * P /ₘ G) %ₘ F
+Astra.Mixed.flag_transfer.{u_1} {R : Type u_1} [Ring R] (A B x y : R) (h : B * A = 1) (h' : A * B = 1) :
+  have v := -y + A * x;
+  have w := x - B * v;
+  (v + A * w, w) = (A * x, B * y)
+Astra.Mixed.moved_axis.{u_1, u_2, u_3} {R : Type u_1} {J : Type u_2} {T : Type u_3} [CommRing R] [Fintype J]
+  [DecidableEq J] [Fintype T] (P Q : Matrix J J R) (h : P * Q = 1) (K : T → R) (f : J → T → R) (i j l : J) :
+  ∑ a, ∑ b, P i a * K b * (Q a l * ∑ x, P j x * f x b) = if i = l then ∑ b, ∑ x, K b * (P j x * f x b) else 0
+Astra.Mixed.shift_test (D a b r d e : ℕ) (ha : a ≤ D) (hb : b ≤ D) (hdrop : a + b = r + d + e) :
+  D - a + (D - b) + d = 2 * D - r ↔ e = 0
+'Astra.lower_of_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.rho_mul_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.pair_extra_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.pair_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Lift.scaled_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Lift.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.card_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.disj_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Four.length_certificate' does not depend on any axioms
+'Astra.Four.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Four.rank36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.at_place' depends on axioms: [propext]
+'Astra.Insert.drop_place' depends on axioms: [propext, Quot.sound]
+'Astra.Insert.place_drop' depends on axioms: [propext, Quot.sound]
+'Astra.Insert.contributors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.weight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.kernel_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.encoded_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.unique_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.one_separated_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Mixed.flag_transfer' depends on axioms: [propext]
+'Astra.Mixed.moved_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Mixed.shift_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Represents.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.series_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.shifted_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Insert.selected_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.det_of_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.basic_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.delta_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.eval_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.inner_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra.Tests.extra_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: 12 modules, 41 declarations. Axioms: ['Classical.choice', 'Quot.sound', 'propext']

@@ -1,0 +1,65 @@
+\clearpage
+\section{What remains open}\label{sec:open}
+The trilinear formulation of the subset convolution problem of~\cite{BHKK}
+suggests several distinct questions. The first is the rank after all
+three families have been collected. For this problem the last vector in
+\eqref{eq:one} can be an arbitrary length-$N$ vector. The extra rows in
+Proposition~\ref{prop:lower} then have mixed terms, measured in
+Proposition~\ref{prop:blocks}. Another question is the complexity of
+realizing the necessary linear forms by integer circuits. The algorithm
+in the earlier draft~\cite{B1} counts such operations. The present paper
+does not improve its general ring-operation exponent. Finally, the exact
+ranks over nonclosed fields remain interesting. For instance over a fixed
+finite field Proposition~\ref{prop:directions} separates the one-sided
+problem exponentially from its algebraic-closure value.
+
+For clarity, an unrestricted algorithm can form arbitrary linear
+combinations on all three sides. In a one-sided formula, one may also
+separate the last factor only over an extension of the input ring.
+Passing back to base-ring coordinates can mix the bit factors, so
+Proposition~\ref{prop:directions} cannot be applied without checking
+the base-field representation. Conversely, even in a splitting field
+a small number of terms counts only multiplications of two input-dependent
+forms. Scalar production, all linear maps, memory access, and the bit
+lengths of coefficients are separate questions.
+
+\paragraph{Verification and disclosure.}
+This is an AI-assisted research draft, with a second AI review within the
+project. It has not undergone external peer review. The accompanying Lean
+theorem \texttt{Astra.one\_separated\_side} proves the lower bound in
+Corollary~\ref{cor:one} for fields. It covers neither the upper bound
+nor the general binary tensor theorems. The accompanying finite computations
+test specific instances of the construction. The proofs above are independent
+of these computations.
+
+\begin{thebibliography}{10}
+\bibitem{BBCG}
+E.~Ballico, A.~Bernardi, M.~Christandl and F.~Gesmundo.
+\emph{On the partially symmetric rank of tensor products of $W$-states
+and other symmetric tensors}. \href{https://arxiv.org/abs/1803.01623}{arXiv:1803.01623}.
+\bibitem{Gal}
+M.~Ga{\l}\k{a}zka. \emph{Multigraded apolarity}.
+\href{https://arxiv.org/abs/1601.06211}{arXiv:1601.06211}, Theorem 1.5 and Section 7.
+\bibitem{CCS}
+S.~Canino, A.~Casarotti and P.~Santarsiero.
+\emph{A new bound on the rank of tensor product of $W$-states}.
+\href{https://arxiv.org/abs/2512.05828}{arXiv:2512.05828}.
+\bibitem{Behr}
+M.~Behr. \emph{The partially symmetric rank of a product of two $W$-states
+and of bihomogeneous binary monomials}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/behr-tr29-2026-09-13/manuscript/TR29_two_factor_rank.tex}{Open Problems in NLA, manuscript of 13 September 2026}, Section 5.
+\bibitem{ZN}
+W.~Zhu and P.~Nie.
+\emph{The exact partially symmetric rank of products of $W$-states}.
+\href{https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f}{Extended manuscript, revision \texttt{b60a62d}}, in particular
+\href{https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/sections/07_binary_monomials.tex}{Section 8 on binary monomials}.
+See also the \href{https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-sketch.pdf}{short proof sketch}.
+\bibitem{BHKK}
+A.~Bj\"orklund, T.~Husfeldt, P.~Kaski and M.~Koivisto.
+\emph{Fourier meets M\"obius: Fast subset convolution}.
+\href{https://arxiv.org/abs/cs/0611101}{arXiv:cs/0611101}, STOC 2007.
+\bibitem{B1}
+{\authorscript 王祎慜} (xiaowang5242), 6.3 Astra Algorithm Research, AI-assisted.
+\emph{Fast subset convolution over arbitrary rings}.
+\href{https://github.com/xiaowang52421/fast-subset-convolution/tree/2026-12-27.1}{Project B, first research draft, version 2026-12-27.1}.
+\end{thebibliography}

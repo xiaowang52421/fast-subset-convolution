@@ -1,0 +1,166 @@
+\section{The ranks and the conventions}\label{sec:statement}
+
+Let $K$ be an algebraically closed field unless explicitly stated otherwise.
+For a two-dimensional space with basis indexed by $0,1$, a symmetric tensor
+$F$ on $d$ copies has an entry $m_j$ on every word of weight $j$.
+Equivalently it is a functional on the space $S_d=K[u,v]_d$ of binary
+forms, with $F(u^{d-j}v^j)=m_j$. A power of the vector $(a,b)$ corresponds
+to evaluation at $(a,b)$. This convention uses entries of the tensor
+directly and is valid when binomial coefficients vanish in $K$.
+
+We study $T=\bigotimes_{i=1}^n F_i$ with $F_i\ne0$. In the ordinary rank
+$\CP(T)$ all $\sum d_i$ binary factors are kept separate. In
+$\PS(T)$ a summand must also use a common vector in each group $i$,
+with an arbitrary overall coefficient. Permuting the legs has no effect.
+Combining corresponding legs into three large spaces can change the answer.
+
+\subsection{Main results}
+Let $r_i$ be the least positive degree of a nonzero homogeneous
+polynomial $q$ such that $F_i(q S_{d_i-\deg q})=0$.
+Put
+\[
+ k_i=r_i-1,\qquad e_i=d_i-2k_i,\qquad V=\prod_i r_i .
+\]
+Delete pure powers, including groups of degree zero, before applying the
+formulas. Empty products are one. We verify below that $e_i\ge0$.
+If $e_i>0$, the minimal relation is unique up to scaling. Set
+\[
+ I=\{i:e_i>0\ \text{and the minimal relation has a multiple root}\},
+ \qquad
+ L=V+\sum_{i\in I}e_i V/r_i .
+\]
+For $\SP(T)$ merge $k_i$ legs from every group into a single first factor
+and a disjoint set of $k_i$ legs from every group into a single second factor.
+Every remaining leg is separate. Thus $\SP\le\CP\le\PS$.
+
+\begin{theorem}\label{thm:main}
+In every characteristic $\SP(T)=L$. If the characteristic is zero, or
+$I\ne\varnothing$, then
+\[
+                     \SP(T)=\CP(T)=\PS(T)=L.
+\]
+The split rank remains $L$ if, within each $i\in I$, the extra legs are
+partitioned into blocks of size at most $\mu_i-1$ and each block is merged,
+where $\mu_i$ is the largest multiplicity of a root of the minimal relation.
+\end{theorem}
+
+In characteristic zero $r_i$ is the border rank and the individual
+symmetric rank is $R_i=r_i+e_i[i\in I]$. The theorem gives the formula in
+the abstract. In particular the loss relative to the product of border
+ranks is additive in the ratios $(R_i-r_i)/r_i$.
+
+\begin{theorem}[The exceptional case]\label{thm:exception}
+Suppose $I=\varnothing$. Call a group balanced if $e_i=0$.
+Its relations of degree $r_i$ form a pencil without base points.
+Let $J$ consist of the balanced groups whose pencils define inseparable
+maps of the projective line. Write
+\[
+ B=\prod_{e_i=0}r_i,\qquad M=\prod_{e_i>0}r_i,\qquad
+ \Delta=\min\bigl(\{M\}\cup\{e_i V/r_i:e_i>0\}\bigr).
+\]
+Then
+\[
+ \PS(T)=V+\Delta[J\ne\varnothing],\qquad
+ \CP(T)=V+\Delta[\exists i\in J,\ r_i\ge3].
+\]
+Here brackets are integer indicators. In particular, if all groups are
+balanced and $J\ne\varnothing$, the partially symmetric rank is $V+1$.
+\end{theorem}
+
+\paragraph{Examples.}
+For $d_i=2k_i+e_i$ with $k_i\ge1$, consider the tensor equal to one at
+weight $k_i$ and zero elsewhere. Its recurrence can be taken to be
+$x^{k_i+1}$ in affine coordinates. Its middle matrix is an invertible
+reversal matrix, and all lower degrees have no nonzero relation.
+Thus $r_i=k_i+1$. In characteristic zero the rank of the product is
+$V+\sum_i e_iV/r_i$. For the cubic $W$ tensor each $k_i=e_i=1$,
+so the rank is $(n+2)2^{n-1}$ in every characteristic over an
+algebraically closed field. For two cubics the value is $8$ even if the
+first two families are merged. The claim does not impose $8$ as a lower
+bound after merging the third family as well.
+
+For a positive-characteristic example, take in characteristic three the
+balanced tensor with $d=4$ supported at weight two. Its pencil is generated
+by $u^3,v^3$. Multiply by a group of degree nine with $r=5$, $e=1$ and
+five simple nodes. The two ranks in Theorem~\ref{thm:exception} equal
+$15+\min(5,3)=18$, whereas the split rank is $15$.
+
+\subsection{Related work and scope}
+Ballico, Bernardi, Christandl and Gesmundo~\cite{BBCG} studied
+partially symmetric ranks of products, in particular products of $W$-states.
+Ga{\l}\k{a}zka~\cite{Gal} gave a two-monomial construction.
+Canino, Casarotti and Santarsiero~\cite{CCS} obtained the sharp general
+upper bound for products of $W$-states. Behr~\cite{Behr} gave a two-factor
+lower bound with applications beyond monomials.
+
+Zhu and Nie~\cite{ZN} settled the complex partially symmetric $W$-state
+question. Section 8 of their extended manuscript already gives the exact
+complex partially symmetric rank for products of binary monomials, including
+the lattice used in Section~\ref{sec:conv} below. Their Gram construction
+inspired our lower bound. We use distinct row and column tests on independent
+large factors, allow arbitrary local recurrences and couple their quotient
+algebras for the upper bound. The ordinary rank, ranks after the two mergers,
+and the inseparable cases have different decomposition classes or hypotheses
+from the result of~\cite{ZN}. We make no priority claim for the monomial
+lattice or for the partially symmetric monomial formula over $\CC$.
+
+\subsection{Elementary facts on the recurrence}
+We supply the necessary univariate arguments. Write $d,r,k,e$ without
+subscripts. There are $d-j+1$ conditions on a form of degree $j$ for
+$j\le d$. Counting unknowns gives $r\le\lfloor d/2\rfloor+1$.
+A homogeneous coordinate change puts the roots of one minimal relation
+in the affine line. Write its monic representative as $q(x)$ and put
+$\mathcal A=K[x]/(q)$. There is a unique $K$-linear functional $\ell$
+on $\mathcal A$ with $\ell(x^j)=m_j$ for $0\le j\le d$.
+Indeed the first $r$ values specify the functional and the monic recurrence
+gives the rest.
+
+\begin{lemma}\label{lem:rec}
+The form $(f,g)\mapsto\ell(fg)$ is nondegenerate. With
+$\phi_q(f)=[x^{r-1}](f\bmod q)$ there is a polynomial $p$ of degree less
+than $r$, coprime to $q$, such that
+\[
+                         \ell(f)=\phi_q(f/p).
+\]
+For $e>0$ the only degree-$r$ relations are multiples of $q$.
+For $e=0$ their space is spanned by $q,p$ homogenized to degree $r$.
+\end{lemma}
+\begin{proof}
+A nonzero radical vector of degree less than $r$ would annihilate all
+multiples, hence would yield a shorter homogeneous relation.
+The pairing for $\phi_q$ has an anti-triangular matrix with ones on the
+anti-diagonal. Thus $\ell(f)=\phi_q(w f)$ for a unique $w\in\mathcal A$.
+Multiplication by $w$ has trivial kernel, so $w$ is a unit and we take
+$p=w^{-1}$. Modulo $q$ a second relation must annihilate
+$1,x,\ldots,x^{d-r}$ under the first pairing. When $e>0$ these include
+a basis. When $e=0$ the orthogonal complement is one-dimensional and
+contains $p$. The homogeneous $q,p$ have no common root, including at
+infinity.
+\end{proof}
+
+If a degree-$r$ relation has distinct roots, evaluation at the roots
+expresses the tensor as a sum of $r$ powers. In a balanced group a
+separable pencil has such a member, since the critical values of a
+separable rational function on the line form a finite set. Equivalently,
+the repeated roots of $q-tp$ force $q'p-qp'=0$ and there are only
+finitely many such $t$. The middle matrix
+$(m_{a+b})_{0\le a,b<r}$ has rank $r$, giving a lower bound on both
+ordinary and border rank. Conversely deform $q$ through monic polynomials
+with simple generic roots while keeping the first $r$ moments. The other
+moments are polynomial in the recurrence coefficients. This gives border
+rank at most $r$, using the Zariski closure definition. The case $r=1$
+is a single power.
+
+Here is a useful uniqueness observation for $e_i>0$ in every group.
+Among finite subschemes of $\prod_i\Proj^1$ of length $V$ spanning the
+tensor under the multidegree $(d_i)$ embedding, the product of the
+univariate recurrence schemes is unique. Indeed that product works by
+the quotient functional. For any competing scheme choose affine charts
+containing both supports. Evaluation in degrees $(k_i)$ is an isomorphism
+onto its coordinate algebra by the full middle matrix and the length.
+Each $q_i$ annihilates all these tests, and multiplication by it still
+fits the degree budget with another low-degree test since $e_i>0$.
+Thus $q_i$ vanishes in the coordinate algebra by nondegeneracy.
+The inclusion and equality of lengths give the assertion. This observation
+concerns the binary case of the uniqueness question discussed in
+\cite[Appendix]{BBCG}.

@@ -1,0 +1,53 @@
+\section{Split arcs and the degeneration order}\label{sec:split}
+
+We now allow unequal side lengths $b_i$.
+For a split arc the characters $c_\ell$ are rational over the parameter
+field. The strictly positive orders of the $\lambda_{\ell i}$ are at
+least one. The monomial-row calculation in Section~\ref{sec:branch}
+therefore gives $\ord_0\Delta\ge2\sum_a |a|=ND$.
+The degree and cost lower bounds of Theorem~\ref{thm:split} follow
+as before.
+
+For the degeneration order suppose \eqref{eq:order} holds.
+Take $M_u$ and $D_i$ from $T_0+tQ(t)$.
+The matrix $\prod_iD_i^{b_i-1}M_1$ is nonzero at zero, since
+multiplication by $x^\rho$ sends $1$ to $x^\rho$. On the other hand
+its decomposition over $K(t)$ is
+\[
+        t^{-q}\sum_{\ell=1}^N
+             A_\ell B_\ell^{\mathsf T}\, C_\ell(1)
+               \prod_i\lambda_{\ell i}^{\,b_i-1}.
+\]
+Here $C_\ell(1)$ denotes contraction of the third factor with the algebra
+unit, leaving a polynomial in $t$. Each term has order at least $D-q$.
+Consequently $q\ge D$. More generally the same argument with any product
+of $D$ elements of a nilpotent maximal ideal that is nonzero gives this
+lower bound for a local Frobenius algebra. The normalized slice eigenvalues
+of those elements specialize to zero because their specializations are
+nilpotent.
+
+For the upper bounds choose sets $S_i\subset K$ of $b_i$ distinct scalars.
+Use the quotient with relations
+\[
+        \prod_{\xi\in S_i}(x_i-t\xi)=0
+\]
+and the three bases $t^{|a|}q_{h,a}(x/t)$ from
+Lemma~\ref{lem:balance}, now on \emph{all} the axes.
+At zero these polynomials reduce to $x^a$. At grid point $ty$,
+$y\in\prod_i S_i$, the contribution to the top coefficient is the
+product of the three evaluations times
+\[
+            t^{-D}\prod_i\prod_{\xi\in S_i\setminus\{y_i\}}
+                                      (y_i-\xi)^{-1}.
+\]
+This is the top coefficient in the tensor product of the ordinary
+Lagrange bases. Thus multiplying the arc by $t^D$ gives a polynomial
+decomposition of length $N$. Each nonzero term before division has
+degree at most $\lceil 3D/2\rceil$, so the arc has degree at most
+$\lceil D/2\rceil$. For even $D$ use $D/2+1$ finite nonzero nodes.
+For odd $D$ use $\lceil D/2\rceil$ nodes and the leading tensor at
+infinity, to which only half the grid points contribute, each by one
+product of leading coefficients. This gives $N(1+D/2)$, completing
+Theorem~\ref{thm:split}. With $S_i=\{0,1\}$ this also supplies the
+missing upper bounds of Theorems~\ref{thm:W} and~\ref{thm:box} in
+characteristic two.

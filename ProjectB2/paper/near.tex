@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt,headsep=8mm,footskip=15mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,tabularx}
+\usepackage{xcolor,enumitem,fancyhdr}
+\usepackage{fontspec}
+\IfFontExistsTF{SimSun}{\newfontfamily\authorscript{SimSun}}{\newfontfamily\authorscript{FandolSong-Regular.otf}}
+\usepackage[unicode,breaklinks]{hyperref}
+\definecolor{ink}{HTML}{183B57}
+\definecolor{link}{HTML}{136B68}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Deformations of nearly minimal rank},
+  pdfauthor={王祎慜 (xiaowang5242) / 6.3 Astra Algorithm Research / AI-assisted}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Deformations of nearly minimal rank}}
+\fancyhead[R]{\small Project B.II / 3}
+\fancyfoot[L]{\small 6.3 Astra Algorithm Research}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\CP}{\mathrm{R}}
+\newcommand{\PS}{\mathrm{R}_{\mathrm{ps}}}
+\newcommand{\SP}{\mathrm{R}_{\mathrm{split}}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\Top}{\operatorname{top}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Proj}{\mathbb P}
+\newcommand{\EX}{\mathbb E}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\bb}{\boldsymbol}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.5pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt}
+\raggedbottom
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{\textcolor{ink}{Deformations of nearly minimal rank}\\[5pt]
+  \large An interpolation obstruction for subset convolution and boxes}
+\author{{\authorscript 王祎慜} (xiaowang5242)\\[3pt]
+  \normalsize 6.3 Astra Algorithm Research \textbar{} AI-assisted}
+\date{Research draft \quad $\cdot$ \quad Project B.II \quad $\cdot$ \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $N=b^n$. Consider a polynomial family of three-tensors specializing
+to multiplication in a box of side $b$, with generic rank at most $N+s$.
+The classical interpolation argument uses one more sample than the
+degree. Can a small amount of extra generic rank reduce the degree
+or make nearly all the samples cheap? For every fixed side $b$ and
+$1\le s=o(N)$ we prove a lower bound
+$\Omega_b(\sqrt{n\ln(1+N^2/(ns^2))})$ both on the degree and on
+the normalized full sample cost minus one. Thus every such scheme
+uses superlinear total sample rank. The cost bound also holds for a
+specified measure of confluent samples.
+
+The argument combines projective heights on pairs of opposite
+quotient flags, a rank test using root-of-unity commutation relations,
+and propagation across uniform layers of a product of chains.
+For exponentially small relative rank excess we get explicit entropy
+constants. A stability estimate for maps approximately commuting
+with truncated shifts gives a stronger constant when $b$ is a power
+of the characteristic. No restrictions on the three factors of a
+rank-one term are imposed. The full-sampling hypothesis is essential
+to the scope of the result.
+\end{abstract}
+{\small\tableofcontents}
+\clearpage
+\input{n-results}
+\input{n-height}
+\input{n-local}
+\input{n-layer}
+\input{n-range}
+\input{n-center}
+\input{n-power}
+\input{n-scope}
+\input{n-ref}
+\end{document}

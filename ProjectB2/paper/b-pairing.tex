@@ -1,0 +1,109 @@
+\section{Two independent tables of linear forms}\label{sec:pairing}
+
+We prove the lower bound in Theorem~\ref{thm:main} over an algebraically
+closed field of any characteristic. A decomposition over a smaller field
+can first be extended to its algebraic closure. This direction needs no
+assumption about which scalars can be recovered in the smaller field.
+
+\begin{proposition}\label{prop:lower}
+With both mergers and with the extra blocks allowed in
+Theorem~\ref{thm:main}, every decomposition into pure terms has at least
+$L$ terms.
+\end{proposition}
+\begin{proof}
+Choose the coordinates of Lemma~\ref{lem:rec}. For each $i\in I$ put a root
+of multiplicity $\mu_i$ at zero and write $E_i$ for the idempotent of
+$\mathcal A_i$ supported on this primary component. The Chinese remainder
+decomposition gives
+\[
+ E_i x^{\mu_i}=0,\qquad \ell_i(E_i x^{\mu_i-1})\ne 0.
+\]
+Indeed the second argument is a nonzero element whose principal ideal is
+one-dimensional, so the first assertion of Lemma~\ref{lem:rec} applies.
+
+In each large factor retain one binary word of each weight
+$0,\ldots,k_i$ in group $i$. Thus its rows are indexed by a monomial
+basis of $\bigotimes_i\mathcal A_i$. Denote the two arrays of coefficients
+of term $g$ by $A_g$ and $B_g$, applied linearly to elements of this
+algebra. Fix the extra legs of groups outside $I$ to their zero coordinate.
+For each remaining extra block $\alpha$ of size $s_\alpha$ in group $i$,
+retain one word of each weight $0,\ldots,s_\alpha$. Denote its vector in
+term $g$ by $(c_{g\alpha j})_j$. Delete terms killed by the restriction.
+
+Give each block independent indeterminates and form
+\[
+ H_\alpha(x)=\sum_{j=0}^{s_\alpha} t_{\alpha j} x^j,\quad
+ h_{g\alpha}=\sum_j t_{\alpha j}c_{g\alpha j},\quad
+ h_g=\prod_\alpha h_{g\alpha}.
+\]
+Every $h_{g\alpha}$ is nonzero. Each $H_\alpha$ is a unit in its local
+quotient over the rational function field, as seen by specializing to one.
+On the space indexed by the terms use the bilinear pairing with weights
+$h_g$. For basic rows $f=\bigotimes_i f_i$, $b=\bigotimes_i b_i$, the
+tensor identity is precisely
+\begin{equation}\label{eq:basic}
+ \sum_g h_g A_g(f)B_g(b)
+  =\prod_i \ell_i\left(f_i b_i\prod_{\alpha\text{ in }i} H_\alpha\right).
+\end{equation}
+The right side is an invertible bilinear form, of size $V$.
+
+For a direction $P(x)=\sum_{j=0}^{s_\alpha}P_jx^j$ in a fixed extra block put
+$D_g(P)=\sum_j P_jc_{g\alpha j}/h_{g\alpha}$. Append rows with entries
+\begin{equation}\label{eq:newrow}
+ D_g(P)A_g(f)-A_g(Pf/H_\alpha)
+\end{equation}
+and the corresponding columns with $B_g$, possibly different direction
+$Q$ and test $b$. The change to $f$ acts only in the indicated quotient,
+using its degree-$<r_i$ representative. Pairing \eqref{eq:newrow} with
+a basic column gives zero, since $D_g(P)$ replaces $H_\alpha$ by $P$
+in \eqref{eq:basic}. The same reasoning with two distinct replacements
+kills all pairings from different blocks, even within a single group.
+
+In the block of size $s=s_\alpha$ in group $i$, use the following choices
+and vary all other group indices over their bases:
+\[
+\begin{array}{lll}
+ p=1,\ldots,s & f_i=E_i, & P=x^p,\\
+ q=1,\ldots,s & b_i=E_i x^{\mu_i-1-q}, &
+ Q=\sum_{j=q}^s t_{\alpha j}x^j .
+\end{array}
+\]
+Here $s<\mu_i$ is essential. For the same-block pairing we have
+$f_i b_i P Q=0$ in the quotient. The three terms involving at least
+one row correction are therefore zero by \eqref{eq:basic}. The remaining
+pairing uses $A_g(f)B_g(b)$ with weight
+\begin{equation}\label{eq:remaining}
+ c_{g\alpha p}\,
+ \frac{\sum_{j=q}^s t_{\alpha j} c_{g\alpha j}}
+      {\sum_{j=0}^s t_{\alpha j} c_{g\alpha j}}
+ \prod_{\beta\ne\alpha} h_{g\beta}.
+\end{equation}
+A product of two ratios for the same block is not a multilinear test.
+We handle it by a specialization.
+
+Set $t_{\alpha j}=z^j$ for this one block and take the value at infinity,
+meaning the constant term in $z^{-1}$ of an expression regular there.
+The fraction is bounded and its value is one exactly when the largest
+index with nonzero coordinate is at least $q$, and zero otherwise.
+For $p\ge q$ the factor $c_{g\alpha p}$ removes this condition.
+Consequently that part of the limit is the ordinary test replacing
+$H_\alpha$ by $x^p$. It vanishes for $p>q$. For $p=q$ it gives
+\[
+ \ell_i(E_i x^{\mu_i-1})\!
+ \prod_{\substack{\beta\ne\alpha\\\beta\text{ in }i}} t_{\beta0}
+\]
+times the invertible basic pairing on all other groups. The entries for
+$p<q$ only need to be bounded. Thus the limit is block upper triangular
+with invertible diagonal. This proves nonvanishing of the determinant of
+the entire block over the common rational function field. Different
+determinants can be certified at different specializations.
+
+Together these tests give a block diagonal pairing of rank
+$V+\sum_{\alpha\text{ in }i,\ i\in I}s_\alpha V/r_i=L$.
+It factors through the vector space indexed by the terms, proving the bound.
+\end{proof}
+
+For $I=\varnothing$, even inseparable balanced groups cost only their
+matrix rank in the split problem. The other groups have direct expansions
+on the simple roots. This proves the split-rank assertion in that case.
+We next construct an upper bound by powers for the case $I\ne\varnothing$.

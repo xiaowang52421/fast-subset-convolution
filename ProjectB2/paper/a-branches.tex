@@ -1,0 +1,110 @@
+\section{The cost of the special fibre}\label{sec:branch}
+
+Write $D_i=U_{x_i}$ and let $\lambda_i$ denote this element of $\EE$
+when viewed as a function on the branches. Since $D_i(0)^{b_i}=0$,
+the entries of $D_i^{b_i}/t$ are regular at zero. The characteristic
+polynomial shows that $\lambda_i^{b_i}/t$ is integral there. For
+$a$ in the box put $D^a=\prod_iD_i^{a_i}$. At zero these matrices are
+$U_{x^a}(0)$. The change of basis from the $U_{x^a}$ to the $D^a$ is
+therefore invertible over $K[t]_{(t)}$ and specializes to the identity.
+To see regularity, flatten the matrices and solve with an $N$-row minor
+invertible at zero. Thus $I$ in \eqref{eq:key} may be computed with
+the monomials $\lambda^a$.
+
+\subsection{Local coordinates}
+
+We include the local details to allow ramification in positive
+characteristic. The maximal ideals of $B_0$ over $t$ will be called
+branches. The localization of a field component at such an ideal is
+a discrete valuation ring with residue field $K$. Here is a short
+verification. It is a one-dimensional Noetherian integrally closed
+local domain $S$, since the integral closure above is finite and
+inverting $t$ gives a field. Its residue field is finite over $K$.
+For $0\ne x$ in its maximal ideal $\mathfrak m$, some
+$\mathfrak m^k\subseteq(x)$ since the radical of $(x)$ is $\mathfrak m$
+and the latter is finitely generated. Take $k$ minimal and
+$y\in\mathfrak m^{k-1}\setminus(x)$. Then $(y/x)\mathfrak m\subseteq S$.
+If this were contained in $\mathfrak m$, the determinant trick on
+generators of $\mathfrak m$ would make $y/x$ integral, a contradiction.
+Thus $(y/x)\mathfrak m=S$ and $\mathfrak m=(z)$ is principal.
+Every nonzero element is a power of $z$ times a unit since its ideal
+contains a power of $\mathfrak m$. The determinant trick used here
+is to write the action on finitely many generators as a matrix and
+apply its monic characteristic polynomial to a nonzero generator.
+
+At each branch $t$ has order $e$ in $z$. Modulo $t^k$ the algebra
+$B_0/t^k B_0$ is a product of these local quotients, by the Chinese
+remainder theorem for the finite-dimensional algebra. Indeed its
+radical is nilpotent and the maximal ideals are pairwise comaximal.
+In the local quotient the elements
+\[
+                 t^i z^j,\qquad 0\le i<k,\quad 0\le j<e
+\]
+form a $K$-basis. Their orders run through the distinct integers
+$0,\ldots,ke-1$ and the successive residue spaces are one-dimensional.
+Taking the inverse limit gives on each branch the $K[[t]]$-basis
+$1,z,\ldots,z^{e-1}$. Thus $\sum e=N$. If there are $h$ branches,
+then $h\ge r$ since each field component has a nonzero fibre at zero.
+Completion does not change $I$, as a unit determinant remains a unit.
+
+\subsection{Rounding the row orders}
+
+Suppose the monomial rows, after any change with unit determinant over
+the local ring, have orders at least $w_a$ on every branch in the
+normalization $\ord(t)=1$. In the basis $z^j$, a coefficient has
+integral $t$-order at least $\ceil{w_a-j/e}$, because the leading
+orders for different $j$ have distinct fractional parts. In a determinant
+term each branch uses exactly one column with $j=0$. All other columns
+lose at most one unit of order. Hence
+\begin{equation}\label{eq:round}
+                     I+N-h\ \ge\ \sum_{a\in\BB}\ceil{w_a}.
+\end{equation}
+Take $w_a=\sum_i a_i/b_i$ by integrality of $D_i^{b_i}/t$.
+If $l=\operatorname{lcm}(b_i)$, the fractional parts are uniform on
+$0,1/l,\ldots,(l-1)/l$. Indeed this is a homomorphism from
+$\prod_i\mathbb Z/b_i$ with image of order $l$. Thus
+\[
+            I+N-r\ge\frac N2\left(
+                 \sum_i\frac{b_i-1}{b_i}+\frac{l-1}{l}\right).
+\]
+Together with \eqref{eq:key}, this proves the general lower bounds for
+equal sides. It also gives a geometric lower bound for unequal sides.
+
+\subsection{When $b$ is a power of the characteristic}\label{sec:power}
+
+Put $B=b-1$. The regular change of basis above gives relations
+\begin{equation}\label{eq:implicit}
+             X_i^b=t f_i(t,X)
+\end{equation}
+for the eigenvalue vectors $X=(\lambda_1,\ldots,\lambda_n)$, where
+the $f_i$ have monomials in the box and coefficients regular at zero.
+Write $c=f(0,0)$ and $M=f_X(0,0)$ for the Jacobian in the $X$ variables.
+Over a common valued overfield, adjoining purely inseparable roots of
+$t$ temporarily if needed, every eigenvalue vector has the expansion
+\[
+ X=\sum_{i=1}^j v_i t^{w_i}+O(t^{w_{j+1}}),\qquad
+ w_i=\frac{1-b^{-i}}B,\quad
+ v_1^{[b]}=c,\quad v_{i+1}^{[b]}=Mv_i .
+\]
+Brackets denote coordinatewise powers. Start with order $\ge1/b$.
+Taking $b$th roots in \eqref{eq:implicit} is additive. It replaces an
+error of order $u$ in the linear part by one of order at least
+$(1+u)/b$. Terms of degree at least two give order at least
+$(1+2/b)/b\ge 1/B$, as do terms carrying an extra $t$. This proves
+the expansion by induction, with the same $v_i$ for all branches.
+
+Choose independent constant row vectors $u_i$ in descending order
+$i=n,\ldots,1$, requiring $u_i$ to annihilate $v_1,\ldots,v_{i-1}$.
+The choice space has dimension at least $n-i+1$. The new coordinates
+$u_i X$ have orders at least $w_i$. Their box monomials are still a
+basis at zero since an invertible linear substitution preserves the
+ideal of $b$th powers in this characteristic. Hence this change has
+unit determinant locally. In \eqref{eq:round} take $w_a=\sum_i a_iw_i$.
+The integers $Nw_i=b^{n-i}(1+b+\cdots+b^{i-1})$ show by successive
+reduction modulo $b$ that $Nw_a\bmod N$ runs through all residues once.
+We obtain
+\[
+ I+N-h\ \ge\ \sum_a w_a+\frac{N-1}{2}
+  =\frac{nN}{2}-\frac{N-1}{2B}+\frac{N-1}{2}=N\beta .
+\]
+This proves both lower bounds for a characteristic power.

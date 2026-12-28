@@ -1,0 +1,157 @@
+\section{Coupling several univariate quotients}\label{sec:coupling}
+
+For this section retain only the indices of $I$, assumed nonempty,
+and recompute $V,L$ on these indices. Our task is to write
+$\prod_i\ell_i(f_i)$ as at most $L$ product evaluations for
+$\deg f_i\le d_i=2r_i-2+e_i$. We do this on a one-parameter family of
+quotients of dimension $V$. The parameter that supplies the poles is
+shared by all groups.
+
+\subsection{Choice of pencils}
+Keep $q_i(0)=0$ and $p_i(0)\ne0$. Choose $a_i$ of degree at most $e_i$,
+coprime to $q_i$, and set
+\[
+ s_i=(p_i/a_i)\bmod q_i,\qquad
+ Q_i(x,t)=q_i(x)-t s_i(x).
+\]
+We require that $Q_i$ be separable over $K(t)$. In characteristic zero take
+$a_i=1$. In any characteristic the same choice works if $(q_i/p_i)'\ne0$.
+Otherwise coprimality gives $q_i'=p_i'=0$. Take $a_i=1+\alpha x$.
+At $\alpha=0$ the linear term of $s_i$ in $\alpha$ is
+$-xp_i\bmod q_i$, whose $x$-derivative is $-p_i$ since the reduction
+subtracts a constant times $q_i$. Thus $s_i'\ne0$ generically.
+This proves the requirement since $e_i\ge1$ and $s_i,q_i$ are coprime.
+All choices labelled generic below avoid finitely many proper polynomial
+conditions over the infinite field $K$.
+
+Write
+\[
+ \mathcal B=K[t][x_1,\ldots,x_n]/(Q_i(x_i,t):1\le i\le n),
+ \qquad A=\prod_i a_i(x_i),\qquad H=\prod_i h_i(x_i).
+\]
+Here we relabel the retained indices consecutively.
+Each $h_i$ has degree $e_i$ and is chosen generically.
+The monic equations give the usual free monomial basis, of size $V$.
+Let $\phi_t$ extract the coefficient of $\prod_i x_i^{r_i-1}$ in this basis.
+Every $s_i$ is a unit throughout $\mathcal B$, using a B\'ezout identity
+for $q_i,s_i$. For a nonzero scalar $\lambda$ consider
+\begin{equation}\label{eq:resolvent}
+ D(t)=\det m_{\lambda A-tH},\qquad
+ R_f(t)=\phi_t\left(\frac{\lambda\prod_i f_i(x_i)}
+                    {(\lambda A-tH)\prod_i s_i(x_i)}\right),
+\end{equation}
+where $m_z$ denotes multiplication by $z$. We have $D(0)\ne0$ and
+$R_f(0)=\prod_i\ell_i(f_i)$. All possible finite poles of $R_f$ are zeros
+of $D$, by the adjugate formula.
+
+\begin{lemma}\label{lem:infinity}
+Choose $h_i$ coprime to $s_i$ and of degree $e_i$.
+Then $\deg D=L$ and $R_f$ vanishes at infinity for every admissible input.
+\end{lemma}
+\begin{proof}
+First $\det m_H$ is the product of the univariate determinants
+$\operatorname{Res}_x(Q_i,h_i)^{V/r_i}$. Indeed over a splitting field
+these determinants multiply the values of $h_i$ at the roots of $Q_i$.
+Interchanging the roles of the roots gives, up to a nonzero scalar,
+$\prod_{h_i(z)=0}(q_i(z)-t s_i(z))$ with multiplicities. Its degree is
+$e_i$. Thus $\deg\det m_H=\sum_i e_iV/r_i$.
+
+Set $u=1/t$, $y_i=1/x_i$ and use a star for reversal
+$g^*(y)=y^b g(1/y)$, with $b=r_i$ for $q_i,s_i$, $b=e_i$ for
+$a_i,h_i$ and $b=d_i$ for $f_i$. The reversed equation is
+\[
+ \widetilde Q_i=s_i^*-u q_i^*.
+\]
+Over the local ring of rational functions regular at $u=0$, it has
+degree $r_i$ with leading coefficient $s_i(0)\ne0$. After normalization
+these equations again give a finite free algebra. The elements
+$q_i^*,h_i^*$ are units there. At $u=0$ they have no common root
+with $s_i^*$, including $y_i=0$, and the corresponding multiplication
+determinants are units. Therefore $A/H=A^*/H^*$ is regular in this model.
+Here $A^*,H^*$ denote the respective products. Factoring out $-tH$ gives
+\[
+ D(t)=(-t)^V\det m_H\cdot\det m_{1-\lambda u A^*/H^*},
+\]
+whose last factor has value one at $u=0$. This proves the degree claim.
+
+For a monic separable $Q$, Lagrange interpolation gives
+$\phi_Q(g)=\sum_{Q(z)=0}g(z)/Q'(z)$, also for fractions regular at the
+roots. Apply this identity over a splitting field of $K(t)$.
+At the roots
+\[
+ Q_i'(x_i,t)=t y_i^{2-r_i}\widetilde Q_i'(y_i,u),
+ \qquad s_i(x_i)=u\,y_i^{-r_i}q_i^*(y_i).
+\]
+Here each derivative is taken in the spatial variable. Substitution gives
+\begin{equation}\label{eq:reverse}
+ R_f(t)=\lambda u
+ \sum_{\widetilde Q_i(y_i,u)=0\ \forall i}
+ \frac{\prod_i f_i^*(y_i)}
+ {(\lambda u A^*-H^*)\prod_i q_i^*(y_i)\widetilde Q_i'(y_i,u)} .
+\end{equation}
+The sum is the top coefficient in the normalized reversed algebra of
+$\prod_i f_i^*/((\lambda u A^*-H^*)\prod_i q_i^*)$, divided by
+$\prod_i s_i(0)$. It is regular at zero by the unit checks above.
+No separability at $u=0$ is needed. The leading factor $u$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:poles}
+For suitable $h_i$ and $\lambda$, every zero $\tau$ of $D$ has a split
+simple fibre for all $Q_i$. Each tuple of roots in that fibre satisfying
+$\lambda A=\tau H$ contributes multiplicity one to $D$.
+\end{lemma}
+\begin{proof}
+All $Q_i$ have simple roots outside a finite set of parameters.
+There are only finitely many finite fibres containing a point with $A=0$,
+since each $q_i$ is coprime to $a_i$. Choose the $h_i$ to make $H$ nonzero
+at all tuples in these fibres. At such a point $t\ne0$. Thus no common
+zero of $A$ and $tH$ occurs on a finite fibre. We can exclude all exceptional
+fibres by avoiding finitely many values of $\lambda$, including zero.
+This uses the elementary fact that an element of a finite algebra over
+an algebraically closed field is a unit exactly when it is nonzero at
+each point.
+
+Take a finite separable splitting field of the $Q_i$ over $K(t)$.
+The derivation $d/dt$ extends by implicit differentiation.
+For every tuple of moving roots, $tH/A$ has nonzero derivative for
+generic $h_i$. To see this, the derivative is polynomial in their coefficients
+with values in that field. If it vanished identically for one tuple,
+setting all $h_i=1$ would give $(t/A)'=0$. Replacing one of them by $x_i$
+would then give $(t/A)x_i'=0$, impossible since
+$x_i'=s_i(x_i)/Q_i'(x_i,t)\ne0$. These specializations are legitimate
+as polynomial identity tests since $e_i\ge1$.
+The finitely many constraints can be satisfied simultaneously.
+
+The product of these nonzero derivatives over all tuples is a nonzero
+rational function of $t$, by symmetry of the root sets. Apart from
+the already excluded fibres and finitely many more, no derivative can
+vanish. Avoid their finite $\lambda$-values as well. Near any remaining
+$\tau$, every root of $Q_i$ lifts uniquely to a power series in $t-\tau$:
+recursively the new coefficient is determined by the nonzero spatial
+derivative. In this split algebra the determinant is the product of
+$\lambda A-tH$ over the tuples. Each vanishing factor is simple by the
+derivative condition. Several tuples may contribute at the same $\tau$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper}
+The retained product has a partially symmetric decomposition of length
+at most $L$.
+\end{proposition}
+\begin{proof}
+Expand \eqref{eq:resolvent} in simple fibres at the possible poles.
+Each vanishing factor from Lemma~\ref{lem:poles} gives a simple-pole
+coefficient which is a scalar multiple of $\prod_i f_i(x_i(\tau))$.
+By Lemma~\ref{lem:infinity} and partial fractions, the value at zero
+is the sum of these evaluations with weights
+\[
+ \frac{-\lambda}{\displaystyle
+ \tau\,\left.\frac{d}{dt}(\lambda A-tH)\right|_{\tau}
+ \prod_i s_i(x_i(\tau))Q_i'(x_i(\tau),\tau)} .
+\]
+The derivative follows the given tuple. This identity is algebraic in
+every characteristic. Counting the labelled tuples by $\deg D$ gives $L$.
+\end{proof}
+
+Taking separate sums over any simple groups multiplies the bound by their
+$r_i$'s. It remains to handle the balanced groups for which distinct
+minimal nodes are unavailable.

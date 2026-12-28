@@ -1,0 +1,45 @@
+\section{Scope of the interpolation obstruction}\label{sec:limit}
+
+There is no inference here from a minimum full interpolation cost to a
+lower bound of that size on unrestricted rank. One might select a few
+points of a very high degree arc and recover $T_0$ by a special linear
+relation. We quantify how flexible this relaxation is.
+
+\begin{proposition}\label{prop:short}
+Over an infinite field let $s$ be the least number of nonzero finite
+samples on a polynomial arc through $T_0$ with generic rank $N$, whose
+linear span contains $T_0$. Require each chosen sample to be a sum of
+$N$ simple tensors with all three column matrices invertible over $K$.
+With $R=\CP_K(T_0)$ one has
+\[
+                  \lceil R/N\rceil\le s\le 4\lceil R/N\rceil.
+\]
+\end{proposition}
+\begin{proof}
+Substitution gives the lower bound. Group a shortest decomposition into
+batches of at most $N$ terms and pad each with zeros. If $\Phi(A,B,C)$
+denotes the sum of corresponding column products of three $N$ by $N$
+matrices, each batch is the value at $z=0$ of
+$\Phi(A+zI,B+zI,C+zI)$. It has degree at most three. Four distinct
+scalars avoiding the determinant zeros give the required span.
+
+It remains to realize these chosen triples on a single arc.
+Start with the split construction of Section~\ref{sec:split}. It gives
+three Laurent polynomial matrices for the rank-$N$ decomposition
+whose entries have pole order at most $a$ at zero for some $a$.
+Prescribe distinct nonzero parameters for the desired triples. Add
+$t^{2a+1}$ times polynomial matrices to the three Laurent matrices,
+interpolating their required differences at those parameters.
+Every new term after applying $\Phi$ has order at least one at zero.
+Thus the resulting tensor is polynomial and goes through $T_0$.
+Each matrix is invertible at the prescribed points and hence generically.
+\end{proof}
+
+Bilinear rank charges the products of the linear forms applied to the
+two inputs. Generating, evaluating and recombining those forms may cost
+many additions and scalar multiplications. In particular,
+\eqref{eq:W} alone does not give an $O(n2^n)$ arithmetic circuit or
+a word-RAM algorithm. The construction uses inverses and, for general
+boxes, roots of unity. We do not transfer these costs unchanged to
+arbitrary coefficient rings. The paper leaves open the exact ordinary
+rank of $W^{\boxtimes4}$ and whether $o(n2^n)$ terms suffice in general.

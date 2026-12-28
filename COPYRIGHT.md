@@ -16,9 +16,11 @@
 
 ## 建议引用
 
-> 王祎慜（xiaowang5242）. 任意交换环上的快速子集卷积. 6.3 Astra Algorithm Research，Project B，研究稿第 1 版，2026. [中文数学证明](pdf/Proof-zh.pdf).
+第二版的标题和版本号如下。第一版的原始引用见[固定版本](https://github.com/xiaowang52421/fast-subset-convolution/blob/2026-12-27.1/CITATION.cff)。
 
-> 王祎慜 (xiaowang5242). *Fast subset convolution over arbitrary rings*. 6.3 Astra Algorithm Research, Project B, research draft, version 1, 2026. [English manuscript](pdf/Astra-Subset-Convolution.pdf).
+> 王祎慜（xiaowang5242）. 任意环上的子集卷积和多项式乘法. 6.3 Astra Algorithm Research，Project B.II，AI-assisted，研究稿 2026-12-28.1. [中文数学证明](ProjectB2/pdf/任意环上的子集卷积和多项式乘法.pdf).
+
+> 王祎慜 (xiaowang5242). *Subset convolution in O(2^n n log n) ring operations*. 6.3 Astra Algorithm Research, Project B.II, AI-assisted research draft, version 2026-12-28.1. [English manuscript](ProjectB2/pdf/Subset-Convolution-and-Polynomial-Multiplication.pdf).
 
 ## 更正与授权
 

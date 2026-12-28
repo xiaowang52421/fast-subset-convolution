@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\doclabel}{接近最小秩的变形}
+\input{zh-common}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\hypersetup{pdftitle={接近最小秩的张量变形下界}}
+\begin{document}
+\titlepart{接近最小秩的张量变形下界}{子集卷积和等边截断多项式乘法的完整插值障碍}
+\thispagestyle{plain}
+
+\noindent\field{问题}\quad
+对边长 $b$ 的 $n$ 维盒截断多项式代数，记 $N=b^n$。若一条通过其乘法张量的多项式弧在一般点只有 $N$ 项，误差次数由零点纤维的判别式约束。若多给少量项，一般点不再必有精确的交换代数结构。此时次数与全部样本的总秩能否显著下降？
+
+\medskip
+\noindent\field{结果}\quad
+对任意固定边长与任意特征，当一般点至多有 $N+s$ 项，$1\le s=o(N)$ 时，我们证明次数以及完整插值所需的样本总秩除以 $N$ 再减一，均至少为
+\[
+             \Omega_b\!\left(\sqrt{n\ln(1+N^2/(ns^2))}\right).
+\]
+特别地，后者趋于无穷。允许使用在特殊点降秩的样本。还可按明确的展平像维数计算带重数样本。对 $s=b^{cn+o(n)}$，$0\le c<1$，得到熵函数控制的线性下界。当边长为特征的幂时，利用近似交换算子的秩估计提高首项常数。
+
+\medskip
+\noindent\field{范围}\quad
+三端均允许跨坐标任意混合。结论只适用于指定的一般点秩、退化阶与完整插值模型。本稿没有证明普通三端张量秩的超线性下界。
+\tableofcontents
+\vfill
+\noindent\textcolor{graytext}{\small 第二轮研究稿。书面推导已做项目内交叉复核，尚无外部同行评审或整篇形式化。}
+\clearpage
+\input{zn-results}
+\input{zn-height}
+\input{zn-local}
+\input{zn-layer}
+\input{zn-center}
+\input{zn-power}
+\input{zn-ref}
+\end{document}

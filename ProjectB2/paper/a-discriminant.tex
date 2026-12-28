@@ -1,0 +1,123 @@
+\section{A discriminant of the generic slice algebra}\label{sec:disc}
+
+We prove the lower bounds for an arbitrary arc. We use neither the
+product presentation of the arc in Section~\ref{sec:samples} nor symmetry
+away from zero. Assume $K$ algebraically closed and put $F=K(t)$.
+Write $M_u$ for the matrix obtained by fixing the third argument $u$.
+The normalized matrices $U_u=M_uM_1^{-1}$ are regular at zero. There they
+give multiplication by $u$ in a common basis. Indeed, in column
+coordinates $M_u(0)=L_u^{\mathsf T}M_1(0)$, and the perfect pairing
+$M_1(0)$ conjugates $L_u$ to its transpose. In particular the $N$
+matrices $U_u(0)$ for $u\in\BB$ are independent.
+
+\subsection{From a decomposition to a finite separable algebra}
+
+Over $\overline F$, a generic rank-$N$ decomposition gives
+\[
+ M_u=A\,\diag(c_\ell(u)) B^{\mathsf T},\qquad
+ U_u=A\,\diag(c_\ell(u)) A^{-1},\qquad c_\ell(1)=1 .
+\]
+Both matrices of columns are invertible since $M_1$ is invertible,
+and the normalizations are legitimate for the same reason.
+The matrix $C=(c_\ell(u))_{u\in\BB,\,1\le\ell\le N}$ is nonsingular
+by independence. Thus the $F$-span $\EE$ of the normalized matrices
+is a commutative algebra of dimension $N$. Closure under multiplication
+can be checked after scalar extension by solving with a nonsingular minor.
+There is a constant vector $v$ with all $c_\ell(v)$ distinct. Hence
+$U_v$ has separable minimal polynomial of degree $N$, so
+$\EE=F[U_v]$ is a product of finite separable fields. Its regular trace
+equals the ordinary matrix trace since the $N$ characters all occur once.
+
+Let $P(t,u)=\det M_u$ and form
+\begin{equation}\label{eq:disc}
+ \Delta=P(t,1)^2\det\bigl(\Tr(U_uU_v)\bigr)_{u,v\in\BB}
+        =P(t,1)^2 (\det C)^2\quad\in F^\times .
+\end{equation}
+The second equality follows from the trace matrix $CC^{\mathsf T}$.
+At a place $v$ of the parameter line use the displayed arc on the
+finite chart and use $t^{-d}T(t)$ at infinity. Thus the local version
+$\Delta_v$ equals $\Delta$ at finite points and $t^{-2dN}\Delta$
+at infinity. Consequently
+\begin{equation}\label{eq:budget}
+                  \sum_v \ord_v\Delta_v=2dN.
+\end{equation}
+
+Let $B_v$ be the integral closure of the local ring at $v$ in $\EE$,
+and let $\delta_v$ be the order of the determinant of the trace pairing
+on a local integral basis. Existence of the bases and a global estimate
+are proved just below. Let $a_v$ be the least order of a coefficient of
+the local determinant $P$ as a polynomial in $u$, and $s_v$ the maximum
+matrix rank of a slice of the specialized tensor at $v$.
+
+\begin{lemma}\label{lem:local}
+At every place,
+\[
+      \ord_v\Delta_v\ \ge\ 2a_v+\delta_v,\qquad a_v\ge N-s_v.
+\]
+At zero $a_0=0$ and $\ord_0\Delta_0=\delta_0+2I$, where $I$ is the
+order of the determinant of the coordinates of the $U_u$ in $B_0$.
+\end{lemma}
+
+\begin{proof}
+Choose a constant $w$ where the local $P(t,w)$ has order $a_v$ by
+avoiding the zero set of its initial form. The specialized slice has
+rank at most $s_v$. Constant row operations make at least $N-s_v$
+rows vanish modulo the uniformizer, proving the second inequality.
+Normalize with $M_w$ in place of $M_1$. The eigenvalues
+$c_\ell(u)/c_\ell(w)$ are roots of the monic polynomial
+\[
+                    P(t,Yw-u)/P(t,w)
+\]
+with locally integral coefficients by minimality of $a_v$.
+Thus $U_uU_w^{-1}\in B_v$ by Cayley--Hamilton. Replacing $1$ by $w$
+in \eqref{eq:disc} leaves the scalar invariant since the change
+multiplies the determinant of $C$ by $\prod_\ell c_\ell(w)^{-1}$.
+Passing from an integral basis to these elements adds twice the order
+of their coordinate determinant to $\delta_v$. At zero we may take
+$w=1$.
+\end{proof}
+
+\subsection{A global estimate using only two charts}
+
+\begin{lemma}\label{lem:global}
+If $\EE$ has $r$ field factors, then $\sum_v\delta_v\ge2(N-r)$.
+\end{lemma}
+
+\begin{proof}
+Let $B$ and $B'$ be the integral closures of $K[t]$ and $K[t^{-1}]$
+in $\EE$. Each is free of rank $N$. Indeed, clear denominators in a
+field basis to make it integral. Its span over the polynomial ring is
+contained in the integral closure, which is contained in its trace dual
+because traces of integral elements are integral. The dual is a free
+lattice by separability. A submodule of a finite free module over a
+principal ideal domain is free. Integrality localizes, as one sees by
+clearing denominators of a monic equation after multiplying its root
+by a common denominator. This also gives the local bases used above.
+
+The two modules agree over the Laurent ring. In the basis of $B$ write
+\[
+       B=K[t]^N,\qquad B'=P_* K[t^{-1}]^N,\qquad
+       \det P_*=c\,t^k,\quad c\in K^\times .
+\]
+The trace determinants in the two bases differ by $c^2t^{2k}$.
+Summing the orders at finite points in the first basis and at infinity
+in the second gives $\sum_v\delta_v=-2k$.
+
+Take $H\ge0$ bounding the exponents of the entries of $P_*$ from above.
+In $t^H K[t^{-1}]^N$ the submodule $B'$ has codimension $NH-k$ over $K$,
+by the Smith form of $t^{-H}P_*$ over $K[t^{-1}]$.
+The polynomial vectors of degree at most $H$ have dimension $N(H+1)$ in
+the same space, so $\dim_K(B\cap B')\ge N+k$. The intersection is a
+finite-dimensional algebra, as its elements have degree at most $H$.
+The image in each field factor is algebraic over $K$ and hence contained
+in $K$. Thus $N+k\le r$, proving the estimate.
+\end{proof}
+
+Combining \eqref{eq:budget} with these lemmas, for any set $J$ of
+$d+1$ distinct samples away from zero we obtain
+\begin{equation}\label{eq:key}
+ dN\ge I+N-r+\sum_{v\in J}(N-s_v),\qquad
+ \sum_{v\in J}s_v\ge N+I+N-r .
+\end{equation}
+This is the step that charges rank losses at exceptional samples.
+A bound on degree alone would not yield the second inequality.

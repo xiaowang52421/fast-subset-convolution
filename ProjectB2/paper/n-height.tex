@@ -1,0 +1,181 @@
+\section{Heights with sample discounts}\label{n:height}
+
+\subsection{The field and its lattices}
+Take a finite extension $F/K(t)$ containing the columns of a
+presentation
+\[
+       T(t)=\sum_{j=1}^{R} a_j\otimes b_j\otimes c_j,\qquad
+       N\le R\le N+s.
+\]
+Omit zero terms. The three column matrices $A_1,A_2,A_3$ all have
+rank $N$, by the special fiber. We also denote them by $A',B',C'$
+when naming their columns. Write $l=[F:K(t)]$ and use integer orders
+$\ord_v$ at its places. For a nonzero vector $x$ define
+\[
+                h(x)=-l^{-1}\sum_v\min_i\ord_v(x_i).
+\]
+For subspaces take the height of a top exterior product of a basis,
+with $h(0)=0$ for the zero space. Heights are nonnegative and invariant
+under projective scaling by the product formula.
+
+Here are details to cover inseparable columns. In characteristic $p$
+we may replace $F$ by a finite separable extension of $K(u)$ with
+$t=u^{p^j}$. Indeed take a common $p^j$th power making every generator
+separable over $K(t)$, then take $p^j$th roots of the coefficients of
+their separable equations in $K(u)$. For separable extensions, at a
+base point with local parameter $z$ the integral closure of its local
+ring is finite free: scale a field basis to be integral and sandwich
+the integral closure between its span and the trace dual, using
+nondegeneracy of the separable trace. The trace pairing is nondegenerate
+by the Vandermonde determinant on powers of a separating element
+(a general linear combination distinguishes the finitely many
+embeddings). Its localizations at maximal ideals are discrete valuation
+rings. To recall the last assertion, in a one-dimensional Noetherian
+integrally closed local domain take $0\ne x$ in the maximal ideal
+$\mathfrak m$, and the least $j$ with $\mathfrak m^j\subseteq(x)$.
+For $y\in\mathfrak m^{j-1}\setminus(x)$ one has
+$(y/x)\mathfrak m\subseteq S$, the local ring. Containment in
+$\mathfrak m$ would make $y/x$ integral by the characteristic equation
+on generators, a contradiction. Hence $\mathfrak m$ is principal.
+Every nonzero proper ideal contains a power of $\mathfrak m$ by
+finite generation and its radical. This gives the valuation.
+
+Residue fields are $K$. The colength of multiplication by a nonzero
+integral element is the order of its norm by diagonal reduction over
+the base valuation ring. Decomposing the finite quotient at its
+maximal ideals gives the same colength as the sum of its orders.
+Ratios give the formula for all elements. Sum over the base line
+and use that a rational function has total order zero. This proves
+the product formula and, by taking the norm of a base parameter,
+$\sum_{v\mid a}e_v=l$ where $e_v=\ord_v(z_a)$. Passing from $u$ to
+$t$ simply multiplies the latter orders and the degree by $p^j$.
+
+At a place let a lattice be a free module spanned by a field basis
+over its valuation ring. We use the ordinary coordinate lattice
+except at prescribed places. In place of the coordinate minimum
+one may measure the order in a lattice basis, giving a relative height.
+Use induced lattices on tensor products, exterior powers and quotients
+(the image lattice in a quotient). For $U\subset U'$ the height
+of the determinant line of $U'/U$ relative to the quotient is
+$h(U')-h(U)$ in the corresponding original lattices. Indeed a basis
+of the saturated intersection of a subspace with a lattice extends
+to a lattice basis, by diagonal reduction over a discrete valuation
+ring. In such bases the orders of the two wedge factors add. Heights
+of pure tensors add for the same reason. Adjoining a vector to a
+subspace increases the wedge height by at most its height when the
+dimension increases.
+
+\subsection{Selecting a common exception set}
+For a matrix $X$ write $X_P$ for the span of its columns in $P$.
+Take $0<\epsilon<1/6$. There is $E\subseteq[R]$ with
+$|E|\le12s/\epsilon^2$ such that, on a uniform permutation of the
+remaining indices $G$, each $j\in G$ on each side $X$ satisfies
+\[
+           \Pr(x_j\in X_E+X_{\text{predecessors of }j})<\epsilon .
+\]
+To see this, independently sample all indices at rate $p=1-\epsilon/2$,
+obtaining $Z$. Use as potential the expected sum of nullities of the
+three column lists on $E\cup Z$, at most $3s$. If $j$ is a violator,
+write $f(u)$ for the probability that the other indices sampled at
+rate $u$ together with $E$ span its column on the offending side.
+Independent uniform priorities give
+$\epsilon\le\int_0^1 f(u)\,du\le pf(p)+1-p$.
+Thus adding $j$ to $E$ increases the potential by at least
+$(1-p)f(p)\ge\epsilon^2/4$. Repetition proves the claim. On each
+side at most $s$ indices actually fail in any one traversal, since
+there are $R-|E|-(N-\dim X_E)\le s$ failures.
+
+\subsection{One pair of sides}
+Choose the first two sides $A',B'$. Assign each sample to the one
+with smaller $\rho$, breaking ties arbitrarily. For $X=A',B'$ let
+$m_X$ be its assigned total multiplicity. At a place above a sample
+assigned to $X$ tighten the lattice on $X$ to the sum of the span
+over the valuation ring of the local flattening columns and
+$z_a^{m_a}$ times the old lattice. At infinity take the columns of
+$t^{-d}T(t)$. Leave the other sides unchanged. Since only one side
+is changed at a place, the local tensor is integral in the new
+lattices. In particular the unscaled tensor at infinity has order at
+least $-d e_v$.
+
+Write $h_X^*$ for the changed heights. If $u_i$ are the local
+flattening Smith orders in $z_a$, then
+$\rho_{a,X}=\sum_i(m_a-u_i)_+$ and the tightening exponents are
+$e_v\min(m_a,u_i)$. On a $k$-fold wedge every coordinate sum of
+tightenings is at least $e_v(km_a-\rho_{a,X})$, and on one vector
+at most $e_vm_a$. Thus
+\[
+ h_X^*(U)\ge h(U)+m_X\dim U-\sum_{a\to X}\rho_{a,X},
+ \qquad h_X^*(x)\le h(x)+m_X .
+\]
+Define
+\[
+ f_X(P)=\min_{U\subseteq X_E}
+ \big(h_X^*(X_P+U)-(m_X-1/2)\dim(X_P+U)\big).
+\]
+The minimum exists over $F$ by discreteness and the dimension bound.
+There is no nesting requirement on the minimizing subspaces. We have
+\begin{align*}
+ f_X(\varnothing)&\le0,\qquad
+ f_X(G)\ge (N-|E|)/2-\sum_{a\to X}\rho_{a,X},\\
+ \Delta_X(P,j)&:=f_X(P\cup\{j\})-f_X(P)\le h(x_j)+1/2 .
+\end{align*}
+For the last inequality keep the old minimizer. If the dimension
+does not increase the increment is nonpositive.
+
+\subsection{Opposite walks and exterior powers}
+Traverse $G$ forward on the first side and backward on the second.
+Let $P,Q$ be the predecessors and successors of $j$ in the forward
+order. Suppose $a_j\notin A'_P+A'_E$ and $b_j\notin B'_Q+B'_E$.
+At the minimizing spaces $U,V$ in the definitions for $P,Q$, quotient
+by $A_0=A'_P+U$ and $B_0=B'_Q+V$. Contract the third side by a
+variable vector $z$. The remaining matrix is
+\[
+       M(z)=M_E(z)+c_j(z)\bar a_j\bar b_j^\tr .
+\]
+The other indices in $G$ have disappeared. If $M_E$ has generic
+rank $r$, then $M$ has rank $r+1$ since the new column and row
+are independent of the respective exceptional spaces. The array
+of its $(r+1)$-minors is $c_j(z)F_j(z)$: terms without the new
+column vanish and terms using it twice vanish. This array is
+nonzero.
+
+In the quotient lattices the coefficients of the minors have
+order at least zero at finite places and at least $-(r+1)d e_v$
+at infinity. The minimum coefficient order of a polynomial times
+a scalar polynomial is additive, by reducing primitive polynomials
+in the residue field. Take a general constant $z_0$ with
+$c_j(z_0)\ne0$ and $\rk M_E(z_0)=r$. Evaluation cannot decrease
+minimum coefficient order. Summing over places yields
+\[
+             h(c_j)+h_{\rm rel}(F_j(z_0))\le(r+1)d .
+\]
+The second term is the sum of two relative wedge heights, since
+the top minor array at this point is a pure tensor of the column
+and row determinant lines up to a scalar. Their inverse images
+$A_1,B_1$ have dimensions increased by $r+1$ each and take the form
+$A'_{P\cup\{j\}}+U'$, $B'_{Q\cup\{j\}}+V'$ with $U'\subseteq A'_E$,
+$V'\subseteq B'_E$. Therefore
+\[
+ \begin{split}
+ h_{\rm rel}(F_j(z_0))
+ &= h_{A'}^*(A_1)-h_{A'}^*(A_0)+h_{B'}^*(B_1)-h_{B'}^*(B_0)\\
+ &\ge \Delta_{A'}(P,j)+\Delta_{B'}(Q,j)+(r+1)d .
+ \end{split}
+\]
+The last term uses $m_{A'}+m_{B'}-1=d$.
+This proves $h(c_j)+\Delta_{A'}(P,j)+\Delta_{B'}(Q,j)\le0$.
+
+Sum and telescope in the two opposite orders. At a failure charge
+$H_j+1$ with $H_j=h(a_j)+h(b_j)+h(c_j)$, by the increment bound.
+There are at most $2s$ failures. Take expectations, using failure
+probability at most $2\epsilon$ per index, then repeat for the other
+two pairs with their own lattices and the same $G$. The sum of the
+three pair minima at a sample is twice its smallest flattening
+dimension plus its middle one. We have proved
+\begin{equation}\label{n:heightineq}
+       (1-6\epsilon)\sum_{j\in G}H_j
+                   \le 3(S_*-N+|E|)+6s .
+\end{equation}
+Henceforth take $\epsilon=(s/N)^{1/4}$ for large $n$, so $|E|=o(N)$.
+All lower bounds on the left use the original coordinate heights.
+In particular \eqref{n:heightineq} has no error proportional to $ds$.

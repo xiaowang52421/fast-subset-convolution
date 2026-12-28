@@ -1,0 +1,134 @@
+\section{The arc and its exceptional samples}\label{sec:samples}
+
+Assume all lengths are $b$ and $K$ contains $b$ distinct $b$th roots
+of unity, denoted by $\mu_b$. Work in the free $K[t]$-module
+\[
+      \Aa_t=K[t,x_1,\ldots,x_n]/(x_i^b-t:1\le i\le n).
+\]
+The usual basis works because the relations are monic in separate
+variables. Write $Z=x_n$, $X=(x_1,\ldots,x_{n-1})$.
+Choose the three orders of Lemma~\ref{lem:balance} on $\mu_b^{n-1}$.
+In factor $h$ replace the basis element $X^a Z^k$ by
+\begin{equation}\label{eq:hom}
+              P_{h,a,k}=Z^{|a|+k}q_{h,a}(X/Z).
+\end{equation}
+This expression is a polynomial before reduction. At $t=0$ the
+leading monomial is unchanged. Every other surviving term has the
+same total degree and larger exponent of $Z$. Thus the three
+specializations are invertible triangular changes of basis.
+We always compose the input maps with their constant inverses at zero.
+This changes neither degree nor rank.
+
+\subsection{Counting degrees along lines}
+
+Multiply the three representatives and apply the top coefficient
+functional in $\Aa_t$. The resulting tensor has entries in $K[t]$.
+At $t\ne0$ write the points as $(X,Z)=(yZ,Z)$, with
+$y\in\mu_b^{n-1}$ and $Z^b=t$. For any polynomial $P$,
+\begin{equation}\label{eq:fourier}
+ \tau_t(P)=\frac1N\sum_{y\in\mu_b^{n-1}}
+       \left(\prod_{i<n}y_i\right)\sum_{Z^b=t} Z^{-D}P(yZ,Z).
+\end{equation}
+On the basis this is the product of the identities
+$b^{-1}\sum_{x^b=t} x^{k-(b-1)}=[k=b-1]$ for $0\le k<b$.
+Thus $N$ product evaluations suffice. Over the function field the unit
+slice is nonsingular since it is nonsingular at zero, giving generic rank
+exactly $N$.
+
+On a line $y$, factor $h$ has degree in $Z$ at most
+$L_h(y)=b-1+\ell_h(y)$, by Lemma~\ref{lem:flags}.
+Write $C_y=\sum_h L_h(y)$. Its mean is
+$\bar C=3(n+1)(b-1)/2=D+b\alpha+b-1$.
+Its values are the two adjacent roundings of $\bar C$.
+For $d=\lceil\alpha\rceil$ define
+\begin{equation}\label{eq:slack}
+              m_y=D+bd+b-1-C_y .
+\end{equation}
+These integers are nonnegative since $\lceil\bar C\rceil\le D+bd+b-1$,
+are at most $b$ since their mean is $b(d-\alpha)<b$,
+and depend on at most one unpaired coordinate.
+In \eqref{eq:fourier}, only exponents congruent to $D$ modulo $b$
+survive. A product of degree at most $D+bd+b-1$ gives degree at most
+$d$ in $t$. There are no negative powers since the tensor was defined
+by multiplication and reduction over $K[t]$.
+
+\subsection{Cancelling sheets of the sample at one}
+
+We will spend the allowance $m_y$ separately on each line. If $m_y=m$
+is constant, multiply the first factor by
+\[
+              \prod_{\xi\in H}(1-Z/\xi),\qquad
+              H\subseteq\mu_b,\quad |H|=m .
+\]
+At zero this is multiplication by a unit of $\Aa$, so the constant
+inverse correction is still available. The first map now vanishes at
+$m$ points on every line for $t=1$. This includes $n=1$.
+
+Otherwise let $X_*$ denote the variable on the final unpaired axis.
+For each value $v=X_*/Z\in\mu_b$ denote the prescribed allowance by
+$m_v$ and fix a set $H_v\subseteq\mu_b$ of that size. On the first
+side of \eqref{eq:hom} isolate the subfactor
+\[
+          P_{a_*,k}(X_*,Z)=Z^r q_{a_*}(X_*/Z),
+               \qquad r=a_*+k .
+\]
+The other blocks of the first side use their own homogenized
+representatives with no share of $k$.
+
+\begin{lemma}[Independent cancellations]\label{lem:cut}
+One can add terms of strictly larger total degree to $P_{a_*,k}$
+so that on every line $v$ the result vanishes at $Z\in H_v$
+and has degree at most $b-1+\ell_*(v)+m_v$.
+Here $\ell_*$ is the order on that first-side axis.
+\end{lemma}
+\begin{proof}
+If the old value on $v$ is identically zero, do nothing on that line.
+Otherwise $r\le b-1+\ell_*(v)$. Add $Z^j R_v(Z)$ there, where
+$j=\max(b,r+1)$. The values of $R_v$ at the $m_v$ specified roots
+are prescribed by cancellation, since those roots are nonzero.
+Interpolate with degree below $m_v$, taking zero for the empty set.
+Then $j+m_v-1\le b-1+\ell_*(v)+m_v$.
+Implement this change on just that line by multiplication by
+$I_v(X_*/Z)$, where $I_v$ has degree at most $b-1$ and takes value one
+at $v$ and zero at all other roots. The powers $Z^j$ clear all
+denominators. Every added term has total degree at least $j>r$.
+Summing over $v$ proves the claim.
+\end{proof}
+
+The new specializations at zero are block triangular in total degree
+with the same invertible diagonal blocks. After the constant corrections
+the arc goes through $T_0$, stays within the degree bound and has a
+decomposition of length at most $N-\sum_y m_y$ at $t=1$.
+Take that node and any $d$ other distinct nonzero $b$th powers.
+Lagrange interpolation has total cost at most
+\begin{equation}\label{eq:total}
+           (d+1)N-\sum_y m_y=(d+1)N-N(d-\alpha)=N(1+\alpha).
+\end{equation}
+The formulas are over the stated ground field. This proves the upper
+bounds of Theorem~\ref{thm:box} in the prime-to-$b$ case and gives
+the rank bound in Corollary~\ref{cor:splitfield}.
+
+\subsection{A short binary certificate at infinity}\label{sec:infinity}
+
+When $\max C_y=D+bd$, an alternative is to leave all representatives
+unchanged and use the leading tensor $[t^d]T(t)$. In \eqref{eq:fourier}
+each line with $C_y=D+bd$ contributes one product of three leading
+coefficients, with scalar $(b/N)\prod_{i<n} y_i$. All other lines
+contribute zero. For distinct nonzero finite nodes $t_1,\ldots,t_d$,
+their ordinary degree-$(d-1)$ interpolation at zero must be augmented by
+$[t^d]T(t)\prod_i(-t_i)$, by division by $\prod_i(t-t_i)$.
+
+For $b=2,n=4$ one has $D=4,d=2$. A two-bit order and the last unpaired
+bit give $C_y=8$ on four of the eight lines and $C_y=7$ on the rest.
+Use $t_1=1,t_2=4$ over $\QQ$. Explicitly,
+\[
+        T_0=\tfrac43 T(1)-\tfrac13 T(4)+4[t^2]T(t).
+\]
+The lengths are $16+16+4=36$. For $n=5$ all sixteen lines contribute,
+giving $32+32+16=80$. More generally $n\equiv0,1\bmod 4$ admits
+this saving at infinity. For $n\equiv 2\bmod 4$ one can simplify
+Lemma~\ref{lem:cut}. Arrange that $X_*/Z=+1$ has the larger total
+degree. Multiply the first factor by $1+(X_*-Z)/2$, which is one on
+the high lines and $1-Z$ on the low lines. This costs one degree
+only on the latter and kills $N/4$ points at $t=1$.
+For $n\equiv3\bmod4$ no cancellations are needed.

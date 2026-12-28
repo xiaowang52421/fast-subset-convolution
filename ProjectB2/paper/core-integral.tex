@@ -1,0 +1,221 @@
+\section{Integral packets for arbitrary erasures}\label{s:int}
+
+We first give the scalar tools used in the scan. Their parameters never
+exceed a polynomial in $n$. Setup depending on the length can thus be
+shared among exponentially many addresses.
+
+\subsection{Division-free polynomial arithmetic}
+\begin{lemma}\label{lem:poly}
+Two polynomials of length at most $a$ in a central indeterminate over
+a unital associative ring can be multiplied in $O(a\log^{32}(2a))$ ring
+operations and the same order of address work. We allow polynomial
+integer setup shared at a fixed length. If one argument is a fixed
+central polynomial, the data-dependent part is linear.
+\end{lemma}
+\begin{proof}
+We give a loose elementary variant of the two-radix technique, for which
+sharper total costs are known~\cite{CK}. For $p=2,3$ separately, return
+$p^{e_p(a)}$ times the exact product. For the recursive case put
+\[
+ \begin{gathered}
+ b=\ceil{\sqrt a},\qquad h=\ceil{a/b},\qquad d=(1-1/p)Q,\\
+ Q=\min\{p^j:j\ge1,\ p^j\ge2h-1,\ (1-1/p)p^j\ge2b-1\}.
+ \end{gathered}
+\]
+Then $Q<12b$. Work with the central symbol $t$ modulo
+$\Phi_Q(t)=\sum_{i=0}^{p-1}t^{iQ/p}$. A vector of $d$ coefficients
+represents an element. Multiplication by $t^v$ and reduction of an
+ordinary product both cost $O(Q)$, by cyclic folding modulo $t^Q-1$
+and subtracting the last block from the other blocks. The identities
+$\sum_{i=0}^{Q-1}t^{ui}=0$ for $Q\nmid u$ hold in the integer
+cyclotomic quotient, as is seen at a primitive complex root, so they
+survive base change.
+
+Split each input into blocks of length $b$, with $t$ marking the position
+within a block. Apply the positive-exponent $Q$-point transform across
+blocks, multiply at each frequency by recursively multiplying coefficient
+vectors of length $d$ and reducing, and apply the negative-exponent
+transform without normalization. The elementary radix-$p$ recursion
+splits the summation index by its residue modulo $p$, and uses powers of
+$t$ to combine the $p$ subtransforms. Its total cost is $O(Q^2\log Q)$.
+The outer degree is at most $2h-2$ and a block product has degree at
+most $2b-2<d$. Thus there is no wraparound in the desired block
+coefficients. Reading blocks back at offsets $bi$, adding any overlaps,
+gives the result with scale $Qp^{e_p(d)}$. All products preserve the order
+of the operands.
+
+Use schoolbook multiplication with scale $1$ below $2^{20}$. Above the
+cutoff $d\le24\sqrt a\le a^{3/4}$ and $Qd\le576a$. Thus
+\[
+ T_p(a)\le Q T_p(d)+O(a\log a),\qquad
+ e_p(a)=\log_p Q+e_p(d)=O(\log a).
+\]
+The inequality $576(3/4)^{32}<1$ gives the displayed cost by induction
+using $(\log a)^{32}$ above the cutoff (with a constant for length one).
+Compute integers $u,v$ with $u2^{e_2(a)}+v3^{e_3(a)}=1$ and combine the
+two results. Constants of this size can be made by doubling and addition.
+One argument being fixed makes one side of every leaf multiplication
+fixed as well.
+\end{proof}
+
+For a monic central divisor reverse the coefficients, invert the reversed
+divisor $v$ modulo successive powers of the variable and reverse the
+quotient back. Indeed the top coefficients of a product are the low
+coefficients of the reversed product. Starting with $1$, the update
+$u\gets u(2-vu)$ squares $1-vu$. No division by $2$ is involved.
+This gives quasi-linear monic remainder operations. Balanced product
+trees and a downward pass of remainders evaluate at $s$ given central
+points in $\softO(s)$ work for degree below $s$, since the sum of lengths
+per level is $O(s)$. The same is true in a monogenic free algebra of rank
+$r=\log^{O(1)}(2s)$ at a polylogarithmic overhead. More explicitly,
+one can use $r^2$ base polynomial products and reduce their $2r-1$
+coefficient lists by the monic relation. This expansion is done once per
+polynomial operation, outside the base multiplication recursion.
+
+\subsection{Two sets of nodes}
+\begin{theorem}[Uniform integral erasure recovery]\label{th:packet}
+For $1\le k\le s$, there are $s$ integral linear packets of $1+r$
+coordinates each, $r\le 2\max(1,\ceil{\log_2 s})$, encoding $k$ scalar
+inputs. Any $k$ packets have an integral linear left inverse. For a given
+$s$ the setup uses $\mathrm{poly}(s)$ bit operations and ring operations
+from $1$. Encoding all packets or recovering from any specified subset
+costs $\softO(s)$ base operations and control steps, uniformly in that
+subset. No list of subsets is prepared.
+\end{theorem}
+\begin{proof}
+For $s=1$ use a copy. Otherwise, let $r$ be the smallest power of $2$
+at least $\ceil{\log_2 s}$. A larger power of two also works, with
+the corresponding change in packet width. The first list of nodes is
+$0,\ldots,s-1$ in $\ZZ$. The second is in $\alephs=\ZZ[t]/F$, for a
+monic $F$ of degree $r$ that we now construct.
+
+For every prime $p\le s$ take the least power of two $e$ with $p^e\ge s$.
+Then $e\mid r$ and $p^e\le s^2$ since $e>1$ implies $p^{e/2}<s$.
+Find a monic irreducible $G_p$ of degree
+$e$ over $\FF_p$ by trial division. To recall existence, the roots of
+$X^{p^e}-X$ in a splitting field form a field of $p^e$ elements by
+Frobenius and separability. Elements of smaller degree have degree
+dividing $e$ by the tower law and, for $e>1$, lie among the at most
+$p^{e/2}$ roots of $X^{p^{e/2}}-X$. Degree one is immediate. There are
+only polynomially many candidates and monic trial factors of degree
+at most $e/2$.
+
+Set $F\bmod p=G_p^{r/e}$. For $0\le i<s$ take the polynomial of the base-$p$
+digits of $i$ (least significant first) as $a_i\bmod p$. Lift all
+coefficients simultaneously by integer CRT, retaining leading coefficient
+$1$ for $F$. The bits per coefficient are at most $O(s\log(2s))$.
+Modulo $p$ the difference of distinct digit polynomials is nonzero of
+degree $<e$, so it is a unit even modulo $G_p^{r/e}$. This assertion uses
+coprimality with $G_p$, and is valid when the latter quotient has
+nilpotents.
+
+In each list evaluate $Y(X)=\sum_{j<k}u_jX^j$. In the second list use
+the coefficient of $1$ for embedding a scalar and keep all $r$ output
+coordinates. Let $D_0,D_1$ denote the ordinary integer determinants of
+the \emph{full} $s$-node Vandermonde matrices, expanding each algebra
+entry by its regular matrix. The first determinant is nonzero with no
+prime factor above $s$. The second is nonzero modulo each $p\le s$,
+by the unit differences and the Vandermonde formula. In particular
+$\gcd(D_0,D_1)=1$. This argument holds for every common sublist as well.
+The separate adjugates already give integral recovery on any sublist
+after combining with Bézout.
+
+Here is an implementation with one set of precomputed weights. In each
+list write $A$ for its coefficient algebra, $a_i$ for its nodes and $D$
+for its full determinant. Put $\Delta_i=\prod_{j\ne i}(a_i-a_j)$.
+In $A\otimes\QQ$, evaluation on all nodes is bijective as a vector-space
+map. Its inverse is $A\otimes\QQ$-linear by uniqueness, so the Vandermonde
+determinant and each factor are units. Apply the integer adjugate to
+the datum supported at $i$ with value $1_A$, and take the highest
+coefficient. Lagrange interpolation shows that this $w_i\in A$ satisfies
+\[
+                    w_i\Delta_i=D.
+\]
+The equality descends because $A$ is free over $\ZZ$.
+
+For received indices $I$ form $C(X)=\prod_{j\notin I}(X-a_j)$ and
+evaluate it on $I$. Start a tree with
+$Q_i=X-a_i,\ Z_i=w_i C(a_i)y_i$ for received symbols $y_i$.
+Combine children by
+\[
+ Q=Q_LQ_R,\qquad Z=Z_LQ_R+Z_RQ_L .
+\]
+At the root the second polynomial is
+\[
+ \sum_{i\in I} w_i C(a_i)y_i\prod_{j\in I\setminus\{i\}}(X-a_j)
+       =D\,Y(X).
+\]
+This follows in $A\otimes\QQ$ for data from degrees $<k$ and therefore
+as an identity of integer matrices by evaluating on basis vectors.
+For scalar inputs project the second result back to the constant
+coordinate. Apply the same pair of Bézout coefficients of $D_0,D_1$
+for every $I$. No division takes place after specialization.
+
+All precomputed powers and regular matrices have polynomial bit lengths,
+by repeated multiplication of matrices of polynomial dimension with
+polynomial-bit entries a polynomial number of times. Determinants and
+minors have polynomial bit lengths by the permutation expansion.
+Rational elimination with cancellation computes them in polynomial time:
+after pivoting the Schur complement entries are ratios of minors.
+The extended Euclidean algorithm and construction of the resulting
+integers from $1$ are polynomial too. During decoding, subset-dependent
+products and coefficients are computed by ring operations using the
+trees above. No long integer depending on $I$ is treated as a single word.
+The decoder is linear in $y$ after its constant part has been separated.
+\end{proof}
+
+\subsection{A smaller alternative to the full determinants}
+The following version is useful in exact integer experiments. Set
+$D=(s-1)!$. In the ordinary list
+$\Delta_i=(-1)^{s-1-i}i!(s-1-i)!$ divides $D$, so the same tree
+returns $DY$. If $D=1$ this suffices. For the other list take integral
+coordinate lifts $u_i$ of $\Delta_i^{-1}$ modulo $D$. They exist since
+each regular determinant is prime to $D$. Put $Q=\prod_i(X-a_i)$ and
+precompute
+\[
+ H(X)=\frac{1}{D}\left(\sum_i u_i\frac{Q(X)}{X-a_i}-1\right).
+\]
+The quotient by $D$ is exact in every integer coordinate. Indeed, the
+numerator is zero at all nodes modulo $D$ and has degree below $s$,
+so the invertible evaluation map modulo $D$ makes it identically zero
+there. This calculation is done once over the integers.
+
+For received indices $I$ use $u_i$ in place of $w_i$ in the second
+tree. Write $Q_I=\prod_{i\in I}(X-a_i)$. Its result $\widehat Y$ satisfies
+\[
+ \widehat Y\equiv Y(1+DH)\pmod {Q_I}.
+\]
+For $i\notin I$ the term $Q/(X-a_i)$ contains $Q_I$. For $i\in I$ the
+factor $Y(X)C(X)$ multiplying $Q_I/(X-a_i)$ can be replaced by
+$Y(a_i)C(a_i)$ modulo $Q_I$. This proves the congruence directly.
+Recover $Y$ as the monic remainder of $\widehat Y-H(DY)$ on division
+by $Q_I$. Its degree is below $k$. Thus \emph{one} correction polynomial,
+built with lifts of coordinates below $(s-1)!$, works for every received
+set. This variant retains the same time bound. It also works for inputs
+in the whole free algebra if the first list carries every coordinate.
+
+\subsection{Counting bilinear products separately}
+The two lists also give a useful bound on multiplications of two
+data-dependent values. At length $a>8$ let $r$ be the least power of
+two at least $\ceil{\log_2(2a)}$, $b=r/2$, $s=2\ceil{a/b}-1$.
+Use the second algebra of Theorem~\ref{th:packet} with this $r$.
+Group the coefficients in blocks of $b$ as degree $<b$ polynomials in
+$t$. Evaluate the block polynomials at both lists of length $s$.
+In the first list use integer points acting on all $r$ coordinates.
+The first decoder then acts componentwise. The other decoder recovers
+all coordinates as proved above. At each node call ordinary length-$r$
+multiplication recursively and reduce by $F$. After recovery there is
+no inner wraparound since $2b-2<r$. Unpack at offsets $bi$.
+
+If $M(a)$ counts only bilinear products, this yields
+\[
+ M(a)\le 2sM(r),\qquad 2sr\le 10a .
+\]
+Iterating $r\le 2\ceil{\log_2(2a)}$ takes $O(1+\logstar a)$ levels:
+above a fixed cutoff two iterations shrink below $\log_2 a$.
+Thus $M(a)=a\,2^{O(\logstar a)}$. The local linear work is
+$a\log^{O(1)}(2a)$ by the preceding trees, with setup shared at a length.
+The same remains true over the recursion, since total active length
+grows by at most $10$ per level. All variable products at the leaves
+are ordered products of two integral linear forms. This is a simultaneous
+size and bilinear-count estimate.

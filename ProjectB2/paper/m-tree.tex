@@ -1,0 +1,166 @@
+\section{A conditional route to linear cost per rank}\label{s:tree}
+
+Here is a sufficient improvement of a \emph{single} linear primitive.
+It avoids a second assumption about the total cost of short products.
+The hypothesis is open.
+
+\begin{theorem}\label{th:conditional}
+Assume that for some fixed $\epsilon>0$, for $m^{.503}/4\le d\le m/2$,
+one can generate and apply an integer linear map on the columns
+$|S|\le m/2-d$ with the following properties. Column $S$ is the
+evaluation on the Boolean cube of
+$Y^S+\text{terms of degree below }|S|$. Both work measures cost at most
+\[
+ O\left(2^m\left(1+\frac{m/d}{(1+\log_2(m/d))^{2+\epsilon}}\right)\right).
+\]
+Then both work measures for subset convolution are $O(Nn)$, with
+the ring and uniformity conventions of Theorem~\ref{th:main}.
+\end{theorem}
+\begin{proof}
+Use the integer tensor of ordered partitions $A\dot\cup B\dot\cup C=[n]$.
+Permute its three legs as desired in constructing each formula. At
+specialization undo the permutation, transpose the output map and
+complement $C$. Only the two original input forms are multiplied, in
+order. The alternating sum over $Y\in\{0,1\}^n$ with sign
+$(-1)^{n-|Y|}$ extracts the full monomial after Boolean reduction.
+Thus at total input rank $n$ it sees only the three leading monomials,
+and at smaller total rank it vanishes.
+
+Put $c=\lfloor n/2\rfloor$, $w=\lceil2n^{.503}\rceil$. First exclude
+all ranks with $|a-c|\le w$ on each leg. Select the first leg of
+rank at most $n/3$ as the third leg. These disjoint restrictions are
+products of sets of ranks and cover all contributing triples. For
+each remaining rank $a$, write $D/2<|a-c|\le D$ with dyadic $D$.
+For odd $n$ the largest such $D$ is still at most $n$ for $n\ge2$.
+Use $j_D=\lfloor\log_2(n/D)\rfloor$. For $p=2,3$ independently take
+$K_D$ the least power of $p$ at least
+$C D(1+j_D)^{1+\eta/2}$, with a fixed rational $0<\eta<\epsilon$.
+Choose $C$ so that
+\[
+       \sum_D D/K_D \le C^{-1}\sum_{j\ge0}(1+j)^{-1-\eta/2}<1/6.
+\]
+Take $L$ the largest $K_D$ or a larger $p$-power of order $n$.
+Such a choice is possible since $D/n\le2^{-j_D}$. All rounding
+can use integer comparisons. Put
+\[
+ x_D(z)=\frac{(1+z)^{L/K_D}-1}{L/K_D},\qquad
+ P_a(z)=x_D(z)^{a-c},\qquad Q(z)=\prod_D x_D(z)^{3D}.
+\]
+The Laurent leading term of $P_a$ is $z^{a-c}$. Coefficient
+$[z^{n-3c}]$ of a triple product of the $P$'s is one at total rank
+$n$, and zero above it. Lower totals disappear by the alternating
+sum. After multiplication by $Q$ the triple product is a polynomial
+of degree at most $6L\sum_D D/K_D<L$.
+
+In $E=\ZZ[\xi]$ with $\xi$ a primitive $pL$-th root let
+$z_s=\xi^{1+ps}-1$, $0\le s<L$. All point differences and $x_D(z_s)$
+are units after inverting $p$ by the cyclotomic norm of $1$ minus
+a nontrivial root of $p$-power order. Also $P_a(z_s)$ depends only
+on $s\bmod K_D$. Interpolation gives weights $\omega_s\in E[1/p]$
+for extracting the indicated coefficient on all triple products.
+In detail, set $q=3\sum_D D$, $\widetilde Q=Q/z^q$,
+$\mu_i=[z^{n-3c+q}](1+z)^i/\widetilde Q(z)$, using zero at negative
+indices. Fourier inversion in $1+z$ gives
+\[
+ \omega_s=\frac{Q(z_s)}{L}\sum_{0\le i<L}\mu_i(1+z_s)^{-i}.
+\]
+In particular the sum of the weighted samples of any such product
+lies in $\ZZ[1/p]$. This last detail is essential.
+
+\paragraph{Packing the remaining linear maps.}
+Reserve $h=O(\log n)$ spectator bits with $2^h=\Theta(r)$, where
+$r=(p-1)L$ is the rank of $E$. By Theorem~\ref{th:reverse}, taking
+$2^h$ sufficiently small, fix integer maps $A_1,A_2,D_0$ with
+$D_0(A_1u\cdot A_2v)=(u_i v_i)_{i<2^h}$ in the monic quotient $E$.
+Let $m=n-h$. For a main Boolean address on $m$ bits let $u_a,v_b,t_e$
+be the spectator vectors at ranks $a,b,e$, with ordinary evaluation
+on the spectators and the allowed representatives on the main bits.
+Include the spectator alternating signs in $t_e$. Use
+\[
+ \sum_{s,e}\left\langle D_0\left(
+ \omega_sP_e(z_s)
+ \left[\sum_a P_a(z_s)A_1u_a\right]
+ \left[\sum_b P_b(z_s)A_2v_b\right]\right),t_e\right\rangle .
+\]
+For fixed ranks sum over $s$ \emph{before} pulling the resulting
+scalar through $D_0$. This is legitimate by the scalar descent just
+proved. At a single sample $D_0$ need not be $E$-linear. The main
+alternating sum now gives exactly the desired tensor.
+
+By Theorem~\ref{th:gen} and monic reduction write
+$xy=\sum_{\nu\le O(r)} e_\nu L_\nu(x)M_\nu(y)$ in $E$.
+For each signed band on leg one, prepare the scalar forms
+\[
+     \sum_{a\text{ in band}} L_\nu(P_a(z_s)A_1u_a),
+                 \qquad \nu\le O(r),\quad s\bmod K_D.
+\]
+Use the same main-bit map for all these forms of one signed band.
+It can be applied \emph{after} composing all other linear maps on
+the sparse inputs. Indeed its lower terms times the unaltered
+spectator monomials have strictly smaller total degree. Leg two works
+the same way. Leg three uses all $s,\nu$, with forms
+$\sum_e\langle D_0(\omega_s P_e(z_s)e_\nu),t_e\rangle$.
+Its main-bit deficit is $\Omega(n)$. The other low bands have deficit
+at least $D/4$ for large $n$. On high bands the main-bit input is in
+an upper ball of the same deviation. Apply ordinary zeta there,
+staying in the ball and filling zeros outside it.
+
+Every high ball and every sparse set of main inputs has density
+at most $\exp(-\Omega(w^2/n))$. Constructing and applying the
+dense compositions there costs $o(N)$ even after all polynomial
+factors. Indeed all matrices have polynomial size and bit length,
+by the two integral rank constructions, the finite reciprocal above
+and polynomially many powers of roots and their differences. Use
+one common $p$-power per leg across all bands to clear denominators
+before applying the main maps. Integer constants are generated by
+doubling. Weight tables by prefix enumeration and zero fills are
+charged to the respective volumes. Combine the two scaled tensor
+formulas by Bézout. The scale coefficients may be applied on the
+sparse side.
+
+For each $\nu$ accumulate across the bands by the chain of residue
+classes, sorting by $K_D$ itself. Copy a parent to its children and
+add the new forms, ending with $L$ leaves. This needs only additions
+and address work. Its cost and the cost of all leaf products and the
+third leg are $O(2^m rL)=O(Nn)$, since $\sum_D K_D=O(n)$.
+The cost on either other leg, divided by $O(2^m rn)$, is bounded by
+\[
+ \sum_D \frac{K_D}{n}
+  \left(1+\frac{n/D}{(1+j_D)^{2+\epsilon}}\right)
+ \ll_\eta\sum_{j\ge0}\left(2^{-j}(1+j)^{1+\eta/2}
+                         +(1+j)^{-1-\eta/2}\right)<\infty .
+\]
+
+\paragraph{The omitted central ranks.}
+Use the first central leg, and if available the second central leg,
+in their original order. Three central legs cannot contribute for
+large $n$. If there are two, the third has rank at most $2w+2$.
+Use the consecutive-window bound \eqref{eq:window} for both central
+legs. A common integer product scheme of length $O(w)$, with rank
+$O(w)$ and all linear work $w\log^{O(1)}(2w)$ by
+Theorem~\ref{th:prod}, enforces the sum of ranks by pairing its
+output with the reversed third leg. The $O(w)$ projections on that
+leg use the assumed map at linear deficit after mixing sparse inputs.
+
+If just one leg is central, select the first other leg of rank at
+most $n/3$ as the third. Split each signed band on leg two into
+$O(1+D/w)$ intervals of length at most $w$. For each, the required
+third ranks lie in an interval of length $O(w)$. Pad to the same
+product scheme throughout. The index origin on leg one is fixed.
+All shifts of the output index go into leg three. Thus leg one
+uses only one set of projections for all intervals. The other legs
+use $O(D)$ projections per band, covered by the preceding sum since
+$K_D\ge D$. Within each interval product the main map on a leg is
+independent of the projection. Here there is no spectator packing.
+All noncentral compositions are made on sparse inputs as above.
+The central windows cost
+$N(1+w/n^{1/192})\sqrt n\,n^{o(1)}=o(Nn)$ since
+$.503<1/2+1/192$. Preparing their projections costs
+$Nw\log^{O(1)}(2w)=o(Nn)$. Slot restrictions on the ranks only set
+unused entries to zero. Reversing linear maps has the same control
+cost. Bounded small $n$ use direct multiplication.
+\end{proof}
+
+An exact low-ball zeta algorithm would meet the output condition,
+as would a suitable triangular substitute. The selected-row savings
+proved here alone do not yield the stated summable bound.

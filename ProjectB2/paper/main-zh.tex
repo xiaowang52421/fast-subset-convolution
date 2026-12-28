@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\doclabel}{坐标插入与整数多项式乘法}
+\input{core-cn-format}
+\hypersetup{pdftitle={任意环上的子集卷积和多项式乘法}}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{1.1pt}\@dottedtocline{1}{0pt}{1.8em}{#1}{#2}}
+\makeatother
+\begin{document}
+\thispagestyle{empty}
+\titlepart{任意环上的子集卷积和多项式乘法}{坐标插入、带权不交路径与两个互素的分母系统}
+\noindent\field{摘要}\quad
+令 $N=2^n$。对于任意有单位结合环，本稿给出一套确定性整数算法，用
+\[
+                    O\big(N(1+n)\log(2+n)\big)
+\]
+次环运算求出全部子集卷积。先在不同的输入表中分别插入一个新位。变换之后，这一位必为零，故高秩输出处只有少数表同时有贡献。用带单项式边权的线性规模网络压缩这些表，再在稀少地址上逐层还原。未参与当前变换的外部位提供足够多的独立系数，使编码只需移位与加法。靠近中央的秩层则使用第一版的短步变换。
+
+\medskip
+第二个结果是任意上述环上的普通多项式乘法。两个长度为 $a$ 的系数表可在
+\[
+ a\sqrt{\log(2+a)}\,2^{O(\sqrt{\log\log(4+a)})}
+\]
+次环运算内相乘。构造沿用 OpenAI 的短轴同步与共同参数变形，在素数循环轴上分离二次因子，令两路估值所需的整数分母互素。所有常数从单位元生成。另用多项式位时间生成整数秩分解，可使两个算法的双线性乘法门数分别为 $O(Nn)$ 与 $O(a)$。全文同时核算确定性生成和地址操作。若只需要子集卷积的固定次对数余项，可以跳过使用解析数论的部分。
+
+{\renewcommand{\baselinestretch}{1.05}\small\tableofcontents}
+\vfill
+\noindent\textcolor{graytext}{\small 第二轮研究稿。未经过外部同行评审。附录自第一版改编，保留完整的前序证明。}
+\clearpage
+\input{zm-overview}
+\input{zm-insert}
+\input{zm-network}
+\input{zm-prod}
+\input{zm-sync}
+\input{zm-count}
+\input{zm-word}
+\input{zm-scope}
+\clearpage
+\appendix
+\input{core-cn-basic}
+\input{core-cn-kernel}
+\input{core-cn-growth}
+\input{core-cn-step}
+\input{zm-linear}
+\input{zm-reverse}
+\input{zm-tree}
+\input{zm-mixed}
+\input{m-ref}
+\end{document}

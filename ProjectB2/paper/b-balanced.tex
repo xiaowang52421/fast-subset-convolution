@@ -1,0 +1,119 @@
+\section{Balanced pencils}\label{sec:balanced}
+
+\subsection{Substitution on a graph}
+The next lemma explains why balanced factors cost no additional ratio
+in the presence of even one group in $I$.
+
+\begin{lemma}\label{lem:absorb}
+Let $F$ have degree $d=2r-2+e$, $e>0$, $r\ge2$, and minimal relation $q$.
+Let $G$ be balanced of degree $2s-2$ with a basis $P,Q$ of its
+degree-$s$ relations. There exists a binary tensor of degree
+$D=sd+2s-2$ and minimal recurrence order $rs$, with relation $q(P,Q)$,
+whose power decompositions pull back term by term to decompositions of
+$F\otimes G$. Its excess degree is $se$.
+\end{lemma}
+\begin{proof}
+Consider the map
+\[
+ S_d\otimes S_{2s-2}\longrightarrow S_D,\qquad
+ f\otimes g\longmapsto f(P,Q)g.
+\]
+It is onto. Indeed $P S_a+Q S_a=S_{a+s}$ for $a\ge s-1$, by coprimality
+and dimension counting with intersection $PQ S_{a-s}$, taking negative
+degrees to mean zero. Iterate this identity.
+The kernel contains the image of multiplication by $uQ-vP$ on forms
+of bidegree $(d-1,s-2)$ in the two pairs of variables. This multiplication
+is injective and its dimension $d(s-1)$ is exactly the nullity.
+The functional $F\otimes G$ kills this image, so it descends to a
+functional $F'$ on $S_D$. Evaluation at $z$ pulls back to evaluation
+at $(P(z),Q(z))$ and at $z$.
+
+The same surjectivity with $d-r$ in place of $d$ shows that $q(P,Q)$
+is a relation. To check minimality, choose a degree-$e$ test $b$ so
+that the pairing $F(bff')$ on $S_{r-1}$ is nonsingular, as in
+Lemma~\ref{lem:rec}. Test the new tensor on two copies of
+$f(P,Q)g$, with $f\in S_{r-1}$ and $g\in S_{s-1}$, and insert $b(P,Q)$
+on the remaining positions. Its matrix is the Kronecker product of the
+two nonsingular middle pairings, of rank $rs$. A smaller recurrence
+would bound this rank by its order, using a chart in which that recurrence
+is monic. Finally $D-2rs+2=se$.
+\end{proof}
+
+A multiple root of $q$ gives a multiple root of $q(P,Q)$.
+Starting with any factor in $I$ and applying Lemma~\ref{lem:absorb}
+successively preserves the ratio $e/r$ and multiplies the local order
+by each balanced order. Then Proposition~\ref{prop:upper} applies.
+In characteristic zero all balanced groups already have simple nodes.
+Together with Proposition~\ref{prop:lower} this proves
+Theorem~\ref{thm:main}. If a simple nonbalanced group is used instead
+and at least one composed balanced map is inseparable, the resulting
+minimal relation has a multiple root: the final map of the line has
+zero derivative, so each fibre has multiple points counted with
+multiplicity. This observation will give a second upper bound for the
+exceptional case.
+
+\subsection{A cycle of balanced groups}
+In the rest of this section all groups are balanced. Use the homogeneous
+pair $\psi=[q:p]$ of Lemma~\ref{lem:rec}, writing affine points with
+representatives $(x,1)$ and monomial columns $v(x)=(1,x,\ldots,x^{r-1})^\tr$.
+Let $M_0$ denote the product of their middle matrices, of size $B$.
+The convention on the two homogeneous coordinates in this paragraph
+puts the affine coordinate first.
+
+\begin{lemma}\label{lem:bezout}
+For one such matrix $M=(m_{a+b})_{0\le a,b<r}$ we have
+\begin{equation}\label{eq:kernel}
+ v(x)^\tr M^{-1}v(y)=\frac{q(x)p(y)-p(x)q(y)}{x-y}.
+\end{equation}
+At a common argument the right side is interpreted by polynomial continuation.
+It vanishes identically on the diagonal for an inseparable pencil.
+\end{lemma}
+\begin{proof}
+Call the right side $C(x,y)$. Modulo $q(x)$ its quotient by $p(x)$ is
+congruent to $(q(x)-q(y))/(x-y)$. Multiplying the latter by $f(x)-f(y)$
+for $\deg f<r$ gives, modulo $q(x)$, a polynomial in $x$ of degree at most
+$r-2$. Its top coefficient is zero. The divided difference of $q$ alone
+has top coefficient one. Thus $\ell_x(f(x)C(x,y))=f(y)$, proving
+\eqref{eq:kernel}. Homogenization replaces the denominator by the
+two-point determinant. On the diagonal the numerator after division
+is the Wronskian, identically zero for an inseparable map.
+\end{proof}
+
+\begin{proposition}\label{prop:cycle}
+If at least one of the balanced pencils is inseparable, the product has
+a partially symmetric decomposition with $B+1$ terms.
+\end{proposition}
+\begin{proof}
+Choose points successively by $z_{i+1}=\psi_i(z_i)$ and impose cyclic
+closure. The composed morphism has degree $B$ by composition of coprime
+homogeneous pairs. Its derivative vanishes. The fixed-point equation
+has degree $B+1$ and only simple solutions: in local coordinates at a
+fixed point the derivative of the map minus the identity is $-1$.
+The equation is not identically zero. There are $B+1$ tuples, with
+distinct points in every coordinate since any coordinate determines the
+whole tuple.
+
+Choose representatives and write the homogeneous image of $z_{ai}$
+as $\lambda_{ai}z_{a,i+1}$ with $g_a=\prod_i\lambda_{ai}\ne0$.
+Let $E$ have columns $\bigotimes_i v_i(z_{ai})$, using homogeneous
+monomials of degree $r_i-1$. For $a\ne b$ the product in
+\eqref{eq:kernel} telescopes: the numerator is the next two-point
+determinant times $\lambda_{ai}\lambda_{bi}$. On the diagonal one factor
+vanishes. Hence with $D=\diag(g_a)$ and $\mathbf J$ the all-ones matrix,
+\[
+              G=E^\tr M_0^{-1}E=D(\mathbf J-\Id)D .
+\]
+The characteristic divides $B$ because an inseparable rational map
+has degree divisible by the characteristic. This also follows here
+from $q'=p'=0$ in affine coordinates. Thus $\mathbf J^2=\mathbf J$,
+$\rk G=B$, and $G(-D^{-2})G=G$. The matrix $E$ has full row rank.
+Using a right inverse in this last identity gives
+$E(-D^{-2})E^\tr=M_0$. It recovers every tensor entry since every weight
+between zero and $2r_i-2$ is a sum of two weights at most $r_i-1$.
+\end{proof}
+
+The partially symmetric lower bound of $B+1$ follows already from
+Lemma~\ref{lem:bezout}. A decomposition of length $B$ would give two
+bases with nonzero inverse pairing at each matching pair, whereas any
+power column has zero self-pairing. In the ordinary rank problem the
+two halves may differ. We handle that possibility next.

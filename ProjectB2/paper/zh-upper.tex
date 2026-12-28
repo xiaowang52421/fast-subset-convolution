@@ -1,0 +1,167 @@
+\section{耦合求值上界}
+
+本节暂只保留 $I$ 中各组，假设它非空，$V,L$ 也按保留的组重算。
+目标是对全部 $\deg f_i\le d_i=2r_i-2+e_i$，用至多 $L$ 个共同的求值点表示
+$\prod_i\ell_i(f_i)$。
+
+\subsection{构造自由商}
+继续令 $q_i(0)=0$，故 $p_i(0)\ne0$。取次数至多 $e_i$ 且与 $q_i$ 互素的 $a_i$，记
+\[
+ s_i=(p_i/a_i)\bmod q_i,\qquad Q_i(x,t)=q_i(x)-t s_i(x).
+\]
+要求 $Q_i$ 在 $K(t)$ 上可分。若 $(q_i/p_i)'\ne0$，取 $a_i=1$ 即可。
+否则互素性迫使 $q_i'=p_i'=0$。此时取 $a_i=1+\alpha x$。
+在 $\alpha=0$ 处，$s_i$ 关于 $\alpha$ 的线性项为 $-x p_i\bmod q_i$，
+其对 $x$ 的导数为 $-p_i$，因为约化只减去 $q_i$ 的常数倍。
+故泛型 $\alpha$ 给出 $s_i'\ne0$。这里用了 $e_i\ge1$。
+下文的泛型选择均只需在无限域上避开有限多个真代数条件。
+
+建立
+\[
+ \mathcal B=K[t][x_i:i\in I]/(Q_i(x_i,t):i\in I),\qquad
+ A=\prod_i a_i(x_i),\quad H=\prod_i h_i(x_i),
+\]
+其中 $h_i$ 是待选的 $e_i$ 次多项式。由于每个 $Q_i$ 首一，
+$\mathcal B$ 在 $K[t]$ 上有标准的 $V$ 元自由基。以 $\phi_t$ 表示取 $\prod_i x_i^{r_i-1}$ 的系数。
+由 $q_i,s_i$ 的 Bézout 恒等式知所有 $s_i$ 在整个 $\mathcal B$ 上都是单位。
+取非零 $\lambda$，用 $m_z$ 表示乘 $z$ 的矩阵，定义
+\begin{equation}\label{eq:r}
+ D(t)=\det m_{\lambda A-tH},\qquad
+ R_f(t)=\phi_t\left(\frac{\lambda\prod_i f_i(x_i)}
+                    {(\lambda A-tH)\prod_i s_i(x_i)}\right).
+\end{equation}
+有 $D(0)\ne0$，$R_f(0)=\prod_i\ell_i(f_i)$。由伴随矩阵恒等式，所有可能的有限极点均来自 $D$。
+
+\subsection{无穷远处}
+\begin{lem}
+若每个 $h_i$ 恰有 $e_i$ 次且与 $s_i$ 互素，则 $\deg D=L$，且 $R_f$ 在无穷远为零。
+\end{lem}
+\begin{proof}
+$\det m_H$ 为 $\operatorname{Res}_x(Q_i,h_i)^{V/r_i}$ 的乘积。
+在分裂域上，先在 $Q_i$ 各根处乘 $h_i$ 的值，再交换两组根，可得每个结式在非零常数倍意义下等于
+$\prod_{h_i(z)=0}(q_i(z)-t s_i(z))$，重根计重数，所以次数为 $e_i$。
+
+置 $u=1/t,\ y_i=1/x_i$。以 $g^*(y)=y^b g(1/y)$ 表示翻转，
+其中 $q_i,s_i$ 取 $b=r_i$，$a_i,h_i$ 取 $b=e_i$，$f_i$ 取 $b=d_i$。
+翻转后方程为 $\widetilde Q_i=s_i^*-u q_i^*$。在 $u=0$ 处正则的有理函数局部环上，
+首项系数 $s_i(0)$ 可逆，故归一后方程仍给出有限自由代数。
+在 $u=0$ 时 $q_i^*,h_i^*$ 各自均与 $s_i^*$ 无公共根，包含 $y_i=0$ 在内。
+因此它们的乘法行列式是单位，$A/H=A^*/H^*$ 在该模型中正则。
+于是
+\[
+ D(t)=(-t)^V\det m_H\cdot\det m_{1-\lambda u A^*/H^*}.
+\]
+最后一个行列式在 $u=0$ 时等于一，所以 $\deg D=V+\sum_i e_i V/r_i$。
+
+首一单根多项式 $Q$ 的顶次系数泛函由 Lagrange 插值得
+$\phi_Q(g)=\sum_{Q(z)=0}g(z)/Q'(z)$。在 $K(t)$ 的分裂域上用此式，注意在根处有
+\[
+ Q_i'(x_i,t)=t y_i^{2-r_i}\widetilde Q_i'(y_i,u),\qquad
+ s_i(x_i)=u y_i^{-r_i}q_i^*(y_i),
+\]
+导数均指空间变量。因此
+\[
+ R_f(t)=\lambda u\!
+ \sum_{\widetilde Q_i(y_i,u)=0\ \forall i}
+ \frac{\prod_i f_i^*(y_i)}
+ {(\lambda u A^*-H^*)\prod_i q_i^*(y_i)\widetilde Q_i'(y_i,u)}.
+\]
+求和部分是翻转后的首一商里取 $\prod_i f_i^*/((\lambda u A^*-H^*)\prod_i q_i^*)$
+的顶次系数再除以 $\prod_i s_i(0)$。由上面的单位检验，它在 $u=0$ 处正则。
+不需要 $u=0$ 时各方程仍然只有单根。外面的 $u$ 因子给出结论。
+\end{proof}
+
+\subsection{逐分支数极点}
+\begin{lem}
+可选 $h_i,\lambda$，使得在 $D$ 的每个零点 $\tau$ 上，各 $Q_i$ 都只有单根。
+满足 $\lambda A=\tau H$ 的每个根元组对 $D$ 恰贡献一重。
+\end{lem}
+\begin{proof}
+只有有限多个有限参数使任意 $Q_i$ 有重根。
+同样，只有有限多个参数使所在纤维含 $A=0$ 的元组，因为 $q_i,a_i$ 互素。
+选 $h_i$ 使得在这些后者的全部元组上 $H\ne0$。此时 $A$ 和 $tH$ 在有限纤维上没有公共零点。
+由有限代数的元可逆当且仅当在每个几何点上非零，只须避开有限多个 $\lambda$ 就能排除全部这些纤维。
+
+在 $Q_i$ 的公共有限可分分裂域上，$d/dt$ 由隐微分延拓。
+对每个根元组，$tH/A$ 的导数作为 $h_i$ 系数的多项式不恒为零。
+否则先特化全部 $h_i=1$ 得 $(t/A)'=0$，再把一个换为 $x_i$，将有
+$(t/A)x_i'=0$。但 $x_i'=s_i(x_i)/Q_i'(x_i,t)\ne0$。因 $e_i\ge1$，这两种检验特化都合法。
+所以可同时选定全部 $h_i$，使每个元组的导数非零。这些导数的乘积对各根集对称，是 $K(t)$
+中的非零元素。除再去掉有限多个参数外，各导数处处不为零。最后选择 $\lambda$ 避开这些纤维的有限个禁值。
+
+在任一剩余根 $\tau$ 处，每个局部根唯一延拓到关于 $t-\tau$ 的形式幂级数，
+因为每一步新系数的乘数都是非零空间导数。此时行列式正是所有元组上 $\lambda A-tH$ 的乘积，
+每个消失的因子都由导数条件保证只有一重。同一参数 $\tau$ 可以有多个不同元组。
+\end{proof}
+
+在式~\eqref{eq:r} 的每一条这样的分支上展开，简单极点的系数为一个标量乘 $\prod_i f_i(x_i(\tau))$。
+由于 $R_f$ 在无穷远为零，部分分式在 $t=0$ 处给出这些求值的加权和，权为
+\[
+ \frac{-\lambda}{\displaystyle
+ \tau\,\left.\frac{d}{dt}(\lambda A-tH)\right|_{\tau}
+ \prod_i s_i(x_i(\tau)) Q_i'(x_i(\tau),\tau)} .
+\]
+导数沿相应分支取。逐元组计数恰有 $\deg D=L$ 个候选项。
+这证明保留的组有 $L$ 项的部分对称上界。单根组分开拆分即可乘回各自的 $r_i$。
+
+\section{平衡因子与不可分映射}
+
+\subsection{沿有理映射的图合并两个因子}
+\begin{lem}\label{l:graph}
+设 $F$ 的阶数 $d=2r-2+e$，$e>0$，$r\ge2$，最低递推为 $q$。
+平衡因子 $G$ 的阶数为 $2s-2$，最低递推空间的基为 $P,Q$。
+则存在一个阶数 $D=sd+2s-2$、最小递推阶 $rs$ 的二元对称张量，最低递推为 $q(P,Q)$。
+其任一幂分解逐项拉回都给出 $F\otimes G$ 的分解，新余量为 $se$。
+\end{lem}
+\begin{proof}
+取满射
+\[
+ S_d\otimes S_{2s-2}\longrightarrow S_D,\qquad f\otimes g\longmapsto f(P,Q)g.
+\]
+满性由 $P S_a+Q S_a=S_{a+s}$ 对每个 $a\ge s-1$ 成立并迭代得出，
+后式只需用互素性计算交集 $PQ S_{a-s}$ 的维数，负次数视为零。
+核包含以 $uQ-vP$ 乘双次数 $(d-1,s-2)$ 多项式的像。乘法单射，故此像维数 $d(s-1)$ 与核相同。
+$F\otimes G$ 在该像上为零，因此降成 $S_D$ 的泛函。点 $z$ 的求值会拉回到 $(P(z),Q(z))$ 和 $z$ 的乘积求值。
+
+以 $d-r$ 代替 $d$ 再用满性，知 $q(P,Q)$ 确是递推。
+取 $b\in S_e$ 使 $F(bff')$ 在 $S_{r-1}$ 上可逆。新张量的两端各取
+$f(P,Q)g$，其中 $f\in S_{r-1},g\in S_{s-1}$，其余乘 $b(P,Q)$。
+配对矩阵是两个可逆中间矩阵的 Kronecker 积，秩为 $rs$。若有更短递推，
+换坐标令其首一，此配对秩至多等于更短递推的次数，矛盾。最后 $D-2rs+2=se$。
+\end{proof}
+
+若 $I$ 非空，取其中一组依次吸收所有平衡组。原来有重根的递推经代入仍有重根，
+且 $e/r$ 不变。故前节的构造证明定理~\ref{t:main}。若用原来可分的非平衡组来吸收，
+只要合成的映射中有一步不可分，复合映射导数恒为零，拉回的递推也会有重根。
+这给出定理~\ref{t:exc} 的一个上界。
+
+\subsection{平衡组首尾相接的分解}
+现在只看全部平衡组。对一组令 $M_0=(m_{a+b})_{0\le a,b<r}$，
+$v(x)=(1,x,\ldots,x^{r-1})^\tr$，则
+\begin{equation}\label{eq:bez}
+ v(x)^\tr M_0^{-1}v(y)=\frac{q(x)p(y)-p(x)q(y)}{x-y}.
+\end{equation}
+事实上右侧记为 $C(x,y)$，在 $K(y)[x]/q$ 里 $C/p(x)$ 与
+$(q(x)-q(y))/(x-y)$ 同余。后者乘 $f(x)-f(y)$ 再模 $q$ 后次数至多 $r-2$，
+而其自身的顶次系数是一，因此 $\ell_x(f(x)C(x,y))=f(y)$。
+这就验证了式~\eqref{eq:bez}。齐次化后分母换成两点行列式。
+在两点相同时按多项式延拓，不可分映射在这里给出零。
+
+令 $\psi_i=[q_i:p_i]$，坐标按仿射代表 $(x,1)$ 排列。
+若至少一个平衡组不可分，选取 $z_{i+1}=\psi_i(z_i)$，最后一组再接回第一组。
+复合映射次数为 $B$ 且导数为零。不动点方程齐次次数为 $B+1$，
+在任意不动点的局部坐标下，映射减恒等的导数是 $-1$，故无重根。
+有 $B+1$ 个不同元组，任一坐标均能唯一决定整个元组。
+
+选取非零齐次代表，把第 $a$ 个元组的实际齐次输出写作
+$\lambda_{ai} z_{a,i+1}$，置 $g_a=\prod_i\lambda_{ai}$。
+以所有列 $\bigotimes_i v_i(z_{ai})$ 构成矩阵 $E$，此时 $v_i$ 使用 $r_i-1$ 次齐次单项式，
+$M$ 表示所有平衡中间矩阵的积。在两个不同元组间相乘式~\eqref{eq:bez}，
+分子的下一点行列式与下一分母相消。对角因不可分组为零。因此
+\[
+     H=E^\tr M^{-1}E=D_g(\mathbf J-\Id)D_g,\qquad D_g=\diag(g_a),
+\]
+其中 $\mathbf J$ 是 $B+1$ 阶全一矩阵。不可分映射的次数被特征整除，故域中 $B=0$，
+$\mathbf J^2=\mathbf J$，$\rk H=B$，$H(-D_g^{-2})H=H$。
+$E$ 行满秩，对最后一个等式使用 $E$ 的右逆得 $E(-D_g^{-2})E^\tr=M$。
+两半的重量和覆盖所有张量坐标，从而得到 $B+1$ 个幂的分解。

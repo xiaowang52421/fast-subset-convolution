@@ -1,0 +1,110 @@
+\section{A simultaneous local test}\label{n:local}
+
+Fix a place above zero and use normalized order $v=\ord_v/e_v$, so
+$v(t)=1$. Write $\mathfrak a_h$ for elements of order at least $h$.
+In the presentation normalize each column of $C'$ to be integral
+and primitive, compensating on another side. Choose a constant
+$w\in A$ which is a unit and avoids the zeros of all $b_j$, and
+absorb the factors so $b_j(w)=1$. These finite open conditions
+are possible over the infinite constant field. Contract the second
+side to obtain $M_y=C'\diag(b_j(y))(A')^\tr$. Then $M_w(0)$ is
+invertible. Put
+\[
+ U_x=M_{wx}M_w^{-1},\quad D_x=\diag(b_j(wx)),\quad
+ P=(A')^\tr M_w^{-1} C'-I_R .
+\]
+Writing $L_x$ for multiplication by $x$ on $A$, we have
+\begin{equation}\label{n:slice}
+ U_x(0)=L_x^\tr,\quad U_x C'=C'D_x+C'D_xP,\quad
+ \rk P=R-N\le s .
+\end{equation}
+Indeed the specialization follows by moving $x$ to the third input,
+and $I+P$ is a projection of rank $N$. The $U_x$ themselves are
+regular over the original base local ring. The common right factor
+$P$ in all errors will matter twice.
+
+\subsection{Testing every generator at once}
+Fix $0<\rho<1/b$. Call a column bad if some diagonal entry
+$\lambda_{ij}=(D_{x_i})_{jj}$ has order below $\rho$. For a split
+presentation use $\rho=1$ and call a column bad if some order is
+nonpositive, taking the original field $K(t)$.
+
+Let $c$ be the largest divisor of $b$ prime to the characteristic
+($c=b$ in characteristic zero). Take a primitive $c$th root $\xi$.
+There exist matrices $\beta_i$ of a common side $m=c^n$ with
+$\beta_i^c=I$ and $\beta_i\beta_j=\xi\beta_j\beta_i$ for $i<j$.
+Indeed use the shift $Se_k=e_{k+1\bmod c}$ in position $i$, and
+$Ze_k=\xi^{-k}e_k$ in all earlier positions, with identities later.
+For $c=1$ just take scalar ones. For commuting coefficients $a_i$,
+\begin{equation}\label{n:qbinom}
+              \left(\sum a_i\otimes\beta_i\right)^b
+                 =\left(\sum a_i^b\right)\otimes I .
+\end{equation}
+For the $c$th power, expansion of two $\xi$-commuting summands
+gives mixed coefficients $\prod_{j=0}^{r-1}(1-\xi^{c-j})/
+\prod_{j=1}^{r}(1-\xi^j)$ for $0<r<c$, in the order with powers of
+the second summand first. This formula follows by multiplying
+successive powers and moving one summand past the other. Each such
+coefficient vanishes. Induct on the number of summands and apply
+the remaining Frobenius power $b/c$.
+
+Write $U_i=U_{x_i},D_i=D_{x_i}$. For general constants $\alpha_i$
+form
+\[
+ R_*=\sum_i\alpha_i U_i\otimes\beta_i,\quad
+ D_*=\sum_i\alpha_i D_i\otimes\beta_i,\quad C_*=C'\otimes I_m .
+\]
+At zero the $U_i$ commute and are annihilated by the $b$th power.
+Thus $v(R_*^b)\ge1$, where matrix order means minimum entry order.
+On each bad block $D_*^b$ is scalar of order $b\min_i v(\lambda_{ij})$.
+The leading terms cannot cancel for general $\alpha$ since distinct
+$\alpha_i^b$ are distinct monomials. By \eqref{n:slice} the difference
+$R_* C_*-C_*D_*$ has rank at most $ms$. Telescope through $b l_0$
+powers and restrict to the bad blocks. Right multiplication by the
+inverse power on these blocks only gives
+\begin{equation}\label{n:bad}
+ C'_{\rm bad}\otimes I_m=E_1+E_2,\quad
+ v(E_1)\ge l_0(1-b\rho),\quad \rk E_2\le b l_0ms .
+\end{equation}
+In the split case the order bound is $l_0$. Both summands are
+integral, the second by subtraction. Whenever the order bound is
+at least $h$, at most $b l_0s$ Smith orders of $C'_{\rm bad}$ are
+below $h$. Indeed take a saturated left kernel for $E_2$ and reduce.
+At least $mN-b l_0ms$ independent directions have lifts carried
+to order at least $h$. Smith diagonalization gives the assertion
+since tensoring by $I_m$ repeats the orders $m$ times. This rank
+argument makes no algorithmic claim about constructing the large
+test matrices.
+
+\subsection{One shared error space for the good columns}
+Let $\pi$ select the good coordinates and set
+$Y=\pi(\im P^\tr)$. For $i\ge0$ define subspaces of the residue
+space, identified with $A$, by integral lifts $f$:
+\[
+ \begin{aligned}
+ V_i&=\{\bar f:(C'_{\rm good})^\tr f\in\mathfrak a_{i\rho}^{\,\#\rm good}\},\\
+ W_i&=\{\bar f:(C'_{\rm good})^\tr f\in Y+\mathfrak a_{i\rho}^{\,\#\rm good}\}.
+ \end{aligned}
+\]
+In particular $V_0=A$. We have
+\begin{equation}\label{n:prop}
+ V_i\subseteq W_i,\qquad \dim W_i-\dim V_i\le s,\qquad
+                      x_j V_i\subseteq W_{i+1}\quad(1\le j\le n).
+\end{equation}
+Choose lifts of a basis of $W_i$ and their error vectors in $Y$.
+The relations killing those errors have a saturated integral basis,
+losing at most $\dim Y\le s$ dimensions after reduction. This proves
+the dimension inequality. For propagation apply $U_j^\tr$ to a lift
+and transpose \eqref{n:slice}. After projection the error belongs to
+$Y$, and all retained diagonal entries increase order by $\rho$.
+Only the reduction of $U_j$ and the unchanged common error are
+needed in this step.
+
+Finally, from lifts of a basis of $V_k$, impose the vanishing of
+the low-order Smith directions of the bad columns. This costs at
+most $b l_0s$ dimensions when \eqref{n:bad} covers height $h=k\rho$.
+Use the saturated kernel on these very lifts. Intersecting two
+spaces of residue classes without matching their lifts would not
+justify this operation. The resulting space lifts to order at
+least $h$ on \emph{all} columns. We write $U(h)$ for the full space
+with this property.

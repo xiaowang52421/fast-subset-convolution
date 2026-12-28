@@ -1,0 +1,45 @@
+\documentclass[a4paper,11pt]{article}
+\newcommand{\doclabel}{误差次数与子集卷积}
+\input{zh-common}
+\hypersetup{pdftitle={子集卷积的张量秩与最优单变量插值}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Aa}{\mathcal A}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\BB}{\mathcal B}
+\begin{document}
+\titlepart{子集卷积的张量秩与最优单变量插值}{截断多项式乘法的误差次数、退化阶和完整取样成本}
+\thispagestyle{plain}
+
+\noindent\field{主要结论}\quad
+在有理数域上，$n$ 位子集卷积有一个长度为 $(n+5)2^{n-2}$ 的双线性分解。
+四位时只用 $36$ 项。与已有的 $34$ 项下界合并，普通张量秩落在 $[34,36]$。
+在一类常用的插值算法中，可以证明这个上界对所有 $n$ 都最优。
+这类算法要求多项式张量在零点给出目标，一般点在代数闭包上只用 $2^n$ 项，
+并按次数取足够多的样本做完整单变量插值。
+我们还确定了所有等边盒在任意特征下的最小误差次数；当边长不被特征整除或为特征的幂时，最小完整费用也已确定。我们的下界允许选择特殊的低秩样本，包括无穷远点。结合随机取整与匹配，下界还能推广到多参数、混合高阶取样和含零坐标的样本。
+
+\medskip
+\noindent\field{方法}\quad
+上界为同一张网格选择三套不同的多项式基，使每个点能看到的三个最高次数之和尽量均匀。
+给不同直线单独加高次项，可以让某个样本的指定求值点消失。
+下界利用切片所生成的可分代数，考察其迹判别式在各参数点的零点阶。
+两套多项式整基的换基行列式给出一个全局约束，恰好补上只研究零点局部时缺少的项。
+
+\medskip
+\noindent\field{适用范围}\quad
+普通张量秩只计两个输入线性形式之间的乘法。构造、求值与重组这些形式还需要线性运算。
+本文没有从项数推出同阶总环运算，也没有证明一般三端张量秩达到上述上界。
+四位证书已由 Lean 4 内核核验。其余一般结论为书面证明，尚待外部同行评审。
+\tableofcontents
+\clearpage
+\input{za-results}
+\input{za-build}
+\input{za-lower}
+\input{za-wild}
+\input{za-mixed}
+\input{za-cases}
+\input{za-multi}
+\input{za-check}
+\input{a-references-zh}
+\end{document}

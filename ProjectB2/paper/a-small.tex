@@ -1,0 +1,116 @@
+\section{Small tensors and exact verification}\label{sec:small}
+
+\subsection{Lower bounds by graded restriction}
+
+For completeness we give the short graded argument needed here,
+following the elimination and shadow bounds of Pullagurla
+\cite[Section 2]{Pull}. Write $\Aa_j$ for the homogeneous component
+of degree $j$ and $H_{>j}=\sum_{k>j}\dim\Aa_k$. Let $T_{a,c,e}$ denote
+the restriction of $T_0$ to $\Aa_a\times\Aa_c\times\Aa_e$, where
+$a+c+e=D$. In this subsection the three subscripts always refer to
+degrees, and two subscripts refer to box parameters.
+
+\begin{lemma}\label{lem:peel}
+Over every field,
+\[
+             \CP(T_0)\ge H_{>a}+H_{>c}+H_{>e}+\CP(T_{a,c,e}).
+\]
+\end{lemma}
+\begin{proof}
+From any decomposition choose $H_{>a}$ first-side forms forming a basis
+on the subspace of degrees $>a$. They span there since multiplication
+by $1$ is injective. Their common kernel is the graph of a lift of
+degrees at most $a$, sending $s$ to $s+$ terms of degrees $>a$.
+In particular $1$ lifts to a unit. With this unit fixed in the first
+input the other two sides still pair perfectly. Thus one can choose
+$H_{>c}$ second-side forms among the remaining terms and restrict to
+their kernel in the same way.
+
+Products of the two lifts span all degrees at most $a+c$ after projection.
+Indeed every monomial of degree $k\le a+c$ splits into two of degrees at
+most $a,c$. Its lifted product has only higher-degree corrections,
+so the projected coefficient vectors form a triangular spanning family.
+Under the perfect pairing this implies that the remaining third-side
+forms span the dual of the degrees $>e$. Kill $H_{>e}$ more terms
+by the corresponding lift. On the degrees $a,c,e$ every correction
+has total degree above $D$ and vanishes. The restricted decomposition
+therefore gives the claim.
+\end{proof}
+
+For $(b,n)=(3,2)$ and $(a,c,e)=(1,1,2)$ the three charges are
+$6,6,3$. The remaining tensor has three independent matrix slices, so
+the lower bound is 18. For $(4,2)$ take $(2,2,2)$, with charges
+$10,10,10$. Its slice space consists, in suitable coordinates, of
+\[
+                  \begin{pmatrix}0&x&y\\x&y&z\\y&z&0\end{pmatrix}.
+\]
+The principal two-row minors force $x=y=z=0$ for rank at most one.
+Thus three rank-one matrices cannot span this three-dimensional space.
+The lower bound is 34. For $(2,4)$ take $(1,1,2)$ and charges $11,11,5$.
+The six-dimensional space of symmetric $4$ by $4$ matrices with zero
+diagonal has no nonzero rank-one matrix, by the same minors argument.
+It costs at least seven terms, giving 34. For $(6,2)$ the choice $(3,3,4)$ charges $26,26,21$.
+The five-dimensional space of symmetric Hankel matrices of size four
+with both diagonal corners zero has no nonzero matrix of rank one.
+Indeed rank at most one would force both extreme rows to vanish, and
+together they see every antidiagonal. Hence the bound is $73+6=79$.
+These arguments include characteristic two.
+
+For $(3,3)$ the choice $(2,2,2)$ costs $3\cdot17$ before the final
+restriction. Here are the details for the lower bound of 60 in
+\cite{Pull}. Kill four independent third-side forms on the last
+six-dimensional component. There remain two independent slices, with
+lexicographically leading coefficient indices $K_1,K_2$ of degree four
+made distinct by elimination. An index $K$ labels entries $(I,J)$
+with $I+J=K$, $|I|=|J|=2$. The union of their degree-two divisors has
+at least five elements. Indeed $K$ is a permutation of $(2,2,0)$ or
+$(2,1,1)$ with respectively three or four divisors. Two of the first
+kind share one, a mixed pair shares at most two, and two of the second
+kind share at most three. The rows for these divisors are independent
+in the two slices placed side by side. In a dependence take the
+lexicographically least participating $I$ and use the column $K_j-I$
+of a slice whose leading index is divisible by $I$. All larger rows
+have zero there. This proves a further cost of $4+5=9$.
+
+\subsection{Certificates and coefficient fields}
+
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Tensor & Lower & Comparison & Here & Field of this construction\\
+\midrule
+$W^{\boxtimes 4}$ &34&43&36&$\QQ$\\
+$T_{3,2}$ &18&21&18&$\QQ(\zeta_3)$\\
+$T_{4,2}$ &34&47&34&$\QQ(i)$\\
+$T_{3,3}$ &60&102&63&$\QQ(\zeta_3)$\\
+$T_{6,2}$ &79&121\rlap{$^{*}$}&81&$\QQ(\zeta_6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The earlier four-copy upper bound uses $\QQ(\sqrt{1213})$. The other
+three reported decompositions in \cite{Pull} use $\QQ$.
+Here $^{*}$ denotes the elementary product bound $(2b-1)^n$,
+which is $121$ for $b=6,n=2$.
+The lower bounds agree with \cite[Table 1]{Pull}.
+The first line improves the real bound and gives rational coefficients. The other upper bounds imply complex bounds
+and need not imply the same real bounds.
+
+The binary files in \texttt{certificates/} list an integer numerator,
+a positive denominator and three integer rows per term. An independent
+checker clears denominators and tests each of the $N^3$ entries.
+For four copies the common denominator is $768$, and the 4096 entries
+include 81 ones. The Lean theorem \texttt{Astra.Four.exact} checks the
+complete cleared identity by kernel reduction. The theorem
+\texttt{Astra.Four.rank36} transfers it to a decomposition indexed by
+$\mathrm{Fin}\,36$ over any commutative ring where $768$ is a unit.
+The box checker works with integer pairs after clearing denominators,
+using $\zeta_b^2=u\zeta_b-1$ with $u=-1,0,1$ respectively for $b=3,4,6$.
+It tests all $729,4096,19683,46656$ entries of the four nonbinary
+examples. The general theorems are mathematical proofs, outside the
+scope of the four-copy formal verification.
+
+For the grid in characteristic dividing $b$ a separate checker
+evaluates every tensor coordinate on 15 instances over fields with
+$9,16,25,81$ elements. The sides are $3,4,5,6,9$. It compares a total
+of $1459848$ coefficients and checks the length against $N(1+\beta)$.
+The mixed cases certify the displayed construction only.

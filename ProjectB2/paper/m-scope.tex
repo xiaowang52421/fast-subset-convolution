@@ -1,0 +1,52 @@
+\section{Comparison and scope}\label{s:limits}
+
+\paragraph{Prior work and the distinction from previous claims.}
+Björklund, Husfeldt, Kaski and Koivisto~\cite[Sections 2.3--2.4]{BHKK}
+used rank polynomials and Boolean Möbius inversion to obtain $O(Nn^2)$.
+OpenAI~\cite[Theorem 5.1]{OAI} gave fast prime-radix Fourier circuits
+over $\ZZ[1/p,\zeta_p]$. Their Lemma 6.1 uses field arguments for a more
+general class of tensor powers. Tomar~\cite[Section 5.6, Proposition 5.16]{Tomar}
+gave $O_\eps(N n^{3/2+\eps})$ over rings with $30$ invertible and asked
+in Section 10 about an exponent of $1+o(1)$. His result for $\FF_2$ using
+a change of modulus has a different operation model.
+Zhao~\cite[Theorems 4.1 and 5.1]{Zhao} already obtained
+$O_\eps(Nn^{1+\eps})$ for fields in a nonuniform model, using rank sensitivity,
+sampling, simultaneous repair and transposition. Ye~\cite[Appendix A.3]{Ye}
+gave integer zeta circuits using primes 5 and 7, denominator clearing and
+Bézout. We treat this integral principle as prior work. Our two smaller
+radices make it convenient to control a growing template.
+
+The integral packet and dense tools in the appendices are from
+our first version~\cite{Prev}, which builds on the earlier block-sieve
+construction~\cite{Block}, the affine matrix roots of~\cite{OAI} and
+the analysis of label rectangles in~\cite{Silva}. The new operation
+in Sections~\ref{s:insert}--\ref{s:network} changes the number of
+active bits. It converts weight into a limit on the number of
+simultaneous contributors. Disjoint paths and determinant cancellation
+are classical. We use their unit leading coefficients on formal
+polynomial lists, paid for by the independent external bits. Only
+rare addresses need polynomial decoding.
+
+The elementary leaf in Appendix~\ref{s:int} belongs to the
+two-radix approach of~\cite{CK}. Deformation for multiplication
+in triangular algebras has a long history, e.g.~\cite{LMS,BCHS}.
+The strategy of using smooth primes, a common deformation and
+synchronized layers for a logarithmic exponent of $1/2$ over fields
+is from~\cite{OAI}. Our additions for the integral problem include
+a disjoint pair of odd-order lists, the quadratic times binomial
+prime decomposition, unit splitting avoiding prescribed denominators,
+and a schedule for scaling all coordinates of a synchronized word.
+We claim no lower bound on this logarithmic exponent.
+
+\paragraph{Open issues.}
+In the selected-row computation the harmonic sum accounts for the
+remaining logarithm. Independently forming one ranked coefficient
+list per address already exposes $N(n+1)$ coordinates. This observation
+is a restriction on that implementation, not a bilinear rank lower
+bound. Neither $O(Nn)$ nor $O_\eps(Nn^{1/2+\eps})$ is established
+here. All size bounds use large absolute constants and asymptotic
+cutoffs. No practical crossover or bit bound for arbitrary data
+representations is inferred. The finite tests accompanying this
+draft check local identities. They do not run the full asymptotic
+construction at its theoretical thresholds. These results have not
+been externally peer reviewed.

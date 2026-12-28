@@ -1,0 +1,41 @@
+\section{An integral polynomial multiplication algorithm}\label{s:prod}
+
+The length in a call to Theorem~\ref{th:prod} is now $a$, independent
+of $n$. Set
+\[
+ T=\lceil\log_2(2a)\rceil,\qquad X=\lfloor T^{11/10}\rfloor .
+\]
+The proof uses the geometric transforms, register restoration and
+jet deformation of~\cite[Sections 6--7]{OAI}. We restate the necessary
+constructions since a field algorithm need not survive specialization.
+In particular one cannot simply invert all the $p-1$ for odd primes
+$p$ in both copies of an integer computation. Also a nonzero shear
+coefficient in a ring need not be a permissible diagonal multiplier.
+
+\paragraph{Plan.}
+Build two programs over rings of cyclotomic integers with different
+rational primes inverted. In each program a product of distinct primes
+$p_i$ gives the main cyclic length. Split off a quadratic algebra
+from each nontrivial prime component. Only odd lengths $(p_i-1)/2$
+then need Fourier roots. A common deformation parameter replaces the
+remaining quadratic and binomial algebras by split ones, up to short
+truncated series. We handle arbitrary local shears with units whose
+extra denominators avoid the other program. A synchronous layer can
+now be scaled using just its local weights, without listing a separate
+large rational number for every address. Integer Bézout recombination
+returns the product.
+
+All auxiliary symbols commute with the data. Algebra is first carried
+out over the indicated characteristic-zero coefficient rings, with
+the input coefficients treated as free noncommuting letters. A map
+with an integral description after clearing denominators can then
+be specialized to any $R$, since distinct words are an integral
+basis of the free algebra. No embedding of the input ring in a
+characteristic-zero algebra is assumed.
+
+\paragraph{Two uses of multiplication.}
+The final pointwise products have two variable arguments. A product
+by a precomputed multiplier, a basis change and the reduction modulo
+a fixed monic polynomial are linear operations on data. Keeping these
+two cases apart will allow a separate bill for bilinear products.
+We count both kinds in the total.

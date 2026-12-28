@@ -1,0 +1,75 @@
+\section{Iterating Frobenius corrections}\label{n:power}
+
+Suppose $b$ is a power of the characteristic, $s=b^{cn+o(n)}$,
+$c<1$. The nilpotent maximal ideal $\mathfrak m$ of the box has
+$x^b=0$ for every $x\in\mathfrak m$. Continue with the local
+notation of Section~\ref{n:local}. The matrix $Z_x=U_x^b/t$ is
+regular at zero in the original parameter. Telescoping
+\eqref{n:slice} gives
+\[
+ \rk(Z_x C'-C'D_x^b/t)\le bs,\qquad
+ \rk[Z_x,U_z]\le 2(b+1)s .
+\]
+For the second inequality multiply the commutator by $C'$ on the
+right and use the two approximate column identities in both orders.
+The diagonal parts commute and $C'$ has full row rank. Reduction
+cannot increase rank. Apply Theorem~\ref{n:almost} to $Z_x(0)^\tr$.
+There are $u(x)=a(x)1+x'$ with $x'\in\mathfrak m$ and a constant
+matrix $R_x$ such that
+\[
+ Z_x(0)=L_{u(x)}^\tr+R_x,\qquad
+                 \rk R_x=o(N/n^A)\quad\text{for every fixed }A.
+\]
+The bound is uniform in $x$. Write $tW_x=Z_x-U_{u(x)}-R_x$
+with $W_x$ regular. We get
+\begin{equation}\label{n:correct}
+ \rk\big((tW_x)C'-C'(D_x^b/t-D_{u(x)})\big)
+                    \le(b+1)s+\rk R_x .
+\end{equation}
+
+Start a chain at each generator $x^{(0)}=x_i$ and repeat
+$x^{(j+1)}=(x^{(j)})'$ for $J=\lceil\log_b n\rceil$ steps.
+On a given column write $\lambda_j$ for the diagonal entry of
+$D_{x^{(j)}}$, $a_j=a(x^{(j)})$ and
+$\theta_j=\lambda_j^b/t-a_j-\lambda_{j+1}$. Mark the column if
+some $v(\theta_j)<1-1/n$ or if $v(\lambda_J)<1/b-1/n$.
+For a fixed test in \eqref{n:correct}, telescope through $n^2$
+powers. On its marked columns divide by the nonzero corresponding
+diagonal powers. As $v(tW_x)\ge1$, those columns lie in one common
+subspace of dimension at most $n^2((b+1)s+\rk R_x)$ plus vectors
+of order at least $n$. For the terminal condition use $U_{x^{(J)}}^b$
+with order at least 1 and diagonal $D_{x^{(J)}}^b$ instead, with
+error rank at most $bs$. The sum of all these subspaces over the
+$n$ chains still has dimension $o(N/n^A)$ for every fixed $A$.
+Vanishing on the sum thus suffices to control every marked column
+up to height $n$.
+
+For an unmarked column define, independently of that column, in
+a common finite purely inseparable extension,
+\[
+           \mu_J=0,\qquad
+           \mu_j=\big(t(a_j+\mu_{j+1})\big)^{1/b}.
+\]
+All nonzero $\mu_j$ have positive order. The Frobenius identity
+\[
+     (\lambda_j-\mu_j)^b=t(\lambda_{j+1}-\mu_{j+1}+\theta_j)
+\]
+implies $v(\lambda_0-\mu_0)\ge 1/(b-1)-O_b(1/n)$.
+Indeed start with $1/b-1/n$ and iterate
+$u\mapsto(1+\min(u,1-1/n))/b$.
+Without the cap the distance from the fixed point contracts by
+$1/b$ each time. The cap changes the lower estimate by at most
+$1/(bn)$ at each step before the same contraction.
+
+For each generator subtract its $\mu_0 I$ from both $U_i,D_i$.
+The reduction of $U_i$ stays $L_{x_i}^\tr$ and the old error
+$C'D_i P$ stays unchanged, with the \emph{old} diagonal on the
+right. Thus \eqref{n:prop} still holds on unmarked columns with
+$\rho=1/(b-1)-O_b(1/n)$. Propagate from layer $\lceil un\rceil$
+to the central layers as before. The depth reached is at most $n$
+and we impose the marked-column constraints once at the end.
+Their total rank is $o(N)$. The prime-power constant in
+Theorem~\ref{n:exp} follows by \eqref{n:sum}. This use of the stability
+error only at the end is essential. Charging it at every shadow
+step would not give the displayed entropy constant.
+\qed

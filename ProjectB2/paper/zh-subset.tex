@@ -1,0 +1,175 @@
+\section{子集卷积给出的后果}
+
+\subsection{按位分离的长度}
+记 $N=2^n$。将子集卷积的输出按补集与第三表配对，有
+\[
+ T_n(f,g,b)=\sum_{A\sqcup B\sqcup C=[n]}f(A)g(B)b(C).
+\]
+它由 $W=e_{100}+e_{010}+e_{001}$ 的 $n$ 个外积收集三个对应端得到。
+考虑只在第三端保留按位分离的分解
+\begin{equation}\label{eq:sep}
+ T_n=\sum_{\ell=1}^R A_\ell\otimes B_\ell\otimes\bigotimes_{i=1}^n C_{\ell i},
+ \qquad A_\ell,B_\ell\in K^N .
+\end{equation}
+\begin{cor}
+在任意域上 $R\ge N+nN/2$，在代数闭域上能取到。
+对非零有单位交换环上的系数张量恒等式，这一下界也成立。
+\end{cor}
+\begin{proof}
+每组 $d_i=3,k_i=e_i=1$，最低递推 $q_i=x^2$。
+在代数闭包上用定理~\ref{t:main} 即得域上的下界和代数闭域的上界。
+环上可模任一极大理想，约化后分解项数不会增加。
+\end{proof}
+
+补集重编号只逐位交换两个基向量，不影响条件。也可把条件放在任意一个固定端上。
+附带 Lean 工程从三端系数恒等式直接证明域版本的下界。
+为使这个最重要的特例易于检查，再给出短证。以 $(1,t_i)$ 收缩每个第三端，
+设其第 $\ell$ 项为 $(a_{\ell i},b_{\ell i})$，$h_{\ell i}=a_{\ell i}+t_i b_{\ell i}$，
+$D_{\ell i}=b_{\ell i}/h_{\ell i}$。删去零项后各分母为非零多项式。
+以 $H_\ell=\prod_i h_{\ell i}$ 为权，基本表配对矩阵为
+$\bigotimes_i\left(\begin{smallmatrix}t_i&1\\1&0\end{smallmatrix}\right)$。
+在两端分别增加 $i\notin S$ 的行 $D_{\ell i}A_\ell(S)-A_\ell(S\cup\{i\})$ 和相应的 $B$ 行。
+不同批配对为零，因为将 $H_\ell$ 乘 $D_{\ell i}$ 正是取 $t_i$ 偏导，
+在第零行等于原矩阵的第一行。相同附加批的三项修正均为零，
+只剩权 $b_{\ell i}^2\prod_{j\ne i}h_{\ell j}/h_{\ell i}$。
+其在 $t_i=\infty$ 的 $t_i^{-1}$ 项为 $b_{\ell i}\prod_{j\ne i}h_{\ell j}$，
+对应其余各位基本矩阵的可逆积，故每个附加块的秩都是 $N/2$。总秩即得下界。
+
+对盒状截断乘法，目标为 $\prod_i[a_i+b_i'+c_i=k_i]$，三个端每位取 $0,\ldots,k_i$。
+若第三端按坐标分离，每个坐标允许任意 $k_i+1$ 维向量，则代数闭域上的精确长度为
+\[
+                    V+\sum_i k_i V/(k_i+1),\qquad V=\prod_i(k_i+1).
+\]
+取 $3k_i$ 个位置、仅在重量 $k_i$ 时为一的张量，最低递推可取 $x^{k_i+1}$。
+把第三组的 $k_i$ 条腿并成一块，正好达到允许容量。按重量压缩和复制均为线性映射，
+所以得出所述等式。
+
+\subsection{有限域与变动分块}
+设第 $i$ 位置除 $(1,0)$ 外出现的不同射影方向数为 $t_i$。
+零项可删去，每个 $t_i\ge1$。将这些方向加上 $(1,0)$，
+独立均匀选择一个方向，并在其核里选一个非零收缩向量 $z_i$。
+任一项存活概率是 $\prod_i t_i/(t_i+1)$。
+局部目标矩阵为 $\left(\begin{smallmatrix}z_{i1}&z_{i0}\\z_{i0}&0\end{smallmatrix}\right)$，
+选到 $(1,0)$ 时秩一，否则秩二。比较存活项数与目标秩的期望得
+\[
+                R\ge N\prod_i(1+1/(2t_i)).
+\]
+在 $\FF_q$ 上 $t_i\le q$，故 $R\ge(2+1/q)^n$。
+这一结论依赖基域上的按位分离，在扩域计算后再拆回基域时不能擅自保留这一条件。
+
+若第 $g$ 项的第三端在分划 $\mathcal P_g$ 上可分，允许不同项自行选块，
+任意 $J\subseteq[n]$ 均有
+\[
+ N(1+|J|/2)\le R+\sum_g\sum_{B\in\mathcal P_g}|B\cap J|(|B\cap J|-1).
+\]
+事实上用上一小节的短证，把第三端收缩所得多重线性多项式记为 $h_g$，
+$D_{gi}=\partial_i h_g/h_g$，仅加 $i\in J$ 的批。
+对角附加块首项仍为 $\partial_i h_g$。不同批的偏差仅来自用
+$\partial_i h_g\partial_j h_g/h_g$ 替换 $\partial_{ij}h_g$，若不在同块则差为零。
+每个同块的有序对至多贡献一个秩一误差。扣去全部这些误差后恢复满秩分块对角阵，结论成立。
+若所有项共用 $b$ 块分划，每块选一个代表，得 $R\ge N(1+b/2)$。
+若块大小至多为 $s\ge2$，各位以概率 $1/\sqrt{n(s-1)}$ 独立入 $J$，
+取期望得 $R\ge N(1/2+\tfrac14\sqrt{n/(s-1)})$，其中 $n\ge1$。
+
+\section{无碰撞群编码的等号结构}
+
+设 $b_i=k_i+1$，$k_i\ge1,e_i\ge0$，$V=\prod_i b_i$，$L_0=V+\sum_i e_iV/b_i$。
+有限阿贝尔群元素 $w_i$ 要满足
+\begin{equation}\label{eq:avoid}
+ \sum_i z_i w_i=0,\quad -(b_i-1)\le z_i\le b_i-1+e_i\quad\Longrightarrow\quad z=0.
+\end{equation}
+这是将各组总量与目标 $k_i$ 作差后的单点无碰撞条件。
+\begin{thm}
+满足式~\eqref{eq:avoid} 的群至少有 $L_0$ 个元素。下列表示达到最小值
+\[
+                  b_iw_i=\theta,\qquad \theta+\sum_i e_iw_i=0.
+\]
+若每个 $e_i>0$，则任何达到最小值的带标号群与此表示同构。
+\end{thm}
+\begin{proof}
+消去 $\theta$ 得到 Zhu 与 Nie~\cite[第 8 节]{ZN} 的格，列矩阵为
+$\diag(b_i)+\bb e\mathbf 1^\tr$，行列式为 $L_0$。
+任一关系写成 $z_i=m_i b_i+t e_i$ 且 $t=\sum_i m_i$。
+若 $t>0$，式~\eqref{eq:avoid} 中的上界迫使所有 $m_i\le0$，矛盾。
+若 $t<0$，下界迫使所有 $m_i\ge0$，矛盾。$t=0$ 时所有 $m_i\ge0$ 且和为零，故全零。
+
+令 $B_0=\prod_i\{0,\ldots,b_i-1\}$。沿任一自零至 $\bb e$ 的递增单位步路径平移这个盒子。
+沿 $i$ 一步恰好增加 $V/b_i$ 个此前未出现的点，故并集有 $L_0$ 个点。
+用较晚盒子的点减较早盒子的点，差在式~\eqref{eq:avoid} 的区间内。
+因此并集注入任一合格群，得到下界。
+
+若取等且全部 $e_i>0$，任一坐标子盒的群像都没有非零平移稳定子。
+稳定平移 $c$ 有子盒内表示 $\sum_i a_i w_i$。若 $a_i>0$，把子盒内的 $(b_i-a_i)w_i$ 平移，
+再表示为子盒内一点。两表示相减，$i$ 分量在 $[1,b_i]$，产生禁用关系，矛盾。
+比较前两步为 $i,j$ 和 $j,i$、其余相同的两条路径。
+两并集相差的两个面在这两位分别为 $(b_i,0)$ 和 $(0,b_j)$，其余是初始子盒。
+两并集都填满整个群，故两面像相同，子盒无稳定子给出 $b_iw_i=b_jw_j=\theta$。
+单轴时直接定义 $\theta=b_1w_1$。
+
+每步增加的面等于删去的面平移 $\theta$。所有删面及末盒构成群的分划，
+所有增面及初盒也构成群的分划。故 $B_0=B_0+\sum_i e_i w_i+\theta$，
+再次用稳定子平凡得第二条关系。路径并填满群，故权重生成群。表示群与目标群阶相等，满射即同构。
+\end{proof}
+
+三次情形 $b_i=2,e_i=1$ 时 $p(A)=\sum_{i\in A}w_i$，有
+$p(A)+p(B)=p(S)$ 当且仅当 $A\sqcup B=S$。
+因此零填充两表后作一次群卷积，在 $p(S)$ 读数即得子集卷积，乘法次序可保持。
+$n\ge2$ 时群同构于 $\ZZ/(2(n+2))\times(\ZZ/2)^{n-2}$。
+确实，写 $z=w_1,u_i=w_i-z$，则 $2u_i=0$，
+$(n+2)z=-\sum_{i>1}u_i$，消去一个 $u_i$ 即得。$n=1$ 时为三阶循环群。
+
+即使允许非交换目标群，三张表分别编码成 $\phi(A),\psi(B),\chi(S)$，
+要求 $\phi(A)\psi(B)=\chi(S)$ 当且仅当不交并，最小值也不变。
+用空集归一为 $p(A)=\phi(\varnothing)^{-1}\chi(A)\psi(\varnothing)^{-1}$，
+则 $p(A)p(B)=p(S)$ 与原等式等价。各单元素像两两交换，生成包含所有归一像的阿贝尔子群。
+任意 $\{-1,0,1,2\}^n$ 的差均可写为 $\mathbf1_A+\mathbf1_B-\mathbf1_S$，
+所以此子群满足式~\eqref{eq:avoid}，下界及取等分类均适用。
+
+\section{前序、贡献和仍待解决的问题}
+Ballico 等~\cite{BBCG} 研究了对称张量外积的部分对称秩。
+Gałązka~\cite{Gal} 给出两单项式构造。Canino 等~\cite{CCS} 给出一般 $W$ 乘积的匹配上界。
+Behr~\cite{Behr} 讨论了两个一般二元型的部分对称下界。Zhu 与 Nie~\cite{ZN}
+解决了复数上 $W$ 乘积的部分对称秩，长版第 8 节还给出二元单项式乘积的同一格和精确部分对称秩。
+本稿不主张这些已知结论的首创。新研究集中于允许两个大端各自任意合并的下界、
+一般二元型的耦合求值、正特征不可分例外以及最小标号群的分类。
+有限范围的文献检索不能证明优先权。
+
+经典子集卷积~\cite{BHKK} 与第一版研究~\cite{B1} 讨论全部输出所需的运算。
+群大小、纯项数、线性电路规模、总环运算、地址操作和位运算必须分开。
+最优群的大小恰好是 $N+nN/2$，但全群卷积有自己的代价，不能把大小直接当作环运算上界。
+一般双线性分解还可以让三个端全都跨位组合。单端分离下界不能排除这类分解。
+有限域上的强下界也不适用于只在扩域中按位分离的公式。
+最直接的开放问题是三端完全合并的精确阶、如何在整数系数上共享线性计算，
+以及对一般输入能否达到 $O(Nn\log^{O(1)}n)$ 或 $O_\varepsilon(Nn^{1/2+\varepsilon})$。
+
+\begin{thebibliography}{10}
+\bibitem{BBCG}
+E.~Ballico, A.~Bernardi, M.~Christandl and F.~Gesmundo.
+\emph{On the partially symmetric rank of tensor products of $W$-states
+and other symmetric tensors}. \href{https://arxiv.org/abs/1803.01623}{arXiv:1803.01623}.
+\bibitem{Gal}
+M.~Ga{\l}\k{a}zka. \emph{Multigraded apolarity}.
+\href{https://arxiv.org/abs/1601.06211}{arXiv:1601.06211}, Theorem 1.5 and Section 7.
+\bibitem{CCS}
+S.~Canino, A.~Casarotti and P.~Santarsiero.
+\emph{A new bound on the rank of tensor product of $W$-states}.
+\href{https://arxiv.org/abs/2512.05828}{arXiv:2512.05828}.
+\bibitem{Behr}
+M.~Behr. \emph{The partially symmetric rank of a product of two $W$-states
+and of bihomogeneous binary monomials}.
+\href{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/main/references/behr-tr29-2026-09-13/manuscript/TR29_two_factor_rank.tex}{Open Problems in NLA, manuscript of 13 September 2026}, Section 5.
+\bibitem{ZN}
+W.~Zhu and P.~Nie.
+\emph{The exact partially symmetric rank of products of $W$-states}.
+\href{https://github.com/erenup/w-tensor-product-rank/tree/b60a62dd7fc4595fa82dafdd56649e462440b38f}{Extended manuscript, revision \texttt{b60a62d}}, in particular
+\href{https://github.com/erenup/w-tensor-product-rank/blob/b60a62dd7fc4595fa82dafdd56649e462440b38f/paper/sections/07_binary_monomials.tex}{Section 8 on binary monomials}.
+See also the \href{https://katewenqizhu.github.io/assets/pdf/tensor-rank/2026-11/tr29-sketch.pdf}{short proof sketch}.
+\bibitem{BHKK}
+A.~Bj\"orklund, T.~Husfeldt, P.~Kaski and M.~Koivisto.
+\emph{Fourier meets M\"obius: Fast subset convolution}.
+\href{https://arxiv.org/abs/cs/0611101}{arXiv:cs/0611101}, STOC 2007.
+\bibitem{B1}
+王祎慜 (xiaowang5242), 6.3 Astra Algorithm Research, AI-assisted.
+\emph{Fast subset convolution over arbitrary rings}.
+\href{https://github.com/xiaowang52421/fast-subset-convolution/tree/2026-12-27.1}{Project B, first research draft, version 2026-12-27.1}.
+\end{thebibliography}

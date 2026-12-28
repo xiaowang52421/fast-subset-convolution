@@ -1,0 +1,92 @@
+\section{Two disjoint sets of denominators}\label{s:primes}
+
+\begin{lemma}\label{lem:primes}
+For all sufficiently large $a$, one can deterministically find two
+lists of $2T$ primes each, all distinct, in $[X/2,X]$. Write
+$p=2m+1$ for each prime. Every $m$ is odd, prime to 3, and has
+all its prime factors at most $X^{4/5}$. No prime divides an $m$
+from each list. The search takes $a^{o(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+In this proof $\log$ denotes natural logarithms. Take a cutoff $Y$
+with $\log Y\asymp\log X/(\log\log X)^2$, for instance
+$2^{\lfloor u/v^2\rfloor}$ with $u$ the bit length of $X$ and $v$
+the bit length of $u$. Seek $p\equiv3\bmod4$ with an odd prime
+$q\mid p-1$ in $[X^{1/5},X^{1/4}]$ and no odd prime
+$l\le Y$ dividing $p-1$. In particular $q>Y$ for large $X$. The
+cofactor of $q$ in $m$ is at most $X^{4/5}$.
+
+Here is the analytic input. The Bombieri--Vinogradov theorem in
+the form of~\cite[Theorem 17.1]{BV} gives, for every fixed $A>0$,
+the bound $O_A(X/\log^A X)$ for the sum over moduli
+$d\le X^{1/3}$ of the maximum, over reduced residues, of the absolute
+error in the von Mangoldt weighted count on $(X/2,X]$ with main term
+$X/(2\varphi(d))$. This follows at both endpoints since
+$X^{1/3}$ is below the level of distribution there. In passing to
+prime logarithm weights one can charge $O(\sqrt X\log^2 X)$ per
+modulus for prime powers. The same theorem at modulus 1 gives the
+prime number theorem used below.
+
+Sum over $q$ and apply the odd Bonferroni lower truncation to the
+exclusions $p\not\equiv1\bmod l$, through an odd integer
+$J=C\log\log X+O(1)$. Indeed for a point in $b>0$ bad sets the
+truncated alternating weight is $(-1)^J\binom{b-1}{J}\le0$.
+The moduli $4q\prod_{l\in I}l$ for $|I|\le J$ are distinct, by
+$q>Y$, and at most $X^{1/4+o(1)}$. Each gives one reduced residue.
+Hence all errors together are $O_A(X/\log^A X)+X^{3/4+o(1)}$.
+Dividing the main term by $X/2$ gives
+\[
+ \frac12 \sum_q\frac1{q-1}
+ \left(\prod_{3\le l\le Y,\ l\ {\rm prime}}
+ \left(1-\frac1{l-1}\right)+\text{truncation error}\right).
+\]
+The sum over $q$ tends to $\log(5/4)>0$ by partial summation, and
+$\sum_{3\le l\le Y,\ l\ {\rm prime}}1/(l-1)=O(\log\log X)$.
+Consequently the product is at least $(\log X)^{-C'}$ for a fixed
+$C'$. The absolute truncation error is at most
+$\sum_{j>J}(C''\log\log X)^j/j!$. Taking $C$ large gives less than
+half the product, by $j!\ge(j/\mathrm e)^j$. Choose $A>C'+2$.
+A prime $p$ occurs for at most five choices of $q$. Dropping log
+weights still leaves at least $X/\log^{O(1)} X$ candidates.
+
+Independently color each possible prime factor of the $m$'s in two
+colors with equal probabilities. Keep $p$ for a color if every prime
+factor of $m$ has that color. Each $m$ has at most
+$O((\log\log X)^2)$ distinct factors. Each count has expectation
+at least $X\exp(-O((\log\log X)^2))$. Only pairs with common
+factors can contribute off-diagonal covariances. Thus its variance
+is bounded by
+\[
+ X+\sum_{u>Y}\lfloor X/u\rfloor^2=O(X+X^2/Y)=o((\text{expectation})^2).
+\]
+Both counts can exceed $2T$ simultaneously by Chebyshev's inequality.
+Use trial division and enumerate the $2^{O(X^{4/5})}$ colorings.
+This is $a^{o(1)}$ bit work. Take the first $2T$ successes per color.
+\end{proof}
+
+\paragraph{Coefficient algebra.}
+For a list fix $\ell=2$ for the first, $\ell=3$ for the second. Set
+\[
+ S=\ell\prod_{p}pm,\quad
+ M=\operatorname{lcm}\left(\{m\}_p\cup
+     \{\ell^{\lceil\log_\ell(2X)\rceil}\}\right),\qquad
+ E=\ZZ[1/S,\zeta_M],\quad e=\varphi(M).
+\]
+The two $S$'s are coprime, since all $p$ exceed all $m$ and 2,3
+are excluded from the $m$'s. The maximum power contributed by each
+prime to $M$ is at most $6X$. Hence
+$\log(2M)=O(X^{4/5}\log X)=O(T^{.88}\log T)$.
+Use the power basis of $\Phi_M$. Equivalently take the free quotient
+by the monic polynomial with primitive $M$th roots. Its integer
+coefficients follow by monic division in $x^M-1=\prod_{d\mid M}\Phi_d$.
+All root identities below can be checked at the distinct complex
+roots and then in the free quotient. For a primitive $v$th root
+$\eta=\zeta_M^{M/v}$ with $v\mid M$,
+$\prod_{i=1}^{v-1}(1-\eta^i)=v$. Every factor is a unit, so
+the distinct powers used as nodes have unit differences.
+
+The existence proof need not give an effective asymptotic threshold.
+Search with the stated finite tests. Use schoolbook multiplication
+if the lists are absent, if $Y<3$, or if any of the size tests below
+fail. The search and tests are bounded uniformly, and failures occur
+only at bounded lengths.

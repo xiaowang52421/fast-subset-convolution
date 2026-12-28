@@ -1,0 +1,191 @@
+\section{Scales, construction work and the recurrence}\label{s:count}
+
+\subsection{Counting a layer without paying for each axis separately}
+The short scalar algebra for an unscaled integer computation is
+\[
+           \ZZ[y,z]/(\Phi_M(y),z^h),\qquad 1\le h\le H.
+\]
+A coefficient is represented by $eh$ coordinates. To multiply two
+such arrays, use the substitution $y=w$, $z=w^{2e-1}$ followed by
+one ordinary product of length at most $2eh$. Separate the rows and
+reduce the retained ones modulo the monic $\Phi_M$ by reversed
+division. Precompute the reciprocal of its reversal to order $e$.
+Two products per row of lengths at most $2e$ suffice to obtain and
+subtract the quotient contribution. These reductions have one fixed
+argument. The sum of lengths in one such operation is $O(eh)$.
+The same statements hold for ordered data, with central reductions.
+
+There are $O(\log(2T))$ synchronized layers in each constant number
+of coordinate changes. A grouped local axis has side $T^{O(1)}$
+because it contains a bounded number of short axes. Each block
+has total storage at most a constant times its width, including
+scratch. At a fixed stage the total number of base coordinates is
+$O(eHL)=O(a)$. The following control details are important.
+\begin{enumerate}
+\item To generate a Cartesian permutation, traverse prefixes of
+local coordinates and add precomputed offsets. For CRT, use the
+contribution of each local residue to the integer in $[0,L)$ and
+reduce a sum of two representatives by at most one subtraction.
+For side lengths $a_i\ge2$ with product $V$, the total number of
+prefixes is at most $2V$. Singleton axes can be suppressed. A block
+with no axes is one scalar. There are $2^d=a^{o(1)}$ block descriptors.
+\item For a shear layer choose one singleton or one ordered pair
+on each group. There are at most $a_i$ choices at that group, so
+the same prefix bound holds even if there is only one choice there.
+Maintain the first address and a stack of offsets of selected pairs.
+At a leaf with $k$ pairs list the $2^k$ addresses by binary recursion,
+in $O(2^k)$ work. Their volumes sum to $V$. For each base coordinate
+apply the integer shear of \eqref{eq:dense}, transposed by complement
+if needed. Here $k=O(T)$. The generators include their own scalar
+and control costs.
+\item In a monomial layer accumulate the destination address and
+the product of weights along prefixes. This requires $O(V)$ short
+scalar multiplications, not $O(dV)$. The next paragraph explains
+how to do them with integral coordinates. Short groups using a
+constant multiple of extra space can be treated as a single local
+group.
+\end{enumerate}
+
+\subsection{Only the local weights need denominator records}
+In a given list generate the local words before splitting arbitrary
+shears. Their coefficients use only the initial denominator set.
+Apply Lemma~\ref{lem:unit} in the prescribed order and let $C$ be a
+positive common denominator of all the resulting local monomial
+weights, in power-basis coordinates, using reduced fractions.
+Prepare the integers representing $C\omega$ for each such weight.
+They include inverse weights as needed. The two lists have coprime
+$C$'s. Every local word, including identity slots, is now fixed.
+
+Choose a common bound $D_0=O(1+d)$ for the number of local factors
+in one monomial layer. If a block uses $k$ factors, the prefix
+multiplications with $C\omega$ give $C^k\prod\omega$. At each leaf
+multiply by the precomputed $C^{D_0-k}$. This realizes the entire
+layer with one scale $C^{D_0}$, on data and occupied scratch alike.
+Consequently a restored register represents the old entry with
+the same scale as all the other entries. Integer shear layers need no
+extra scale. Insert identity slots to synchronize the number of
+monomial layers on all blocks and paths. Packing, translations and
+monic reductions use integral matrices. The scales on the two inputs
+multiply at the pointwise product and subsequent scales multiply
+that result. Each shorter product call here returns an exact integer
+answer by its own recombination. The whole list thus outputs $C^b$
+times the desired ordinary convolution with $b=O((1+d)\log(2T))$.
+At the end generate the two Bézout coefficients for the coprime
+scales and combine componentwise. These are identities on free
+integer words as explained in Section~\ref{s:prod}.
+
+\subsection{Local setup and bit lengths}
+The number of local coefficients and their bit lengths are
+$a^{o(1)}$. Here are bounds justifying computation from scratch.
+\begin{itemize}
+\item Cyclotomic polynomials through $M$ can be computed by monic
+division in order of divisors. Coefficients are at most $2^M$ in
+absolute value by the product over roots. Powers and reductions use
+the companion matrix. Each further power adds polynomially many bits
+in $M$. Multiplication tables, determinants, the solution for inverses
+by the regular representation, and the prime-basis changes use bit
+work polynomial in $M,T$. Indeed one multiplies at most polynomially
+many small factors in each power or product, and a bounded number of
+successive matrix inversions suffices. A product of $k$ factors with
+a common denominator divides its $k$th power coordinatewise after
+clearing, and the multiplication table bounds growth by adding a fixed
+number of bits per factor, plus the bit lengths of the factor entries.
+\item For the binomial lift the rational formula
+$[z^j](1+cz)^{1/m}=c^j\prod_{i<j}(1-im)/(m^j j!)$
+bounds the bit lengths. Actual lifting uses the unit derivative, so
+reduced denominators stay in the allowed set. A quadratic correction
+$w$ satisfies $\delta w+w^2+bz=0$ with $\delta$ a fixed unit and
+$w(0)=0$. Each term at order $j$ uses $O(j)$ factors $b,\delta^{-1}$
+and the number of terms is at most $4^j$ by the binary-tree expansion.
+A jet unit inverse similarly uses a finite geometric expansion.
+\item Geometric evaluations use products of root differences, their
+unit inverses and triangular reciprocal series. In the recurrence
+for $f(uX)=h(X)f(X)$ every chain of dependencies decreases the degree,
+so the expanded terms have $O(X)$ factors and there are at most
+$2^{O(X)}$ terms. Using common denominator powers at each degree,
+all the above bit lengths are polynomial in $M,T$. There is only a
+bounded succession of such constructions, including the orbit
+changes and the two endpoints. Lemma~\ref{lem:unit} adds two rounds
+of polynomial bit work. If local tables are repeated for each active
+set, the extra $2^d$ factor is still $a^{o(1)}$. Products of their
+denominators, final scales and Bézout coefficients have the same
+type of bound.
+\end{itemize}
+Together with the coloring search this is $a^{o(1)}$ setup in bit
+operations and in ring operations by binary doubling from $1$. Large
+coefficients are referenced after construction. They are never
+charged as single address words.
+
+\subsection{A single algorithm}
+Let $M_i(a)$ bound both total work measures with at most $i$ applications
+of the new construction down a branch. Write
+$\mu_i(u)=1+\max_{1\le s\le u} M_i(s)/s$.
+Use Lemma~\ref{lem:poly} at depth zero. Its radix schedules and scale
+integers take only $\mathrm{poly}(\log(2a))$ extra bits of setup as
+in Theorem~\ref{th:far}, so $\mu_0(a)=O(\log^{32}(2a))$.
+Check $2eH\le 2^{T^{.95}}$ and $2eH<a$ before descending. These
+hold eventually since $\log_2(2eH)=O(T^{.88}\log T)$. One can test
+the stronger integer inequality
+$\lceil\log_2(2eH)\rceil^{20}\le T^{19}$.
+The preceding estimates give, with absolute constants independent
+of $i$,
+\begin{equation}\label{eq:polyrec}
+ \frac{M_i(a)}a \le C\log^C(2T)
+ \left(\sqrt T\,2^{C\sqrt{\log(2T)}}
+       +\mu_{i-1}(\lfloor 2^{T^{.95}}\rfloor)\right).
+\end{equation}
+Indeed the first term pays for all synchronized additions. Other
+layers and translations have total short-call length
+$O(a\log^{O(1)}(2T))$ and maximum call size $2eH$. Bounded exceptions
+increase the absolute constant. Local setup is absorbed.
+
+For example use exactly 200 available descents. At depth $j\le200$
+a descendant has log-length at most $C_j T^{.95^j}$, by iteration
+including the ceiling. Products of the prefactors in \eqref{eq:polyrec}
+are bounded by a fixed power of $\log(2T)$. The direct terms are
+therefore at most $\sqrt T\,2^{O(\sqrt{\log(2T)})}$ even after
+summation. The final normalized leaf cost has power
+$32(.95)^{200}<1/2$ of $T$. This proves Theorem~\ref{th:prod} for a
+single product. No sequence of unevaluated accuracy parameters enters
+the algorithm.
+
+\subsection{Counting ordered bilinear products simultaneously}
+
+The following refinement uses Appendix~\ref{s:linear}. The operation
+bound alone needs no modular curves. At depth zero, for each length
+$s>8$, take only the first packet split in the last subsection of
+Appendix~\ref{s:int}. There are $O(s/r)$ products of length
+$r=O(\log(2s))$ across both lists. For each use the integer formula
+of Theorem~\ref{th:gen}, with its three linear maps evaluated densely.
+After its constants are generated once this uses $O(r^2)$ operations
+and $O(r)$ bilinear products. Smaller lengths use direct multiplication.
+The total bilinear count of a length-$s$ leaf is therefore $O(s)$.
+After setup we may bound all leaf work by $O(s\log^{64}(2s))$.
+Indeed the elementary product costs exponent 32, reciprocal and
+remainder trees add at most three logarithms and the free algebra of
+rank $O(\log(2s))$ adds at most three by direct coefficient multiplication
+and monic reduction. The single split needs no further recursion.
+
+All rank-formula constants and list data for one length take polynomial
+bit work and polynomial ring work to generate. Cache them for each
+leaf length actually used. There is room for this even for a single
+original multiplication of length $a$. For sufficiently large $a$
+the root makes a descent and every leaf length is at most $2^{T^{.95}}$.
+Preparing the entire range would cost $2^{O(T^{.95})}=a^{o(1)}$.
+Use integer length keys and direct indexing, for example allocate
+entries through the largest actual child size of the root. Short
+exceptions at any positive depth use the stated direct algorithm
+on bounded lengths. Thus the recurrence after separate setup still
+works since $64(.95)^{200}<1/2$.
+
+At a positive depth only the split pointwise products multiply
+two input-dependent quantities. The total length of their recursive
+calls across both lists is $O(eHL)=O(a)$ at a node of length $a$.
+Over the fixed 200 levels the product of the constant factors is an
+absolute constant. Thus a single multiplication simultaneously uses
+$O(a)$ ordered bilinear products. The $N$ calls with $a=n+1$ use
+$O(Nn)$ such products. Finally
+$Na\sqrt{\log(2+a)}\,2^{O(\sqrt{\log\log(4+a)})}=o(Nn\log n)$.
+Together with Section~\ref{s:network} and the rank identity this
+proves Theorem~\ref{th:main}.
+\qed

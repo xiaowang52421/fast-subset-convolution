@@ -1,0 +1,88 @@
+\subsection{The reverse construction for any fixed number of inputs}
+\label{s:reverse}
+
+Over fields and various finite rings the reverse problem is studied
+under the name of reverse multiplication-friendly embeddings, see e.g.\ \cite[Sections 5--6]{Zwet}.
+We give a version with one integral formula independent of the
+eventual coefficient ring.
+
+\begin{theorem}\label{th:reverse}
+Fix $k\ge2$. For every $m\ge1$ there are integer linear maps
+$E:\ZZ^m\to\ZZ[X]_{<b}$ and
+$D:\ZZ[X]_{\le k(b-1)}\to\ZZ^m$ with $b=O_k(m)$ such that
+\[
+        D\left(\prod_{\nu=1}^k E(x_\nu)\right)_j
+               =\prod_{\nu=1}^k x_{\nu,j}\quad(1\le j\le m).
+\]
+One encoder works in every position. The maps are constructible in
+polynomial bit time for fixed $k$, and the identity holds for ordered
+products over every unital associative ring. It also works in every
+monic quotient of degree greater than $k(b-1)$, by using the power
+coordinates. In particular the ordinary product has integral subrank
+linear in its length.
+\end{theorem}
+\begin{proof}
+Use the same divisor algebra $A$ of rank $r=10d$ with $B=240$.
+This time do \emph{not} adjoin any scalar factors. Let
+$L=\operatorname{lcm}(1,\ldots,B)$ and use the preceding geometric
+construction at $a=(m+B+1)L$. This deliberately large constant
+ensures $r\ge (m+B+1)L$. At each prime, group equal-dimensional
+local factors into packets of dimension $L$ until fewer than $L$
+dimensions of each size remain. The remainder has dimension $<BL$.
+Keep packets of dimension $L$ except for one final packet of dimension
+$BL+(r\bmod L)$ made by combining the remainder with sufficiently many
+whole packets. Thus all primes have the same packet sizes and at least
+$m$ packets. In the notation of the first subsection take $h=r$.
+
+Choose the former approximants with precision increased, if necessary,
+to $k_p\ge k d_p+1$. In the integral coordinates given by $C R_G U^{-1}$
+the algebra with multiplication modulo $G$ is a product of integral
+unital algebras. Indeed the coordinate image of each short unit is the
+first column of $C_i$, congruent modulo each $p$ to the local unit
+in the corresponding integral basis. Its entries generate the unit
+ideal, so we may both encode a scalar on that line and read it back
+by an integral linear form. Encode the $m$ inputs of one vector in
+$m$ packets and fill other packets with zero. Thus it suffices to
+compute the $k$-fold product modulo $G$ in the original coordinates.
+
+Two ordinary polynomial products of $k$ arguments suffice over $D_S$.
+For the first, compute the true $k$-fold product in $A$. Choose a
+linear section $A\to L_{14}$ of restriction and take the jet at $P$
+of $u^{14}$ times the lift, through order $14kd$. Multiply the jets
+as polynomials. Their low $14kd+1$ coefficients are the jet of
+$u^{14k}$ times the product in $L_{14k}$. This jet is split injective
+on that space since $14kd+1>14kd$ on every fibre. Recover the product
+and restrict to $A$. Section generation above works unchanged for
+any fixed index $14k$. For the second, write $f_\nu=U^{-1}a_\nu$.
+From a product of the polynomials $\operatorname{adj}(U)a_\nu$ take
+the monic quotient by $G$ to get
+$(\det U)^k ((\prod_\nu f_\nu)\mathbin{\rm div}G)$.
+Multiply by $(G-F)/(\det U)^k$, reduce modulo $F$ and apply $U$.
+Subtract this correction from the first answer. The same quotient
+identity proves exactness, and all fixed linear maps are integral.
+Both products have input length $O_k(m)$, with identical encoding
+on their $k$ arguments.
+
+Clear the denominators of both formulas with a common scale prime to
+$S$. A third product over $\QQ$ interpolates the $m$ input coordinates
+at $0,\ldots,m-1$, then evaluates the product there. Its denominators
+have prime factors only in $S$. Clearing this formula and combining
+the decoders by Bézout gives an integer sum of three such schemes.
+Common scales can be taken by multiplying each encoder by its own
+common denominator and the corresponding decoder by the remaining
+integer multiplier, accounting for the $k$th power on the encoder.
+
+Finally pad all three inputs to a common length $b_0$. Index the
+three schemes by $i=0,1,2$. In the common encoding shift scheme $i$
+by $k b_0(k+1)^i$ coefficients and add. In the product, a choice of
+inputs from the three schemes has an offset indexed by its count
+vector in base $k+1$, with output width below $k b_0$. Distinct count
+vectors are disjoint. Extract the three pure products and combine
+their decoders. The resulting length is $O_k(m)$. The proof uses
+only identities on basis vectors and preserves order.
+\end{proof}
+
+This is an identity of multilinear maps. Evaluating the dense integer
+encoders in the displayed bases may be expensive. The statement
+does not give linear total arithmetic or a contraction of the array
+of all independent ranked outputs.

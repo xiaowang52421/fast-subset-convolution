@@ -1,0 +1,100 @@
+Python 3.14.3 NumPy 2.4.0 SymPy 1.14.0
+
+# -m unittest discover -s tests -v
+test_exhaustive (test_insertion.Pipeline.test_exhaustive) ... ok
+test_four_slot_warning (test_insertion.Pipeline.test_four_slot_warning) ... ok
+test_lanes_allow_zero_divisors (test_insertion.Pipeline.test_lanes_allow_zero_divisors) ... ok
+test_random (test_insertion.Pipeline.test_random) ... ok
+test_rational_formula_before_reduction (test_insertion.Pipeline.test_rational_formula_before_reduction) ... ok
+test_selected_and_transpose_basis (test_insertion.Pipeline.test_selected_and_transpose_basis) ... ok
+test_truncated_and_matrices (test_insertion.Pipeline.test_truncated_and_matrices) ... ok
+test_full_polynomial_recovery (test_path.Network.test_full_polynomial_recovery) ... ok
+test_minor_cancellation (test_path.Network.test_minor_cancellation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.865s
+
+OK
+
+# verification/check_identities.py
+symbolic: insertion, monomial swap, geometric Vandermonde, product offsets
+Gauss: p=7, m=3, 5 inverse pairs, quadratic and binomial identities
+Gauss: p=11, m=5, 9 inverse pairs, quadratic and binomial identities
+Gauss: p=19, m=9, 17 inverse pairs, quadratic and binomial identities
+
+# verification/axes_check.py
+5 exterior rank, 15 scratch-width and 4 lifted product/transpose checks passed.
+
+# verification/check_jets.py
+critical width: 48 schedules, 588 basis runs, 9828 entries, 90 quadratic residuals nonzero also in characteristic two
+
+# verification/check_capacity.py
+capacity: 5863 dynamic optima and 7636 basis vectors passed
+
+# verification/check_mixed.py
+mixed insertion: 26244 integer matrix entries
+flag transfer, 254 prefix patterns and free-extension units passed
+mixed monic box (2, 3, 2): 120 exact integer and modular outputs
+
+# verification/prime_axis_check.py
+Passed 11 basis inversions and 264 jet-product coordinates modulo 432 in the rank-4 cyclotomic algebra.
+
+# verification/check_lift.py
+local lift: 36 exact basis pairs, 36 nonzero corrections, primes=(2, 3, 5), precision=[42, 21, 11]
+
+# verification/tree_check.py
+n=6 p=2: 44 Laurent triples, 2 packed products, 2 wrong-order rejections
+n=6 p=3: 44 Laurent triples, 2 packed products, 2 wrong-order rejections
+n=7 p=2: 67 Laurent triples, 2 packed products, 2 wrong-order rejections
+n=7 p=3: 67 Laurent triples, 2 packed products, 2 wrong-order rejections
+n=9 p=2: 133 Laurent triples, 2 packed products, 2 wrong-order rejections
+n=9 p=3: 133 Laurent triples, 2 packed products, 2 wrong-order rejections
+
+# verification/check_certificates.py
+n, terms, denominator, exact ones, exact zeros
+(3, 16, 192, 27, 485)
+(4, 36, 768, 81, 4015)
+(5, 80, 3072, 243, 32525)
+
+# verification/check_box.py
+b=3 n=2 terms=18 coefficients=729 ones=36 common_vector_den=1008
+b=4 n=2 terms=34 coefficients=4096 ones=100 common_vector_den=242611200
+b=3 n=3 terms=63 coefficients=19683 ones=216 common_vector_den=2178042048
+b=6 n=2 terms=81 coefficients=46656 ones=441 common_vector_den=131727983063040
+
+# verification/check_wild.py
+F9 b=3 n=1 per_sample=[2, 3] length=5 coefficients=27
+F9 b=3 n=2 per_sample=[2, 9, 9] length=20 coefficients=729
+F9 b=3 n=3 per_sample=[20, 27, 27] length=74 coefficients=19683
+F9 b=3 n=4 per_sample=[20, 81, 81, 81] length=263 coefficients=531441
+F16 b=4 n=1 per_sample=[3, 4] length=7 coefficients=64
+F16 b=4 n=2 per_sample=[5, 16, 16] length=37 coefficients=4096
+F16 b=4 n=3 per_sample=[53, 64, 64] length=181 coefficients=262144
+F25 b=5 n=1 per_sample=[4, 5] length=9 coefficients=125
+F25 b=5 n=2 per_sample=[9, 25, 25] length=59 coefficients=15625
+F16 b=6 n=1 per_sample=[5, 6] length=11 coefficients=216
+F16 b=6 n=2 per_sample=[14, 36, 36] length=86 coefficients=46656
+F81 b=6 n=1 per_sample=[5, 6] length=11 coefficients=216
+F81 b=6 n=2 per_sample=[14, 36, 36] length=86 coefficients=46656
+F81 b=9 n=1 per_sample=[8, 9] length=17 coefficients=729
+F81 b=9 n=2 per_sample=[35, 81, 81] length=197 coefficients=531441
+
+# src/curve_check.py
+Prime 10007. Volume, length, basis monomials, interpolation samples
+(2,) (2, 3, 4, 7)
+(3,) (3, 5, 7, 17)
+(2, 3) (6, 13, 28, 35)
+(4, 3) (12, 19, 48, 59)
+(2, 3, 2) (12, 34, 120, 74)
+(2, 3, 3) (18, 45, 168, 109)
+
+# verification/local_selector_check.py
+Reduced binary gadget: 61568 source/interval combinations, maximum patterns 4
+Full parameters: n=2^36, B=2^29, D=2^30, m=64, t=23, floor(d0)=9472
+Compact ranks: 1195 sampled short intervals: 25000
+Every D-block hits. No sampled short interval hits.
+
+# verification/packed.cpp
+packed reductions: 1344 reference comparisons
+
+Requested finite checks passed. Asymptotic claims require the proofs.

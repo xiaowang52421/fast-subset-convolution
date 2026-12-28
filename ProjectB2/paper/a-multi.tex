@@ -1,0 +1,181 @@
+\section{Several parameters, singular samples and mixed jets}\label{sec:multi}
+
+The cost obstruction persists when distinct blocks receive independent
+parameters. Samples may lie on coordinate hyperplanes. Even their
+infinitesimal directions may be coupled.
+
+Work over algebraically closed $K$. For $i=1,\ldots,m$ let $T_i$
+be an arc of degree bound $d_i$, side dimension and geometric generic
+rank $N_i$, centered at the trilinear form $\tau_i(abc)$ of a unital
+commutative Frobenius algebra. This means $\tau_i(ab)$ is a perfect
+pairing. Sections~\ref{sec:disc} and~\ref{sec:branch} supply the
+quantities
+\[
+  N=\prod_i N_i,\qquad
+  L_i=\frac{I_i+\tfrac12\sum_p\delta_{i,p}}{N_i}
+        \ \ge\ \frac{I_i+N_i-r_i}{N_i}.
+\]
+The discriminant argument through \eqref{eq:key} only needs the perfect
+pairing and the regular representation at zero.
+
+Take the tensor product with like sides grouped. Sample $\ell$ specifies
+a point $p_\ell$ of $(\mathbb P^1)^m$, a finite local commutative
+$K$-algebra $Q_\ell$, and elements $z_{\ell i}$ of its maximal ideal.
+Evaluate in local coordinates by sending the parameter vanishing at
+$p_{\ell i}$ to $z_{\ell i}$, with the degree-$d_i$ trivialization at
+infinity. The $z_{\ell i}$ need not be independent or generate $Q_\ell$.
+Write $J_\ell=\{i:p_{\ell i}\ne0\}$.
+Require that the data determine the joint value at zero of \emph{every}
+scalar multihomogeneous form of multidegree $(d_i)$. Equivalently,
+vanishing on the data implies vanishing there.
+
+For each of the three sides take the maximum $K$-dimension of the
+image of a matrix slice $Q_\ell^N\to Q_\ell^N$ obtained by contracting
+that side with a constant vector. Let $\rho_\ell$ be the smallest of
+these three maxima. This is bounded above by each full local flattening
+image dimension and, for ordinary points, by tensor rank. For general
+jets this charge concerns the operation on arbitrary local inputs.
+It need not be a lower bound when only constant inputs or the same
+inputs across several samples are supplied.
+
+\begin{theorem}\label{thm:multi}
+With the above completeness and charge conventions,
+\[
+   \boxed{\displaystyle \sum_\ell\rho_\ell\ \ge\
+        N\left(1+\min_\ell\sum_{i\in J_\ell}L_i\right).}
+\]
+In particular, if every coordinate of every sample is nonzero, the
+costs above one add, without rounding. For Boolean blocks with
+$n=\sum_i n_i$ variables, the optimal cost in that case is
+$2^n(1+(n+m)/4)$ in characteristic different from two and
+$2^n(1+n/2)$ in characteristic two. Ordinary samples charged at
+ordinary rank attain these two bounds.
+\end{theorem}
+
+\subsection{One local estimate for all three sides}
+
+Suppress the block index. Before normalizing columns in a generic
+decomposition, \eqref{eq:disc} reads $(\det A\det B\det C)^2$.
+Thus $\Delta$ is the same for all orderings. So are the abstract slice
+algebras. Keeping the row side fixed and exchanging the other two
+sides gives the same matrix span after extension, namely the diagonal
+algebra conjugated by the row matrix, hence the same span over $K(t)$.
+Interchanging row and column sides with the parameter side fixed gives
+the isomorphism $U\mapsto M_1^{\mathsf T}U^{\mathsf T}(M_1^{\mathsf T})^{-1}$,
+using commutativity. These operations generate all permutations.
+Integral closures and traces, hence $\delta_p$ and $I$, are preserved.
+
+For $p\ne0$ put $b_p=(\ord_p\Delta_p-\delta_p)/(2N_i)$ within block $i$,
+and $b_0=0$. Restoring indices, Lemma~\ref{lem:local} and
+\eqref{eq:budget} give, for any chosen side,
+\[
+  b_{i,p}\ge a_{i,p}/N_i,\qquad
+  \sum_{p\ne0}b_{i,p}=d_i-L_i .
+\]
+At a sample choose in each block a constant slice realizing $a_{i,p}$
+and take their tensor product. Its individual Smith orders $\nu_{ij}$
+over the one-variable completed ring are nonnegative, of mean at most
+$b_{i,p}$. At zero all are zero. The invertible Smith factors stay
+invertible upon substitution. For $Q=Q_\ell$, $z_i=z_{\ell i}$, put
+\[
+             H_\ell(v)=\dim_K \left(\prod_i z_i^{v_i}\right) Q .
+\]
+The chosen slice has image dimension $N\EX H_\ell(\nu)$ when the
+orders are picked independently, uniformly with their multiplicities.
+In each argument $H_\ell$ is decreasing in the weak sense and convex
+under linear interpolation. Indeed, on the ideal furnished by the
+other arguments, powers of multiplication by $z_i$ have ranks that
+are sums of $(s-v_i)_+$ over nilpotent Jordan blocks of sizes $s$.
+
+Round each $b_{i,p}$ to adjacent integers $X_{i,p}$ with that mean,
+independently across blocks. Set $X_{i,0}=0$. Coordinatewise Jensen
+and monotonicity give, simultaneously for the three sides,
+\begin{equation}\label{eq:jetcost}
+        \rho_\ell/N\ge\EX m_\ell,\qquad
+        m_\ell=H_\ell((X_{i,p_{\ell i}})_i).
+\end{equation}
+
+\subsection{A rounding lemma for Hall obstructions}
+
+The rounding within a block will use a common choice for repeated
+occurrences of each point. Include all nonzero discounts, even at
+unsampled points. Write $c_i=d_i-\sum_p X_{i,p}$. We can arrange that
+$c_i$ takes the adjacent roundings of $L_i$, and, conditional on an
+initial choice, moving $c_i$ up by one only decreases a single $X_{i,p}$
+by one. In fact the vector of fractional parts belongs to a unit cube
+intersected with the hyperplane fixing its sum. Decompose it into a
+convex combination of vectors with at most one fractional entry by
+varying any two fractional entries oppositely until one hits an
+endpoint in each direction. Choose one such vector first and round
+its one possible fractional coordinate with the correct mean. Its
+fractional part is fixed by the sum. All initial choices and final
+coins are independent between blocks. In particular $\EX c_i=L_i$
+even after the initial choices are fixed. Each $m_\ell$ is nondecreasing
+under a single upward move in a $c_i$.
+
+For a realization, create $m_\ell$ demands of type $\ell$, numbered from
+one to $m_\ell$, and $c_i$ slots of type $i$. A demand of type $\ell$ can use any slot with
+$i\in J_\ell$. There is no matching of all demands. Otherwise, first
+multiply linear forms, each one at the target and vanishing at $p$
+on axis $i$, with multiplicities $X_{i,p}$ for $p\ne0$.
+At sample $\ell$ their product equals a unit times
+$a_\ell=\prod_i z_{\ell i}^{X_{i,p_{\ell i}}}$. If this is nonzero,
+$Q_\ell/\operatorname{ann}(a_\ell)$ has length $m_\ell$ and its
+maximal ideal has $m_\ell$th power zero. Indeed the powers decrease
+strictly until zero by Nakayama's lemma. For every matched demand add a
+linear factor in its slot variable vanishing at the corresponding
+coordinate of that sample and equal to one at zero. These exist by the
+definition of $J_\ell$. The product vanishes on all samples and
+remaining degrees can be filled with forms equal to one at the target.
+This contradicts completeness.
+
+Choose at each outcome an inclusion-minimal set of demands violating
+Hall's condition. Let $S$ be the union of their allowed \emph{types},
+including types of capacity zero. There are exactly $1+\sum_{i\in S}c_i$
+chosen demands, and deleting any one of them permits a matching
+saturating all slots in $S$. This follows from minimality and Hall's
+theorem. In particular, increasing a single $c_i$ with $i\in S$ by one
+still permits saturation of all these types, now including the new
+slot. Delete a demand adjacent in type to $i$, match the rest as before,
+then give the new slot to the deleted demand. The old demands persist
+by monotonicity.
+
+Fix the initial choices. At each outcome enlarge $S$ to $S^+$ by
+adjoining the selected sets of all one-step lower neighbors for which
+the increased type belonged to that neighbor's selected set.
+All slots in $S^+$ can be saturated at once. Indeed each constituent
+set has a saturating matching using demands whose allowed types all
+lie inside that set. When adding a set, retain only its matches to
+previously uncovered types. A demand used earlier cannot serve any
+such type. Since no matching covers all demands,
+\[
+                         \sum_\ell m_\ell\ge1+\sum_{i\in S^+}c_i.
+\]
+Condition on all final coins except the $i$th. If $i$ belongs to $S$
+at the lower capacity it belongs to $S^+$ at both outcomes. Otherwise
+it can be charged at the upper capacity whenever it belongs to $S$.
+Thus $\EX[c_i\,{\bf1}_{i\in S^+}]\ge L_i\Pr(i\in S)$,
+including deterministic capacities. Summing, using \eqref{eq:jetcost},
+and observing that $S$ contains some $J_\ell$ proves the inequality.
+The enlargement is needed because the selected Hall obstruction may
+depend on the rounding.
+
+\subsection{Sharpness}
+
+Take blocks for which the one-variable bounds are attained, using
+$\lambda_i$ for the corresponding explicit lower bound on $L_i$.
+Each constructed arc has at most one designated exceptional sample
+of rank at most $N_i(1-d_i+\lambda_i)$, and general samples have rank
+$N_i$. Reparametrize each line by a projective automorphism fixing
+zero, placing the exceptional preimages at distinct nonzero parameters
+that are general for the other blocks. This is possible over the
+infinite field by avoiding finitely many conditions. On this common
+line every scalar form restricts to degree $\sum_i d_i$ in homogeneous
+coordinates. Use $1+\sum_i d_i$ distinct nonzero samples including
+the designated ones. Multiplying the individual decompositions and
+adding their lengths gives $N(1+\sum_i\lambda_i)$. The construction
+also works for a chosen subset of active blocks, keeping all other
+coordinates identically zero. At the inactive blocks the maximum slice
+rank is exactly $N_i$, so the bound is sharp for the slice charge with
+that support. No such equality for ordinary ranks of inactive blocks
+is needed or asserted.

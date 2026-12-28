@@ -1,0 +1,97 @@
+\section{Uniform layers in a box}\label{n:layer}
+
+Write $A_r$ for the degree $r$ layer,
+$d_r=\dim A_r=[z^r](1+\cdots+z^B)^n$ and
+$\gamma_{r+1}=d_{r+1}/d_r$ for $0\le r\le D$ with $d_{D+1}=0$.
+A monomial shadow consists of all valid one-step increases of an
+exponent.
+
+\begin{lemma}\label{n:shadow}
+Two consecutive uniform layers can be coupled by increasing one
+coordinate by one. Thus the upper shadow of a fraction $\theta$
+of a layer occupies at least a fraction $\theta$ of the next layer.
+For $W\subseteq A_r$ we have
+$\dim\sum_j x_j W\ge\gamma_{r+1}\dim W$.
+\end{lemma}
+\begin{proof}
+The sequence $d_r$ is log-concave: the matrix
+$([0\le j-i\le B])_{i,j}$ has nonnegative minors of order two,
+by inspection, and so do its powers by Cauchy--Binet. Finite
+truncations large enough for the entries suffice. The adjacent
+minors of the $n$th power give log-concavity.
+
+Induct on $n$, with $n=1$ immediate. Let $d'_r$ be the sizes in
+$n-1$ coordinates. For total $r$ and $r+1$ the last-coordinate
+probabilities at $j$ are proportional to $d'_{r-j}$ and
+$d'_{r+1-j}$. The second dominates the first stochastically since
+their likelihood ratio is increasing on the common support by
+log-concavity, and the endpoints move right or stay fixed. This
+follows also by summing the cross-product inequalities over a cut.
+The second is dominated by the first shifted one to the right:
+their unnormalized weights coincide on the overlap and only the
+smaller endpoint can be unique to the second. Using the same
+uniform quantile gives an increment zero or one. Conditionally
+couple the remaining coordinates by induction or equality.
+This proves the shadow statement. Order the monomials lexicographically
+and use leading monomials of $W$. A valid increase preserves a leading
+monomial when multiplying by $x_j$, since order is translation
+invariant and invalid terms vanish. The number of distinct leading
+monomials of a subspace equals its dimension by elimination.
+\end{proof}
+
+Let $p_{i,r}$ be the missing fraction in layer $r$ among the leading
+monomials of $V_i$, and $b_{i,r}$ the number of additional leading
+monomials in $W_i$ there. By \eqref{n:prop} and the lemma,
+\begin{equation}\label{n:rec}
+ p_{0,r}=0,\qquad
+ p_{i+1,r+1}\le p_{i,r}+ b_{i+1,r+1}/d_{r+1},
+       \qquad \sum_r b_{i,r}\le s .
+\end{equation}
+This holds for the leading sets even if the spaces are not graded.
+For $k$ steps and a set of target layers $J\subseteq[k,D]$,
+\begin{equation}\label{n:loss}
+        \sum_{r\in J}d_r p_{k,r}
+           \le ks \max_{r\in J,\ 0\le j\le k}\frac{d_r}{d_{r-j}} .
+\end{equation}
+
+\subsection{Ratios without a polynomial loss}
+Put $\mu=B/2$. Tilt the single-digit distribution to probabilities
+proportional to $\exp(\theta j)$ for $0\le j\le B$.
+Its mean $m(\theta)$ increases strictly from 0 to $B$, since the
+derivative is the variance. We have $m(0)=\mu$, $m'(0)=\sigma^2$.
+For $i$ with $|i-n\mu|\le c_b n$ and a sufficiently small fixed
+$c_b>0$, choose $\theta$ with $nm(\theta)=i-C_b\sqrt n$ for
+a large fixed $C_b$. Then
+\begin{equation}\label{n:tilt}
+ \ln(d_i/d_{i-1})\le-\theta
+ =\frac{n\mu-i+C_b\sqrt n}{n\sigma^2}
+             +O_b\left(\frac{(i-n\mu)^2}{n^2}+\frac1n\right).
+\end{equation}
+Indeed the tilted sum has probabilities proportional to
+$d_j\exp(\theta j)$, still log-concave. If $d_i e^\theta/d_{i-1}\ge1$
+they are nondecreasing up to $i$. By the variance bound $nB^2$ the
+interval within $C_b\sqrt n/5$ of the tilted mean carries mass
+greater than $2/3$. Its translate by $\lfloor C_b\sqrt n/2\rfloor$
+is disjoint for large $n$, ends below $i$ and would have at least
+as much mass. This contradiction proves the inequality. The expansion
+is Taylor's formula for the inverse mean on a compact interval.
+
+\subsection{Exponential estimates}
+For $0<u<\mu$ the infimum defining $H_b(u)$ occurs at $t=e^\theta$
+with $m(\theta)=u$, by differentiation. It is increasing strictly
+there, with derivative $-\log_b t$, and continuity at the endpoints
+follows by the same formula or the limiting digit distributions.
+For fixed $0<u<\mu$ we have
+\begin{equation}\label{n:entropy}
+                   d_{\lceil un\rceil}=b^{nH_b(u)+o(n)} .
+\end{equation}
+Weighting the generating function at $t$ gives the upper bound.
+For the lower, round the $b$ expected digit counts under the tilt.
+First round counts for digits
+$2,\ldots,B$ first, then solve for counts of 0 and 1 using the
+total and degree. Errors are bounded in terms of $b$, so the counts
+are nonnegative for large $n$. Their multinomial coefficient has
+the claimed exponent by $\ln(k!)=k\ln k-k+O(\log(2+k))$, obtained
+by integral comparison. The digit entropy at the tilt is exactly
+$H_b(u)$. Log-concavity and symmetry now give the same exponential
+lower bound throughout $[\lceil un\rceil,D-\lceil un\rceil]$.

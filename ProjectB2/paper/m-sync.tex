@@ -1,0 +1,99 @@
+\section{Synchronizing the short axes}\label{s:sync}
+
+We give the ring details of the argument of~\cite[Lemmas 6.2--6.4]{OAI}.
+A word consists of alternating monomial layers (permutation and unit
+multipliers) and disjoint copies of the addition
+$U_+=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$
+with singletons. After tensoring, additions may be powers
+$U_+^{\otimes k}$ on disjoint blocks. Identities pad both slot types.
+Tensor products of words of maximum length $D$ then have length $O(D)$.
+Inverses have the same property by sign conjugation. Scalar shears
+count as boundedly many slots by Lemma~\ref{lem:unit}, applied after
+recording every local word. All coefficient rings in this section are
+commutative, possibly with a central truncated series variable.
+
+\begin{lemma}\label{lem:sync}
+The tensor product of the prime coordinate changes in
+Lemma~\ref{lem:odd}, or of geometric evaluations of sides $m$ used
+below, has a word of length $O(\log(2T))$ with at most a constant
+times its dimension in registers. The same holds for its inverse.
+Any additional registers are restored for arbitrary initial values.
+\end{lemma}
+\begin{proof}
+Let $b$ be the least $\ell$-power at least $2m$. Thus $2m\le b\le6m$,
+$b\mid M$. At a primitive root $u$ of order $b$, Fourier recursion
+splits a summation index into a residue modulo $\ell$ and a quotient,
+recurses on the quotient with $u^\ell$ and combines with twiddle
+powers and $\ell$-point transforms. There are $O(\log b)$ layers of
+disjoint constant-size operations. The leading minors of the
+$\ell$-point matrix are Vandermonde products of unit differences.
+Elimination therefore uses only unit pivots. The inverse also uses
+the unit $1/b$.
+
+Let $q$ be a unit with pairwise unit differences between
+$1,q,\ldots,q^{m-1}$. For $V=(q^{ij})_{0\le i,j<m}$ let $P$ have
+columns the coefficients of $\prod_{s<j}(X-q^s)$, and put $L=VP$,
+$\Delta=\operatorname{diag}(L_{ii})$. With $H_i=\prod_{k=1}^i(1-q^k)$,
+\[
+ L_{ij}=(-1)^j q^{j(j-1)/2}H_i/H_{i-j}\quad(i\ge j),\qquad
+ V=L\Delta^{-1}L^\tr .
+\]
+The first formula follows by evaluation, with zeros above the diagonal.
+For the second, compare the unit-lower, diagonal, unit-upper
+factorization $(L\Delta^{-1})\Delta P^{-1}$ with its transpose.
+Uniqueness follows by moving the two lower factors to the same side:
+a matrix both lower and upper triangular is diagonal, and the unit
+diagonals fix the normalization. This works over the present ring.
+It suffices to implement triangular Toeplitz operators and their
+inverses, since $L$ differs from such an operator by unit diagonals.
+
+First add a Toeplitz image to a different array. Write that matrix as
+$R C J$, with $J$ zero padding to $b$, $R$ truncation and $C$
+circulant, using the distinct residues of the $2m-1$ diagonals.
+For $C$, Fourier-transform source and destination, add by scalar
+shears using the eigenvalues, and undo both transforms. Padding and
+truncation additions are disjoint pair additions. To add a composition
+$BA$ with an occupied temporary $z$, use
+\[
+ z\gets z+Ax,\quad y\gets y+Bz,\quad
+ z\gets z-Ax,\quad y\gets y-Bz.
+\]
+This restores $z$ and adds $BAx$ to $y$. Applying this twice gives
+the Toeplitz addition with boundedly many transforms and $O(m)$ space.
+
+Next implement a lower triangular Toeplitz operator in place. After
+a unit diagonal scaling it is multiplication by $h(X)$ modulo $X^m$
+with $h(0)=1$. Solve $f(uX)=h(X)f(X)$ with $f(0)=1$, degree by
+degree, dividing by the units $u^j-1$ for $1\le j<m$. Let $S$ be
+multiplication by $f$, $D_u=\operatorname{diag}(u^j)_{j<m}$.
+The desired multiplication is $D_u S D_u^{-1}S^{-1}$.
+Both $S$ and $S^{-1}$ are Toeplitz. The identity
+\[
+ \begin{pmatrix}I&S\\0&I\end{pmatrix}
+ \begin{pmatrix}I&0\\-S^{-1}&I\end{pmatrix}
+ \begin{pmatrix}I&S\\0&I\end{pmatrix}
+ \begin{pmatrix}0&-I\\I&0\end{pmatrix}
+ =\operatorname{diag}(S,S^{-1})
+\]
+realizes the right side by available additions. In the commutator
+with $D_u\oplus I$ the second array returns unchanged. Reversal
+handles upper triangular operators. These arguments give the
+length bound for a single axis, including the two orbit transforms
+in Lemma~\ref{lem:odd} and any fixed number of two-coordinate
+changes with unit pivots.
+
+Finally suppose a single axis of size $v$ uses at most $cv$ registers
+including its data. Set $c'=\lceil c\rceil$ and
+$k=1+\lceil\log_2 c'\rceil$. Partition the axes of size at least
+two into groups of $k$ to $2k-1$ axes, when there are at least $k$.
+Within each group each axis has at least $c'$ fibers, meaning lists
+at fixed other coordinates. Partition them into sets of $c'$ to
+$2c'$ fibers. In parallel over sets, process each set one fiber at
+a time borrowing the others as occupied scratch. Restoration even
+preserves earlier outputs. Finish the bounded number of axes in the
+group, and tensor the resulting words which now use no extra
+registers. With fewer than $k$ axes process them successively with
+a constant multiple of external storage, restored at each step.
+This proves the assertion without a factor exponential in the number
+of axes.
+\end{proof}

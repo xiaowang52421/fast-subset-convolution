@@ -1,0 +1,130 @@
+\section{A rank bound and two interpolation problems}\label{sec:result}
+
+Let $n\ge1$ and $b_i\ge2$. Write
+\[
+ \Aa=K[x_1,\ldots,x_n]/(x_i^{b_i}:1\le i\le n),\quad
+ N=\prod_i b_i,\quad D=\sum_i (b_i-1),\quad \rho=(b_i-1)_i .
+\]
+Its standard basis $\BB$ consists of the $x^a$ with $0\le a_i<b_i$.
+Set $\tau(f)=[x^\rho]f$ and $T_0(f,g,h)=\tau(fgh)$.
+Since $\tau(fg)$ pairs $x^a$ with $x^{\rho-a}$, reversing the output
+basis identifies this tensor with multiplication in $\Aa$. For $b_i=2$
+this is subset convolution
+\[
+  (f*g)(S)=\sum_{A\subseteq S} f(A)g(S\setminus A).
+\]
+Equivalently, $T_0$ is $W^{\boxtimes n}$, where
+$W=e_1\otimes e_0\otimes e_0+e_0\otimes e_1\otimes e_0+
+e_0\otimes e_0\otimes e_1$.
+There are three factors of dimension $2^n$. A rank-one term allows
+\emph{arbitrary} linear forms on all three factors.
+We write $\CP_K$ for ordinary tensor rank and $T_{b,n}$ for equal sides $b_i=b$.
+
+\begin{theorem}[Subset convolution]\label{thm:W}
+If $\operatorname{char}K\ne2$ and $K$ has at least
+$\lfloor n/4\rfloor+2$ distinct nonzero squares, then
+\begin{equation}\label{eq:W}
+  \CP_K(W^{\boxtimes n})\le (n+5)2^{n-2}.
+\end{equation}
+In particular this holds over $\QQ$. The first eight lengths are
+$3,7,16,36,80,176,384,832$.
+Over a field of characteristic two with at least
+$\lceil n/2\rceil+1$ nonzero elements, the bound is $(1+n/2)2^n$.
+\end{theorem}
+
+For four copies the construction needs only two nonzero squares and a
+leading coefficient. Together with the lower bound of Pullagurla
+\cite{Pull}, this gives the interval $[34,36]$ over $\QQ,\mathbb R$ and $\CC$.
+Section~\ref{sec:small} includes an exact certificate and a short derivation
+of the relevant lower bounds. For comparison, the four-copy bound of
+\cite{Pull} uses 43 real terms, and the three-copy value 16 is due to
+Zuiddam \cite[Theorem 12]{Zui}. The two-copy value 7 also predates
+this work \cite{Chen}.
+
+\subsection{What we minimize}
+
+For the next definitions extend constants to an algebraic closure.
+A \emph{polynomial arc of degree at most $d$} is a tensor $T(t)$ whose
+coordinates have degree at most $d$, with $T(0)=T_0$. We require rank $N$
+over $\overline{K(t)}$. This is the smallest possible generic rank since
+$T_0$ has a nonsingular matrix slice. The arcs below show that the border
+rank is $N$. Over $\CC$ the minimum $d$ is the error degree in
+\cite[Definition 1.3]{GKO}. In this setting the generic condition is
+equivalent to the condition outside a finite set. For instance, the
+normalized slices in Section~\ref{sec:disc} must commute and span a split
+diagonal algebra at a general point. Commutation is a polynomial identity
+after clearing denominators, and a linear combination with simple spectrum
+witnesses the diagonalization on an open set. The constructions have
+rank at most $N$ at \emph{every} nonzero finite point, as in the
+pointwise convention discussed in \cite[Remark 2.19]{GKO} and
+\cite[Definition 45]{DL}.
+
+A full interpolation uses $d+1$ distinct points of
+$\mathbb P^1\setminus\{0\}$. At infinity the value is $[t^d]T(t)$.
+These data recover the constant coefficient of any polynomial of degree
+at most $d$, coordinate by coordinate. Their \emph{cost} is the sum of
+the ordinary ranks of the $d+1$ tensors. We allow any $d$ at least the
+actual degree, any exceptional samples, and arbitrary decompositions at
+those samples. The cost bounds the rank of $T_0$ from above.
+
+\begin{theorem}[Sharp degree and cost]\label{thm:box}
+Suppose $b_i=b$. Put $\alpha=(n+1)(b-1)/(2b)$.
+If the characteristic does not divide $b$, the minimum degree and minimum
+cost are, simultaneously,
+\[
+             \boxed{\ceil{\alpha}\quad\text{and}\quad N(1+\alpha).}
+\]
+The same quantities are lower bounds in every characteristic.
+When the characteristic $p>0$ divides $b$, put
+\[
+     \beta=\frac n2+\frac{(N-1)(b-2)}{2N(b-1)}.
+\]
+The minimum degree is $\ceil\beta$, that is, $\ceil{n/2}$ for $b=2$
+and $\floor{n/2}+1$ for $b>2$. If $b$ is a power of $p$, the simultaneous
+minimum cost is $N(1+\beta)$. For $b$ divisible by $p$ but not a power
+of $p$, the minimum cost $S$ satisfies
+\[
+                    N(1+n/2)<S\le N(1+\beta).
+\]
+The upper cost holds at the minimum degree. All lower bounds on cost
+remain valid when each sample is charged only the maximum matrix rank
+among its third-factor slices.
+\end{theorem}
+\begin{corollary}\label{cor:splitfield}
+If $K$ contains $b$ distinct $b$th roots of unity and at least
+$\lceil\alpha\rceil+1$ distinct nonzero $b$th powers, then
+$\CP_K(T_{b,n})\le N(1+\alpha)$. In particular, over $\CC$,
+\[
+ \CP(T_{3,2})=18,\qquad \CP(T_{4,2})=34,\qquad
+ \CP(T_{3,3})\le63,\qquad \CP(T_{6,2})\le81.
+\]
+\end{corollary}
+
+A different requirement is to have a decomposition over $K(t)$ itself.
+Call such an arc \emph{split}. The degeneration order at length $N$
+is the least $q$ such that polynomial vectors satisfy
+\begin{equation}\label{eq:order}
+ \sum_{\ell=1}^N A_\ell(t)\otimes B_\ell(t)\otimes C_\ell(t)
+       = t^q (T_0+tQ(t))
+\end{equation}
+for some polynomial tensor $Q(t)$, as in \cite[Definition 1.2]{GKO}.
+Rational factorization is stronger than being split at each individual
+nonzero parameter over an algebraically closed constant field.
+
+\begin{theorem}[Rectangular boxes]\label{thm:split}
+For arbitrary $b_i$, in any characteristic and over algebraically closed
+constants, the minimum split degree, full interpolation cost for split arcs
+and degeneration order at length $N$ are respectively
+\[
+          \boxed{\ceil{D/2},\qquad N(1+D/2),\qquad D.}
+\]
+The same construction attains all three. The lower bounds hold over
+arbitrary fields. For the construction it suffices that each axis has
+$b_i$ distinct scalars and that there are enough interpolation nodes.
+\end{theorem}
+
+The distinction between the two degrees already occurs for $n=3$, $b=2$
+in characteristic zero. The geometric degree is one and the split degree
+is two. Both versions of the geometric convention above give degree one.
+We make no separation claim about the two conventions in
+\cite[Remark 2.19]{GKO}.

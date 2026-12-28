@@ -1,0 +1,173 @@
+\section{Growing parameters, addresses and scalar costs}\label{s:uniform}
+This section finishes the proof of Theorem~\ref{th:prime}. We give
+deliberately conservative fixed exponents so that the growing template
+does not rely on an unspecified threshold depending on an accuracy
+parameter.
+
+\subsection{A size ledger for one level}
+Use the constructions of Sections~\ref{s:pencil} and~\ref{s:routes}.
+Their base-row count is
+\[
+                W=V W_0 W_c(q_0/p).
+\]
+No initial clock subspace is prescribed. After a full application each
+row receives its own transform. The unused digits below will supply these
+independent rows. For sufficiently large $m$ the following bounds hold;
+the polynomial exponents in the right column are generous upper bounds.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Quantity & Upper bound\\
+\midrule
+Predictor degree, directed graph size, $\log_2 W$ &
+ $O(m),\ O(m^3),\ O(m^4)$\\
+Label count and total rectangle descriptions & $O(m^4),\ O(m^8)$\\
+Shift checks and scalar extension rank & $m^2,\ O(m^5)$\\
+Nonrecursive linear operations per row and location & $O(m^{100})$\\
+Control for a fixed level, apart from traversals &
+ $(1+k)^{100}\,2^{O(m^{100})}$\\
+Depth in local gates and sequential child calls on a path &
+ $O(m^{100})$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Here are details supporting those estimates. The degree in
+\eqref{eq:predict} is $O(m)$ and the register construction contributes
+$O(m^3\log(2m))$ bits of address. The estimate for $V$ follows from
+$L\le x$ for large $m$. The assigned sets of
+ordered pairs, one nonempty set per retained free rectangle, are
+disjoint subsets of $\calV^2$. The rectangles themselves may overlap.
+There are at most $V^2$ of them, and the charged count is at most
+$2^Lq^t\le 2^LV$. The coloring algorithm may use a table of all
+ordered pairs and their first witnesses. A simple polynomial
+implementation scans at most $V^2$ pairs for each of $Lq$ bits
+in each round. The comparisons have $O(\log(2V))$ bits since
+$L\le\log_2 V$. The total rounds over all patterns are at most
+$3^L(2bL+1)$. Listing retained rectangles by the witnesses
+and forming their two endpoint lists is polynomial as well.
+Use $D_0\le m$ or fall back to ordinary bit passes. All Gram computations
+can be done by Gaussian elimination over $\FF_p$. Form quotient bases
+by retaining an independent set modulo the kernel, then solve for the
+paired dual bases in the quotient. Lists of incidences can be generated
+in time polynomial in $V$ and $m$.
+
+Even a loop over all rectangles and both endpoint label lists, all
+$m$ variables and all $O(m)$ stages has fewer than $O(m^{20})$
+iterations before the local matrix operations. This estimate permits
+looping over the Cartesian product of the two lists in the middle,
+with one table lookup to test the pair assignment. For fixed $p$,
+all constants in the ledger can depend on $p$. The per-row action of a
+coefficient of a pencil uses at most $O(m^3(1+D)^2)$ small operations.
+Extension multiplications can be expanded as dense maps on
+$O(m^5)$ coordinates per row. In the repair table a basis expansion
+of a whole shift vector has length at most $O(m^{10})$. Its dense
+matrix can be applied separately at each clock index. These costs,
+including additions and copies, fit $O(m^{100})$ per location averaged
+over independent rows. For a depth bound, work at different clock
+indices or different frequency positions is parallel. A register operation
+connects only a shift or a small cyclotomic block of the previous
+registers. It does not take a serial walk through the full product
+of registers. In a routed sum one path passes at most two endpoint
+transforms or one charged transform before the next stage. A full
+conversion uses $A=O(m)$ calls in succession. The path bound in the
+table follows, including unused-digit passes of length $O(m^4)$ below.
+
+For the fixed setup, even a listing of all register positions costs
+$2^{O(m^4)}$ times a polynomial. Shift search takes $2^{O(m^6)}$.
+To prepare the type table in the cyclotomic basis use the closed
+Vandermonde inverses, i.e. products of linear factors and inverse
+differences. Each inverse difference is a product of at most $q_0$
+conjugate factors times a root of unity and $1/p$. Products for
+one interpolation weight use at most $O(m^2 q_0)$ such elementary
+factors. Addition of coefficients and multiplication in these polynomial
+ranks increase bit lengths by at most a polynomial in $m$:
+one can use the sum of absolute coefficient values before reduction,
+then fold powers and subtract the last block. Cyclotomic polynomials
+for the small independent clocks can also be constructed by successive
+monic division of $T^d-1$ by the polynomials for its proper divisors.
+Their coefficients have modulus at most $2^d$ by the product over
+complex roots. Reducing powers up to $2d$ then has polynomial bit length
+by the monic recurrence. The formal binomial coefficients in
+\eqref{eq:predict} have polynomial bit length too. For the normalizations
+$p^{\pm O(k)}$ use a separate signed exponent. In particular all
+primitive weights have polynomial bit descriptions. These direct
+procedures lie within the stated setup bound, including ordinary
+integer operations on arrays of words.
+
+\subsection{Enumerating positions}
+A column of an affected array can be changed by a linear map over
+$\FF_p$ and a phase can be accumulated modulo $p$. Positions outside
+the affected axes are spectators. Precompute positional weights of the
+digits for all layouts used, including a contiguous layout for recursive
+fibers. Enumerate digit columns by a tree of prefixes. When extending
+a prefix, add the positional contributions in each layout, the phase
+increment, and, for a frequency conversion, the $m$ query exponents
+modulo $p$. At leaves these exponents select a stored type.
+The tree on an alphabet of size $u\ge2$ has fewer than twice as many
+nodes as leaves. A tuple extension costs polynomial work in the number
+of involved directions. For Lemma~\ref{lem:sum} there is no type table
+and only $O(D_0)$ affected directions in a movement. Use one traversal
+of the other digits as spectators and reuse their address offsets.
+Thus that lemma pays a polynomial in $D_0$ per entry for a single
+movement, even when there are many spectator axes. This avoids charging
+$f$ operations at every location. Similarly the gate indices in a
+clock shift are obtained from precomputed mixed-radix strides.
+These procedures use a fixed number of words per index or a polynomial
+number of small register indices as already charged. A list of all
+wires also fits addresses of $O(1+k)$ bits.
+
+\subsection{Recurrence}
+At length $k=0$ return the one-entry identity. Fix $\gamma=1/10000$
+and at length $k>0$ take the greatest
+$m\le\floor{k^\gamma}$ with $m\equiv1\bmod p$. Integer roots suffice.
+For $m<\max(16,p)$ use the direct transform. Thus $p^m(m^{-7})^{m^2}<1$
+whenever the shift search is required. Set $r=\ceil{\log_p W}$ and
+\[
+                    f=\floor{(k-r)/A}.
+\]
+Use the direct transform also if $D_0>m$ or $f<1$. All fallback cases
+are bounded, since $D_0=m^{o(1)}$ and $r=O(m^4)$. One may compute the
+row count by register dimensions before materializing the registers.
+The $k-Af$ idle digits give $p^{k-Af}$ independent arrays. Incomplete
+batches are padded by zeros at a volume factor at most
+$1+W/p^{k-Af}\le2$. At the end process the remaining $k-Af<r+A$
+digits by ordinary one-digit transforms.
+
+Each child call acts on one whole work row by independently processing
+all its $f$-digit fibers. Divide the cost by $p^k$ and call the result
+$T(k)$. The setup in the ledger divided by $p^k$ is bounded since
+$m^{100}\le k^{1/100}$. For all sufficiently large $k$,
+\begin{equation}\label{eq:rec}
+ T(k)\le C m^{100}+C\sqrt m\,2^{C\Lambda(m)} T(f)
+\end{equation}
+by \eqref{eq:sigma}. We have $mf\le k$, $f\ge1$ at a recursive call and
+$\log f\le(1-\gamma/2)\log k$ for all large $k$.
+Divide by $\sqrt k$ and replace the quotient at each length by its
+maximum with $1$. The logarithm of this new quantity increases by at
+most $O(1+\Lambda(k))$ over the child. Along the path the square roots
+of the unshifted logarithms decrease geometrically, with ratio bounded by
+$\sqrt{1-\gamma/2}<1$. Above the cutoff $1+\Lambda(k)=O(\sqrt{\log k})$.
+The sum of the losses is $O(\Lambda(k))$ including the bounded final cases.
+This proves the operation and control estimate.
+
+\subsection{Denominator paths}
+Expand local scalars in the fixed basis of $S_p$ after expanding the
+repair extension. Apart from the normalization powers, all elementary
+coefficients belong to the fixed-level tables or their small basis
+actions. Their denominator exponents are bounded by a polynomial in
+$m$. With the normalizations included, the total local exponent
+along a path is at most $m^{O(1)}(1+k)$ up to a constant.
+Let $\Delta(k)$ bound the sum over the whole path, including children.
+The depth estimate gives, for some fixed $c$,
+\[
+         \Delta(k)\le C m^c(1+k+\Delta(f)).
+\]
+This is polynomial in $1+k$. For example use induction with exponent
+$B>c+2$ sufficiently large since $f\le k/m$ and $m\to\infty$.
+Along all child lengths the distinct elementary descriptions together
+still cost $2^{o(k)}$ to prepare. No coefficient depending on a path
+label needs a new integer table. Equation~\eqref{eq:clear} uses a
+precomputed numerator and a table of powers. This proves
+Theorem~\ref{th:prime}, hence \eqref{eq:dense} as used in the main text.
+\qed

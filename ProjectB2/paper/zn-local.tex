@@ -1,0 +1,51 @@
+\section{在零点同时测试所有生成元}\label{nz:local}
+固定零点上方一处，以 $v=\ord_v/e_v$ 计阶，故 $v(t)=1$。记 $\mathfrak a_h$ 为阶至少 $h$ 的元素。把 $C$ 的每列取为原始整列，令其他端补偿缩放。取常向量 $w$，要求它是盒代数中的单位且在所有 $b_j$ 上非零。这只需避开有限多个真超平面。继续缩放使 $b_j(w)=1$。第二端在 $y$ 处的切片为 $M_y=C\diag(b_j(y))A^\tr$。$M_w(0)$ 可逆。置
+\[
+ U_x=M_{wx}M_w^{-1},\qquad D_x=\diag(b_j(wx)),\qquad
+ P=A^\tr M_w^{-1} C-I_R.
+\]
+以下 $L_x$ 表示盒代数中乘 $x$ 的算子。在零点把 $x$ 移到第三端，并利用 $I+P$ 是秩 $N$ 的投影，得
+\begin{equation}\label{nz:slice}
+ U_x(0)=L_x^\tr,\qquad U_x C=CD_x+CD_x P,\qquad \rk P=R-N\le s .
+\end{equation}
+每个 $U_x$ 都在原来的底参数处正则。所有误差具有公共右因子 $P$，这一点将使用两次。
+
+\subsection{挑出低阶的列}
+固定 $0<\rho<1/b$。有某个 $\lambda_{ij}=(D_{x_i})_{jj}$ 的阶低于 $\rho$ 时称第 $j$ 列为坏列。分裂表示可在原域 $K(t)$ 中取 $\rho=1$，把阶非正者算作坏列。
+
+令 $c$ 为 $b$ 中与特征互素的最大因子，零特征则 $c=b$。取 $c$ 次本原根 $\xi$。存在阶数 $m=c^n$ 的矩阵 $\beta_i$，满足 $\beta_i^c=I$ 且 $i<j$ 时 $\beta_i\beta_j=\xi\beta_j\beta_i$。具体在第 $i$ 位用 $Se_k=e_{k+1\bmod c}$，之前各位用 $Ze_k=\xi^{-k}e_k$，之后用单位阵。若 $c=1$ 则取标量一。对彼此交换的系数 $a_i$，
+\[
+                    \left(\sum_i a_i\otimes\beta_i\right)^b
+                              =\left(\sum_i a_i^b\right)\otimes I .
+\]
+先取 $c$ 次幂。两个满足上述交换关系的项，在把第二项的幂排在前面时，交叉项系数为
+$\prod_{j=0}^{r-1}(1-\xi^{c-j})/\prod_{j=1}^r(1-\xi^j)$，$0<r<c$。这由逐次乘一个因子、调序后对系数归纳得到。每项分母非零，分子为零。对项数归纳，再取剩下的 Frobenius 幂 $b/c$ 即得。
+
+写 $U_i=U_{x_i},D_i=D_{x_i}$，取一般常数 $\alpha_i$，作
+\[
+ R_*=\sum_i\alpha_i U_i\otimes\beta_i,\qquad
+ D_*=\sum_i\alpha_i D_i\otimes\beta_i,\qquad C_*=C\otimes I_m .
+\]
+零点的 $U_i$ 交换且各自 $b$ 次幂为零。故 $v(R_*^b)\ge1$，矩阵阶取各项最小。每个坏列块上 $D_*^b$ 是阶恰为 $b\min_i v(\lambda_{ij})$ 的标量阵。一般常数避免消去，因为不同 $\alpha_i^b$ 是不同单项式。由式~\eqref{nz:slice}，$R_*C_*-C_*D_*$ 秩至多为 $ms$。连续迭代 $b l_0$ 次，仅限制到坏块并右乘相应对角块的逆幂，
+\begin{equation}\label{nz:bad}
+ C_{\rm bad}\otimes I_m=E_1+E_2,\quad
+            v(E_1)\ge l_0(1-b\rho),\qquad\rk E_2\le b l_0ms .
+\end{equation}
+分裂时阶下界改为 $l_0$。第二矩阵由相减可知也整。若阶下界至少为 $h$，则 $C_{\rm bad}$ 的 Smith 阶小于 $h$ 的方向至多 $b l_0s$ 个。事实上对 $E_2$ 左核取饱和整基，约化后至少有 $mN-b l_0ms$ 个独立向量具有提升使乘积达到所需高度。张量积上每个 Smith 因子只重复 $m$ 次，故得结论。这里的大矩阵只用于秩的论证。
+
+\subsection{共享误差空间}
+以 $\pi$ 选出好列，置 $Y=\pi(\im P^\tr)$。对 $i\ge0$，考虑具有相应整提升 $f$ 的剩余空间向量
+\[
+ \begin{aligned}
+ V_i&=\{\bar f:C_{\rm good}^\tr f\in\mathfrak a_{i\rho}^{\,\#\rm good}\},\\
+ W_i&=\{\bar f:C_{\rm good}^\tr f\in Y+\mathfrak a_{i\rho}^{\,\#\rm good}\}.
+ \end{aligned}
+\]
+有 $V_0=\Aa$，且
+\begin{equation}\label{nz:prop}
+ V_i\subseteq W_i,\qquad \dim W_i-\dim V_i\le s,\qquad
+                      x_j V_i\subseteq W_{i+1}\qquad(1\le j\le n).
+\end{equation}
+给 $W_i$ 的一组基取提升，并选定误差向量。消掉这些误差的线性组合有饱和整基，约化后至多损失 $\dim Y\le s$ 个方向。最后一个包含式在整提升上应用 $U_j^\tr$ 即得。式~\eqref{nz:slice} 转置再投影后误差在 $Y$，保留的对角项都使阶至少提高 $\rho$。
+
+对 $V_k$ 的提升基还要同时施加坏列中低阶 Smith 方向为零的条件。在式~\eqref{nz:bad} 能覆盖 $h=k\rho$ 时，至多再失去 $b l_0s$ 个方向。必须在这同一批提升上取饱和核，单纯相交两个剩余空间不保证共同提升。用 $U(h)$ 记所有可以提升到全部列均达到阶 $h$ 的向量空间。

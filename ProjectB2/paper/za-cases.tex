@@ -1,0 +1,32 @@
+\section{分裂弧及退化阶}\label{z:splitproof}
+\subsection{分裂弧的下界}
+恢复任意边长。若一般点在 $K(t)$ 上已有 $N$ 项分解，则各 $\lambda_{\ell i}$ 为有理函数，
+其正阶至少为一。单项式行给出 $\ord_0\Delta\ge2\sum_a|a|=ND$，
+故 $d\ge\ceil{D/2}$，$\sum s_v\ge N(1+D/2)$。
+
+对式~\eqref{z:eqord}，从 $T_0+tQ(t)$ 定义 $M_u$ 与 $D_i$。
+由于乘 $x^\rho$ 把一送到 $x^\rho$，矩阵 $\prod_iD_i^{b_i-1}M_1$ 在零点非零。
+另一方面同时对角化给出该矩阵的表达式
+\[
+          t^{-q}\sum_{\ell=1}^N A_\ell B_\ell^{\mathsf T}\,C_\ell(1)
+                       \prod_i\lambda_{\ell i}^{\,b_i-1} .
+\]
+这里 $C_\ell(1)$ 表示在代数的单位元上取第三端线性形式的值，仍为参数的多项式。
+每项的阶至少 $D-q$，所以 $q\ge D$。同一证明可用于任意局部 Frobenius 代数，
+只要取其幂零极大理想中 $D$ 个乘积非零的元素。对应的归一化切片在零点幂零，
+其有理特征值都必须在零点消失。
+
+\subsection{三项同时达到的构造}
+每一轴取 $b_i$ 个不同的标量，组成 $S_i$。把关系改为
+$\prod_{\xi\in S_i}(x_i-t\xi)=0$。在全部轴上用引理~\ref{z:balance}，
+三端分别采用 $t^{|a|}q_{h,a}(x/t)$。这些多项式在零点还原为 $x^a$。
+由各轴 Lagrange 基的最高次系数，节点 $ty$ 的权为
+\[
+            t^{-D}\prod_i\prod_{\xi\in S_i\setminus\{y_i\}}
+                                      (y_i-\xi)^{-1},\qquad y\in\prod_i S_i .
+\]
+故把弧乘以 $t^D$ 即为长度 $N$ 的多项式分解。分子次数至多 $\ceil{3D/2}$，
+弧次数至多 $\ceil{D/2}$。若 $D$ 偶，取 $D/2+1$ 个非零有限样本；
+若 $D$ 奇，取 $\ceil{D/2}$ 个非零有限样本及最高次层，后者只有半数节点有贡献，
+每个节点至多一项。总计 $N(1+D/2)$，证明定理~\ref{z:split}。
+取各 $S_i=\{0,1\}$ 也给出定理~\ref{z:W} 和~\ref{z:box} 在特征二的二元盒上界。

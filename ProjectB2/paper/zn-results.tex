@@ -1,0 +1,59 @@
+\section{问题与下界}
+取代数闭域 $K$、整数 $n\ge1$ 和固定 $b_i=b\ge2$，设
+\[
+ \Aa=K[x_1,\ldots,x_n]/(x_i^{b_i}:1\le i\le n),\quad
+ N=\prod_i b_i,\quad \rho_i=b_i-1,\quad D=\sum_i \rho_i .
+\]
+以 $\BB=\{x^a:0\le a_i<b_i\}$ 为基，记 $\tau(f)=[x^\rho]f$。
+研究三线性形式 $T_0(f,g,h)=\tau(fgh)$。由于 $x^a$ 与 $x^{\rho-a}$
+在配对 $\tau(fg)$ 下互为对偶，翻转第三端的基即可得到乘法张量。
+各 $b_i=b$ 时简记 $T_{b,n}$。若 $b=2$，三端各有 $N=2^n$ 个坐标，
+指标是子集。张量在三个子集恰好不交且覆盖全集时取一，其他情形取零。
+这就是 $W^{\boxtimes n}$，其中 $W=e_{100}+e_{010}+e_{001}$。
+将第三端按补集翻转后，对应
+\[
+            (f*g)(S)=\sum_{A\subseteq S} f(A)g(S\setminus A).
+\]
+用 $\CP_K(T)$ 记普通张量秩。一个简单张量是三个线性形式的乘积，
+每个形式都可任意使用该端的全部坐标。
+
+
+令 $B=b-1$，$D=nB$。给定多项式张量 $T(t)$，坐标次数不超过 $d$，$T(0)=T_0$，在 $\overline{K(t)}$ 上的普通秩不超过 $N+s$。若在 $K(t)$ 上已经有至多 $N+s$ 项的表示，称作分裂表示。文献中误差次数与退化阶的术语见~\cite{GKO,DL}。
+
+\subsection{样本如何计数}
+取射影直线上有限多个不同的非零点 $a$，重数 $m_a\ge1$，总和为 $d+1$。有限点取局部坐标 $z=t-a$，无穷远取 $z=1/t$，在无穷远先将张量乘 $t^{-d}$。在 $K[z]/(z^{m_a})$ 上取向第 $X$ 端展平的线性映射，记其像作为 $K$ 向量空间的维数为 $\rho_{a,X}$。在每点把三数递增排列，定义
+\[
+ S_*=\tfrac13\sum_a(2\rho_{a,(1)}+\rho_{a,(2)}),\qquad
+ \mathcal L=\min(d,S_*/N-1).
+\]
+简单点的 $\rho$ 是普通展平秩，所以各样本普通张量秩之和至少为 $S_*$。重数大于一时计量截断序列的像，不能直接用点值的秩乘以重数。总有 $S_*\le N(d+1)$。记 $\sigma^2=(b^2-1)/12$。
+
+\begin{thm}\label{nt:all}
+当 $1\le s=o(N)$，对所有上述弧与样本选择一致地有
+\[
+          \mathcal L=\Omega_b\left(\sqrt{n\ln(1+N^2/(ns^2))}\right).
+\]
+若 $y=\ln(N/(s\sqrt n))\to\infty$ 且 $y=o(n)$，则
+$\mathcal L\ge(1-o(1))\sqrt{2\sigma^2ny}/b$。分裂表示可去掉分母 $b$。
+\end{thm}
+
+定义
+\[
+ H_b(u)=\inf_{0<t\le1}\{\log_b(1+t+\cdots+t^B)-u\log_b t\},
+                        \qquad 0\le u\le B/2 .
+\]
+下文证明它从零严格递增到一。$b=2$ 时即二元熵在左半段的限制。
+
+\begin{thm}\label{nt:exp}
+若 $s=b^{cn+o(n)}$，$0\le c<1$，则
+\[
+ \liminf_{n\to\infty}\mathcal L/n\ge\eta\left(B/2-H_b^{-1}(c)\right).
+\]
+任意特征取 $\eta=1/b$，分裂表示取 $\eta=1$，正特征且 $b$ 为特征的幂时还可以取 $\eta=1/(b-1)$。若三张多项式列阵满足
+\[
+         \sum_{j=1}^{N+s}a_j(t)\otimes b_j(t)\otimes c_j(t)
+                  =t^q(T_0+tQ(t))
+\]
+且 $Q$ 为多项式，则退化阶满足 $\liminf q/n\ge B-2H_b^{-1}(c)$。
+\end{thm}
+在二元情形，第一种常数为 $1/4-H_2^{-1}(c)/2$，特征二或分裂时加倍。在 $s=2^{o(n)}$ 下，这些首项与配套论文~\cite{Arc} 的 $s=0$ 情形相合。

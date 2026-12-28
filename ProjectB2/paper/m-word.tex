@@ -1,0 +1,48 @@
+\section{Packed word time over fixed finite rings}\label{s:word}
+
+\begin{corollary}
+For any fixed finite unital associative ring, subset convolution takes
+$O(2^n\log(2+n))$ deterministic operations on words of $\Theta(n+1)$ bits.
+In the same setting ordinary polynomial multiplication of length $a$
+takes linear word time on $\Theta(\log(2+a))$-bit words, including
+reading and writing one word per coefficient. With tightly packed
+input and output its time is
+\[
+             \frac{a}{\sqrt{\log(2+a)}}\,
+                 2^{O(\sqrt{\log\log(4+a)})}.
+\]
+All tables are generated within these bounds.
+\end{corollary}
+\begin{proof}
+Use a fixed $b\ge1$ bits per ring element with its operation table.
+For large $n$ choose $l$ maximal with $b2^l\le n/8$.
+A table on $l$ low bits occupies one word. Make it a coefficient
+in the subset convolution algebra on these bits, with coordinatewise
+addition. This is an associative unital ring by ordered disjoint
+partitions. Precompute its binary operations at every valid pair of
+words by direct summation. The time including indexing and clearing
+the tables is $2^{2b2^l}\operatorname{poly}(n)=o(2^n)$.
+The data pack and unpack in $O(2^n)$ time. Ordinary subset convolution
+on the remaining $n-l$ bits over this new ring computes the desired
+answer by separating the disjointness tests. By Theorem~\ref{th:main}
+its time with control is
+$O(2^{n-l}n\log(2+n))=O_b(2^n\log(2+n))$. The varying alphabet
+version is $O(2^n b\log(2+n))$ for $1\le b\le n/8$ given unit-time
+operations and a dense integer numbering of elements.
+
+Similarly group $s=\lfloor\log_2 a/(16b)\rfloor$ consecutive coefficients
+as a polynomial of degree below $s$, working in the central truncated
+ring $R[t]/(t^{2s})$. Tabulate binary operations in
+$2^{4bs}\operatorname{poly}(\log a)$ time. Run Theorem~\ref{th:prod}
+at length $\ceil{a/s}$. Each coefficient product has degree $<2s$,
+so unpacking with offsets $si$ only adds neighboring blocks.
+Packed words are split and joined by masks and shifts in constant
+time per block. Unpacked I/O costs $O(a)$. In both arguments finitely
+many small lengths use direct multiplication.
+\end{proof}
+
+For $\FF_2$, compare Tomar~\cite[Proposition 5.15]{Tomar}, which
+uses $O_\eps(2^n n^{1/2+\eps})$ word operations via a change of
+modulus. The corollary counts a lookup on a growing coefficient
+algebra as a word operation. Its bound is not a ring-operation
+bound in the original ring.

@@ -1,0 +1,85 @@
+\section{From local depth to degree and sampling}\label{n:range}
+
+\paragraph{Conversion to heights.}
+Choose $m_0\ge N-|E|$ independent columns of the third side in $G$.
+Suppose $\dim U(h)\ge N-\Delta$ at every place over zero, using
+the local primitive normalization. Every nonzero maximal minor
+of this $N\times m_0$ submatrix has normalized order at least
+$(m_0-\Delta)_+h$. Indeed complete independent lifts to an integral
+basis of the ambient lattice and expand the minors after this change.
+At most $\Delta$ rows have no height constraint. The inverse change
+is integral too. In the original normalization add the minimum
+coordinate orders of the chosen columns. At all other places a
+minor has order at least the sum of those minima. Use one fixed
+nonzero minor and the product formula. Since the ramification
+indices over zero sum to $l$, we obtain
+\begin{equation}\label{n:sum}
+               \sum_{j\in G} h(c_j)\ge(m_0-\Delta)_+h .
+\end{equation}
+The same argument applies to either other side. Combining with
+\eqref{n:heightineq}, when $\Delta=o(N)$ and $h\to\infty$ we get
+$\mathcal L\ge(1-o(1))h$. A fixed positive fraction of deep
+directions gives $\mathcal L=\Omega(h)$. Finite extensions made
+only for a local computation do not change normalized Smith orders,
+as can also be seen from valuations of all minors.
+
+\subsection{All relative excesses tending to zero}
+Use $\rho=1/(2b)$, $l_0=k$, so \eqref{n:bad} covers depth $h=k\rho$.
+Choose $J$ within $C\sqrt n$ of $n\mu$ with $C$ large enough that the
+other layers have total size at most $N/16$ by the variance bound.
+For $k\le c_b n/2$, summing \eqref{n:tilt} gives a maximum ratio in
+\eqref{n:loss} at most $\exp(O_b(k/\sqrt n+k^2/n))$. Thus
+\[
+ \Delta\le N/16+ ks\exp(O_b(k/\sqrt n+k^2/n))+bks.
+\]
+Take $x=N/(s\sqrt n)$ and $k=\lfloor c_0\sqrt{n\ln(1+x^2)}\rfloor$.
+A sufficiently small $c_0>0$ depending on $b$ gives both the
+restriction on $k$ and $\Delta\le N/4$. In detail,
+$ks/N\le c_0\sqrt{\ln(1+x^2)}/x$. The exponential is uniformly
+bounded for $x\le1$ and at most a constant times $\sqrt x$ for
+$x\ge1$ if $c_0$ is small. Also $k\to\infty$ as $N/s\to\infty$.
+Equation~\eqref{n:sum} proves the first assertion of
+Theorem~\ref{n:all}.
+
+\subsection{The transition range}
+Fix $0<\delta<1$ and take
+\[
+ k=\floor{(1-\delta)\sqrt{2\sigma^2 n y}},\quad
+ \rho=(1-y^{-1/4})/b,\quad l_0=\ceil{k/(1-b\rho)} .
+\]
+For a split presentation use $\rho=1$, $l_0=k$ in the split
+test. On $|r-n\mu|\le y^{1/4}\sqrt n$ the log of the maximum
+ratio in \eqref{n:loss} is at most $k^2/(2n\sigma^2)+o(y)$.
+Indeed in \eqref{n:tilt} summing the error terms gives
+$O_b(k(k+y^{1/4}\sqrt n)^2/n^2+k/n)=o(y)$, and the shift of
+the linear term adds $O_b(k(y^{1/4}+1)/\sqrt n)=o(y)$.
+The other layers have total size $o(N)$ by Chebyshev.
+Here $ks/N=O_b(\sqrt y\,e^{-y})$ and
+$l_0s/N=O_b(y^{3/4}e^{-y})$. Hence all losses are $o(N)$.
+Use \eqref{n:sum} and take $\delta\downarrow0$ after the limit
+to finish Theorem~\ref{n:all}.
+
+\subsection{Fixed exponential rate}
+Let $H_b^{-1}(c)<u<\mu$ and $j_0=\lceil un\rceil$.
+For $s=b^{cn+o(n)}$, every layer from $j_0$ through $D-j_0$
+has size at least $b^{(c+\epsilon')n}$ for some fixed $\epsilon'>0$
+by \eqref{n:entropy}. Take $k=\lfloor n\mu-n^{2/3}\rfloor-j_0$
+and all target layers within $n^{2/3}$ of $n\mu$.
+Then \eqref{n:rec} loses an exponentially small fraction in
+each target layer, and the remaining layers have mass $o(N)$.
+Use $\rho=(1-1/n)/b$, $l_0=n k$, or in the split case $\rho=1$,
+$l_0=k$. The bad columns cost $o(N)$ more directions. Equation
+\eqref{n:sum} and $u\downarrow H_b^{-1}(c)$ give the general and
+split constants of Theorem~\ref{n:exp}.
+
+For the degeneration order use the split test and walk instead
+from $j_0$ to $D-j_0$, $k=D-2j_0$. The end layer still has dimension
+exponentially larger than the $bks$ directions lost at the final
+step. Thus at least one primitive integral lift reaches height $k$
+on all columns. The original polynomial third columns are integral
+multiples of their primitive normalizations at zero. Their product
+with a matrix of integral rows (from the first two polynomial
+columns after contraction) is $t^q M_w$ with $M_w(0)$ invertible.
+A primitive row times this product has minimum order exactly $q$.
+It follows that $q\ge k$. Taking the same limit proves the asserted
+bound. Only the stronger characteristic-power constant remains.

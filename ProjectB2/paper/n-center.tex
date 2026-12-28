@@ -1,0 +1,171 @@
+\section{A stability bound for truncated shifts}\label{n:center}
+
+In this section $K$ is any infinite field. We need a rank metric
+version of the fact that endomorphisms commuting with all multiplication
+operators are multiplications. Small commutators on the generators
+alone suffice at exponentially small relative error.
+
+\begin{theorem}\label{n:almost}
+If $T\in\operatorname{End}_K(A)$ and
+$\rk[T,L_{x_i}]\le r$ for each $i$, then for each integer $1\le w\le n/8$
+there exists $u\in A$ with
+\[
+ \rk(T-L_u)\le 2\sum_{|k-D/2|>w}d_k
+                +r\,2^{O_b((w+1)\log^2(2n))}.
+\]
+In particular, for
+$r\le b^{cn+o(n)}$ with $c<1$ the error can be made $o(N/n^a)$
+for every fixed $a$ by taking $w=\lceil n^{2/3}\rceil$ for large $n$.
+\end{theorem}
+
+\subsection{A quantitative gap between consecutive ratios}
+For $1\le k\le D$ we have
+\begin{equation}\label{n:gap}
+                     \gamma_k-\gamma_{k+1}\ge n^{-O_b(1)}
+\end{equation}
+for $n\ge3$. Consider $d_k^2-d_{k-1}d_{k+1}$ as the two-row minor
+from $(0,1)$ to $(k,k+1)$ of the $n$th power of the band matrix in
+Lemma~\ref{n:shadow}. For $B\le k\le(n-1)B$, expand it by Cauchy--Binet
+using the nonnegative two-row minors. Give the two paths increments
+$(0,B)$ at the first step and $(B,0)$ at the last. In between use
+two length-$(n-2)$ strings of increments from $[0,B]$ each of sum
+$k-B$. Simultaneous cyclic shift after a minimum of the second
+minus first partial sums makes every prefix of the second at least
+that of the first. At least a fraction $1/(n-2)$ of the pairs
+already have this property. At each internal stage the two positions
+are separated by at least $B+1$, so every selected internal minor
+is one. The first and last minors are one directly. This gives
+a contribution at least $(d^{(n-2)}_{k-B})^2/(n-2)$.
+
+There are at most $n^{O_b(1)}$ times as many strings counted by
+$d_k$: change their first and last digits to $0,B$, then adjust
+the middle sum by at most $B$ using at most $B$ digits. There is
+capacity because $0\le k-B\le(n-2)B$, and each output has only
+polynomially many preimages. Near either edge use symmetry and
+$d_k=\binom{n+k-1}{k}$ for $0\le k\le B$, whose consecutive
+ratios strictly decrease and whose values are polynomial there.
+Adjacent nonempty layer sizes have ratio at most $n$ in either
+direction by counting neighbors. Dividing the minor by $d_{k-1}d_k$
+proves \eqref{n:gap}, including the last ratio with $\gamma_{D+1}=0$.
+
+\subsection{All blocks lowering degree have small rank}
+Write $M:A_k\to A_u$, $u<k$, for a block of $T$, and $M'$ for the
+next block $A_{k+1}\to A_{u+1}$, zero at the endpoint. Write $x_i$
+also for multiplication. Each $x_iM-M'x_i$ has rank at most $r$.
+Apply Lemma~\ref{n:shadow} first to the image of $M$, then to its
+kernel:
+\[
+ \gamma_{u+1}\rk M-nr\le\rk M'\le\gamma_{k+1}\rk M+nr .
+\]
+Indeed the shadow of the image is in the new image plus the error
+images. On the shadow of the kernel the image of $M'$ is contained
+in the sum of the error images. Equation~\eqref{n:gap} proves
+$\rk M\le n^{O_b(1)}r$, and summing over all such blocks keeps
+this form of bound. The same reasoning applies to maps between
+subboxes on the remaining variables when some digits are fixed
+separately on source and target.
+
+\subsection{The degree-preserving component}
+Write $T_j$ for the sum of blocks of degree change $j$. Its commutator
+with any generator has rank at most $(D+1)r$ by block projection.
+Fix one digit with source value $s_0$ and target value $t_0\ne s_0$.
+If $t_0<s_0$, restrict $[T_0,L_{x_i}^{s_0}]$ from source digit
+zero to target digit $t_0$. This gives the indicated block of $T_0$,
+since the second term cannot land there. If $t_0>s_0$ the block
+lowers degree on the other variables and the preceding argument
+applies. All these ranks are $n^{O_b(1)}r$. Hence for any independent
+nonzero diagonal scalings of the digits, their tensor product $g$
+satisfies $\rk(gT_0g^{-1}-T_0)\le R_0=n^{O_b(1)}r$, by telescoping.
+In this section $T_0$ denotes a linear map, unrelated to the target
+tensor of Section~\ref{n:results}.
+
+Here are details passing to a single diagonal map. Let $W_g$ be the
+graph of $gT_0g^{-1}$ in $A\oplus A$. For each subspace $U$ put
+\[
+                   f(U)=\dim U-2\dim(U\cap W_g)
+                         \quad\text{for generic }g .
+\]
+Intersection dimension takes its minimum on a nonempty open subset
+by the minor test, and finitely many such tests can be met together
+over $K$ since it is infinite. Consequently $f$ is invariant under
+$g\oplus g$ and submodular: use a common generic $g$ and the inclusion
+$(U\cap W_g)+(V\cap W_g)\subseteq(U+V)\cap W_g$.
+There is a unique minimizer $U_*$ of largest dimension, since sums
+of minimizers are minimizers. It is invariant. A choice of $g$ with
+all monomial eigenvalues distinct is possible since their characters
+are distinct. Polynomial interpolation on its eigenvalues decomposes
+$U_*$ into subspaces of the two-dimensional coordinate planes.
+By invariance we may evaluate $f(U_*)$ at $g=1$. Since
+$f(W_1)\le-N+2R_0$,
+\[
+               \dim U_*+N-2\dim(U_*\cap W_1)\le 2R_0 .
+\]
+The sum of the kernel dimension and image codimension of the first
+projection of $U_*$ is at most the left side. Thus at most $2R_0$
+planes fail to carry a nonvertical line. Complete the other lines
+by arbitrary slopes on these exceptional planes. Their diagonal
+graph intersects $W_1$ in codimension $O(R_0)$, since replacing
+each exceptional plane costs at most two dimensions. Its diagonal
+matrix differs from $T_0$ in rank $O(R_0)$.
+
+For this diagonal matrix the commutator rank in direction $i$ is
+exactly the number of edges in that direction on which the two
+values differ. Take two independent uniform box vertices and change
+the digits in order, walking one step at a time along each chain.
+Each particular edge has probability at most $b/N$ of use, by
+the other digits. Thus the two values differ with probability
+at most $n^{O_b(1)}r/N$. The largest atom of the value distribution
+is at least its collision probability. The diagonal therefore
+differs from a scalar in rank $n^{O_b(1)}r$.
+
+\subsection{Positive changes of degree}
+Restrict attention to $1\le j\le2w$. Fix a set $I$ of at most $j$
+positions and fix source and target digits $s_i<t_i$ there.
+If $\sum_{i\in I}(t_i-s_i)>j$ the resulting rectangle of $T_j$
+lowers degree on the remaining variables. If the sum is $j$,
+it preserves degree there. Thus these rectangular matrices have
+rank $n^{O_b(1)}r$, respectively differ from a scalar identity by
+that rank. The commutators with the remaining generators are
+restrictions of those of $T_j$.
+
+For a fixed positive difference pattern $\alpha=t-s$ extended
+by zero off $I$, the scalars in the equality case may be taken
+the same for every admissible $s$. Indeed increasing a source
+digit and its target digit together by one compares the two blocks
+by restricting $[T_j,L_{x_i}]$. The difference of the scalars times
+the identity on $b^{n-|I|}$ coordinates has rank $n^{O_b(1)}r$.
+If this bound reaches $b^{n-|I|}$, the error allowance in
+Theorem~\ref{n:almost} already covers $N$ by increasing its constant.
+Otherwise the scalars agree, since the source grid is connected.
+Subtract multiplication by $\sum_{|\alpha|=j}\lambda_\alpha x^\alpha$.
+On each prescribed rectangle only its matching term can act in the
+equality case, and none act in the strict case. All these rectangles
+now have small rank.
+
+For completeness we partition the nonzero positions into few such
+rectangles. First fix the two total degrees. In a binary subdivision
+of the coordinate interval start with demand $j$. At a node of
+positive demand $h$, reveal the two strings' digit sums on both
+halves, with differences $d_1,d_2$ (target minus source). Send
+$h_1=\min(h,\max(d_1,0))$ to the first half and $h_2=h-h_1$ to
+the other. Recurse only on positive demand. At every visited node
+the difference is at least the demand. At the leaves reveal the
+digits themselves. At most $j$ positions are selected and their
+positive differences sum to at least $j$. Each level visits at
+most $j$ nodes and each disclosure uses $O_b(\log(2n))$ bits.
+A fixed transcript specifies a rectangle, since each reported
+value tests just one string with the previous reports fixed.
+Transcripts are disjoint. Each rectangle restricts one of the
+small-rank rectangles already proved. Extending by zeros and
+summing costs at most $r\,2^{O_b((j+1)\log^2(2n))}$ in rank.
+
+Choose $u$ from the scalar part and these positive-degree coefficients.
+Outside the central window discard rows and columns at cost at most
+twice their number. Inside, only changes of absolute value at most
+$2w$ occur. Summing proves Theorem~\ref{n:almost}. For its final
+assertion the discarded fraction is $\exp(-\Omega_b(n^{1/3}))$:
+for a centered digit $X$, Taylor expansion gives
+$\EX e^{tX}\le\exp(C_b t^2)$ for $|t|\le1$, and the exponential
+moment bound with $t$ a small multiple of $w/n$ applies to both tails.
+The second term is $b^{cn+o(n)}$.
+\qed
